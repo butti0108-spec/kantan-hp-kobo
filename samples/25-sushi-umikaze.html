@@ -62,6 +62,11 @@ p{text-wrap:pretty}
 footer{padding:22px clamp(18px,5vw,64px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--ink-dim);letter-spacing:.12em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /*orphan-guard*/.ph{white-space:nowrap}h1,h2,h3{text-wrap:balance}p,li,dt,dd,td,th{text-wrap:pretty}
+
+/* ---------- お知らせ ---------- */
+.notice{padding:74px clamp(18px,5vw,64px) 4px;max-width:880px;margin:0 auto}
+.notice h2{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.14em;padding-bottom:10px;border-bottom:3px solid var(--ai);margin-bottom:12px}
+.notice p{font-size:12.5px;color:var(--ink-dim)}
 </style>
 </head>
 <body>
@@ -75,6 +80,11 @@ footer{padding:22px clamp(18px,5vw,64px);display:flex;justify-content:space-betw
     <p>カウンター8席。市場の朝の仕入れで、その日の握りを決める店です。</p>
   </div>
 </header>
+<section class="notice">
+  <h2>お知らせ</h2>
+  <p>その日の仕入れで、おすすめの内容が変わります。店頭でお尋ねください。</p>
+</section>
+
 
 <section class="menu">
   <h2>お品書き</h2>
