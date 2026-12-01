@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お支払いありがとうございました｜アーチデザイン工房</title>
+<style>
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#FAF8F5;color:#333;margin:0;padding:40px 18px}
+.box{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e5ded2;border-radius:14px;padding:28px 24px;text-align:center}
+h1{font-size:20px;margin:0 0 12px}
+p{font-size:15px;line-height:1.8}
+a{color:#C67C2E}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>お支払いありがとうございました</h1>
+<p>注文ページに戻って、送信を完了します。<br>自動で戻らない場合は、下のリンクからお戻りください。</p>
+<p><a id="backLink" href="index.html">注文ページへ戻る</a></p>
+</div>
+<script>
+var dest = 'index.html';
+try {
+  var r = JSON.parse(localStorage.getItem('koboReturn') || 'null');
+  if (r && /^order-\d{2}\.html$/.test(r.page) && r.num) {
+    dest = r.page + '?paid=' + encodeURIComponent(r.num);
+  }
+} catch(e){}
+document.getElementById('backLink').href = dest;
+setTimeout(function(){ location.href = dest; }, 1200);
+</script>
+</body>
+</html>
