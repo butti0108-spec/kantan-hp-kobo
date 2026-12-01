@@ -307,12 +307,13 @@ footer a{color:var(--blue-deep)}
 .wishrow span{font-size:15px;font-weight:700}
 .wishbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto}
 .wishbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wishbtns{display:flex;gap:8px;flex:0 0 auto}
 </style>
   <div class="wishbox">
     <p style="margin-top:14px"><b>ご希望（任意）</b></p>
     <p class="hint">ご希望は、受付のあと工房からご連絡します。お支払いは5,000円のみです。</p>
-    <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><button type="button" class="wishbtn" id="wishDomain" aria-pressed="false">希望しない</button></div>
-    <div class="wishrow"><span>編集し放題（プラス45,000円）</span><button type="button" class="wishbtn" id="wishEdit" aria-pressed="false">希望しない</button></div>
+    <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
+    <div class="wishrow"><span>編集し放題（プラス45,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="edit" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="edit" data-val="0" aria-pressed="true">希望しない</button></span></div>
   </div>
 <p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
@@ -1240,9 +1241,12 @@ function saveOrder(){
 }
 var wishDomain = false, wishEdit = false;
 function wishRender(){
-  var wd = document.getElementById('wishDomain'), we = document.getElementById('wishEdit');
-  if (wd){ wd.textContent = wishDomain ? '希望する' : '希望しない'; wd.classList.toggle('on', wishDomain); wd.setAttribute('aria-pressed', String(wishDomain)); }
-  if (we){ we.textContent = wishEdit ? '希望する' : '希望しない'; we.classList.toggle('on', wishEdit); we.setAttribute('aria-pressed', String(wishEdit)); }
+  document.querySelectorAll('.wishbtn[data-wish]').forEach(function(btn){
+    var cur = btn.getAttribute('data-wish') === 'domain' ? wishDomain : wishEdit;
+    var on = cur === (btn.getAttribute('data-val') === '1');
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
 }
 function wishApply(){
   wishRender();
@@ -1253,8 +1257,13 @@ function wishApply(){
   var cs = document.getElementById('confirmSummary');
   if (cs) cs.innerHTML = summaryPairs.map(function(it){ return '<li>' + esc(it[0]) + '：' + esc(it[1]).replace(/\n/g, '<br>') + '</li>'; }).join('');
 }
-document.getElementById('wishDomain').addEventListener('click', function(){ wishDomain = !wishDomain; wishApply(); });
-document.getElementById('wishEdit').addEventListener('click', function(){ wishEdit = !wishEdit; wishApply(); });
+document.querySelectorAll('.wishbtn[data-wish]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-val') === '1';
+    if (btn.getAttribute('data-wish') === 'domain') wishDomain = v; else wishEdit = v;
+    wishApply();
+  });
+});
 wishRender();
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
