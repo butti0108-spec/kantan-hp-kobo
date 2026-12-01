@@ -311,6 +311,11 @@ footer a{color:var(--blue-deep)}
 .planbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}
 .planbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .planbtn .plannote{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
+.domrow{display:flex;gap:8px;align-items:center;padding:8px 0;flex-wrap:wrap}
+.domlab{font-weight:700;font-size:14.5px}
+.domstr{flex:1 1 140px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
+.domtld,.domother{padding:9px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+.domother{flex:0 1 130px}
 </style>
   <div class="planbox">
     <p style="margin-top:14px"><b>お支払いのプラン</b></p>
@@ -320,14 +325,20 @@ footer a{color:var(--blue-deep)}
     <p class="hint">後から編集し放題（50,000円）へアップグレードもできます。その場合は、差額だけです。</p>
   </div>
   <div class="wishbox">
-    <p style="margin-top:14px"><b>ご希望（任意）</b></p>
-    <p class="hint">独自ドメインのご希望は、受付のあと工房からご連絡します。</p>
+    <p style="margin-top:14px"><b>独自ドメイン（任意）</b></p>
+    <p class="hint">ご希望の場合は、取得・設定の5,000円をお支払いに合わせてお支払いいただきます。使いたい文字列を、第三希望までお書きください。</p>
     <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
+    <div id="domainBox" style="display:none">
+      <div class="domrow"><span class="domlab">第1希望</span><input type="text" class="domstr" data-slot="1" placeholder="example" autocomplete="off"><select class="domtld" data-slot="1"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="1" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第2希望</span><input type="text" class="domstr" data-slot="2" placeholder="任意" autocomplete="off"><select class="domtld" data-slot="2"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="2" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第3希望</span><input type="text" class="domstr" data-slot="3" placeholder="任意" autocomplete="off"><select class="domtld" data-slot="3"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="3" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <p class="hint" id="domErr" style="display:none;color:#c0392b">第1希望の文字列を入力してください。</p>
+    </div>
   </div>
 <p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
 1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）を変更したい場合は、別途オプションで対応します（2万円から）。
-2. 料金は、お支払いのプランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）です。お支払いの確認が取れてから、制作を開始します。
+2. 料金は、お支払いのプランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）です。独自ドメインをご希望の場合は、別途5,000円が加わります。お支払いの確認が取れてから、制作を開始します。
 3. 写真について：写真の切り取りや位置の調整は、工房では行いません。プレビューに表示された通りの形で公開いたします。表示の枠に合うよう整えた写真をご登録ください。
 4. 納品は、完成したページのURLをお知らせする形で行います。
 5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、修正2回まで無料（期限なし）です。編集し放題のプラン（50,000円）では、ご自身で何回でも直せます。
@@ -985,7 +996,7 @@ if (photoInput){
    受け口（Google Apps Script のWebアプリ）のURLは RECEIVER_URL に設定する。
    未設定の間は試作品モードとして、送信の流れだけを再現する（実際の送信は行われない）。 */
 var RECEIVER_URL = 'https://script.google.com/macros/s/AKfycbzCeYl3j5GW0G4q7Y_CbZFLvuBL0iSfO9PCq8eLKmyh1alb-pLTTMc0VP0GEBamyoqU/exec';
-var PAY_LINKS = { 5000: 'https://buy.stripe.com/dRm00j1ux0b6gf41Qs6EU01', 10000: 'https://buy.stripe.com/9B6fZhb577Dy8MCfHi6EU02', 50000: 'https://buy.stripe.com/00w6oH5KNf60aUKbr26EU03' };
+var PAY_LINKS = { 5000: 'https://buy.stripe.com/dRm00j1ux0b6gf41Qs6EU01', 10000: 'https://buy.stripe.com/9B6fZhb577Dy8MCfHi6EU02', 15000: 'https://buy.stripe.com/14AbJ1ehj7Dye6Wbr26EU04', 50000: 'https://buy.stripe.com/00w6oH5KNf60aUKbr26EU03', 55000: 'https://buy.stripe.com/eVqcN56ORf609QGbr26EU05' };
 var receiptNum = null;
 var summaryPairs = [];
 function genReceiptNum(){
@@ -1261,11 +1272,19 @@ function wishRender(){
 function wishApply(){
   wishRender();
   for (var i = 0; i < summaryPairs.length; i++){
-    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円）' : '希望しない';
+    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない';
     if (summaryPairs[i][0] === 'お支払いプラン') summaryPairs[i][1] = planText();
   }
   var pb = document.getElementById('payBtn');
-  if (pb) pb.textContent = 'お支払いへ進む（' + planAmt.toLocaleString('ja-JP') + '円）';
+  if (pb) pb.textContent = 'お支払いへ進む（' + payTotal().toLocaleString('ja-JP') + '円）';
+  var db = document.getElementById('domainBox');
+  if (db) db.style.display = wishDomain ? 'block' : 'none';
+  var de = document.getElementById('domErr');
+  if (de) de.style.display = (wishDomain && !domainFirstOk()) ? 'block' : 'none';
+  for (var j = summaryPairs.length - 1; j >= 0; j--){
+    if (/^ドメイン第[0-9]希望$/.test(summaryPairs[j][0])) summaryPairs.splice(j, 1);
+  }
+  domainPairs().forEach(function(pr){ summaryPairs.push(pr); });
   var cs = document.getElementById('confirmSummary');
   if (cs) cs.innerHTML = summaryPairs.map(function(it){ return '<li>' + esc(it[0]) + '：' + esc(it[1]).replace(/\n/g, '<br>') + '</li>'; }).join('');
 }
@@ -1294,6 +1313,40 @@ document.querySelectorAll('.planbtn').forEach(function(btn){
     wishApply();
   });
 });
+function payTotal(){ return planAmt + (wishDomain ? 5000 : 0); }
+function domainFirstOk(){
+  if (!wishDomain) return true;
+  var el = document.querySelector('.domstr[data-slot="1"]');
+  return !!(el && el.value.trim());
+}
+function domainPairs(){
+  var out = [];
+  if (!wishDomain) return out;
+  document.querySelectorAll('.domstr').forEach(function(inp){
+    var v = inp.value.trim();
+    if (!v) return;
+    var slot = inp.getAttribute('data-slot');
+    var sel = document.querySelector('.domtld[data-slot="' + slot + '"]');
+    var tld = sel ? sel.value : '.com';
+    if (tld === 'other'){
+      var o = document.querySelector('.domother[data-slot="' + slot + '"]');
+      var ov = o ? o.value.trim() : '';
+      tld = ov ? (ov.charAt(0) === '.' ? ov : '.' + ov) : '';
+    }
+    out.push(['ドメイン第' + slot + '希望', v + tld]);
+  });
+  return out;
+}
+document.querySelectorAll('.domstr,.domother').forEach(function(inp){
+  inp.addEventListener('input', function(){ wishApply(); if (typeof payReady === 'function') payReady(); });
+});
+document.querySelectorAll('.domtld').forEach(function(sel){
+  sel.addEventListener('change', function(){
+    var o = document.querySelector('.domother[data-slot="' + sel.getAttribute('data-slot') + '"]');
+    if (o) o.style.display = sel.value === 'other' ? '' : 'none';
+    wishApply();
+  });
+});
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
 var payBtn = document.getElementById('payBtn');
@@ -1303,7 +1356,7 @@ function termsCheck(){
 termsBox.addEventListener('scroll', termsCheck);
 function payReady(){
   var mailOk = /.+@.+\..+/.test(val('f-custMail'));
-  var ok = agreeCheck.checked && !!val('f-custName') && mailOk;
+  var ok = agreeCheck.checked && !!val('f-custName') && mailOk && domainFirstOk();
   payBtn.disabled = !ok;
   var ce = document.getElementById('custErr');
   if (ce) ce.style.display = (agreeCheck.checked && (!val('f-custName') || !mailOk)) ? 'block' : 'none';
@@ -1317,12 +1370,12 @@ document.getElementById('backBtn').addEventListener('click', function(){
 });
 payBtn.addEventListener('click', function(){
   saveOrder().then(function(){
-    var link = PAY_LINKS[planAmt];
+    var link = PAY_LINKS[payTotal()];
     if (link){
       try { localStorage.setItem('koboReturn', JSON.stringify({ page: location.pathname.split('/').pop(), num: receiptNum })); } catch(e){}
       location.href = link + '?client_reference_id=' + encodeURIComponent(receiptNum);
     } else {
-      location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop()) + '&amt=' + planAmt;
+      location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop()) + '&amt=' + payTotal();
     }
   });
 });
@@ -1521,7 +1574,8 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
-  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
+  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない']);
+  domainPairs().forEach(function(pr){ summaryPairs.push(pr); });
   summaryPairs.push(['お支払いプラン', planText()]);
   if (!receiptNum) receiptNum = genReceiptNum();
   document.getElementById('receiptNum').textContent = receiptNum;
