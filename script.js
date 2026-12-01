@@ -4806,7 +4806,7 @@
   function buildFolderOrderPayload() {
     const draft = buildDraftPayload();
     draft.colorFinalAck = true;
-    draft.freeRevisionNote = "作成後の無料修正は2回まで（完成URLの送付から1か月以内）";
+    draft.freeRevisionNote = "作成後の無料修正は2回まで（期限なし）";
     draft.kind = "sample1man-order";
     draft.saveMode = "folder";
     return draft;
@@ -22224,19 +22224,19 @@
   }
 
   function samplePriceCalculate(state) {
-    let total = state.support === "visit" ? 50000 : 10000;
+    let total = state.support === "visit" ? 50000 : 5000;
     const notes = [];
     if (state.domain === "own" || state.domain === "managed") {
-      notes.push("独自ドメインの接続料金は無料です。やり方が分からなければ、画面共有サポート（30分1,500円）を利用できます。");
+      notes.push("独自ドメインの取得・設定は5,000円です。やり方が分からなければ、サポート（＋5,000円）で画面を見ながら案内できます。");
     }
     if (state.custom === "partial") {
       total += 20000;
-      notes.push("一部オリジナル対応は2万円からです。基本の1万円に加わります。金額は内容によって変わります。");
+      notes.push("一部オリジナル対応は2万円からです。基本の5,000円に加わります。金額は内容によって変わります。");
     }
     if (state.custom === "full") notes.push("全体の独自構成は、個別の見積もりです。その費用は、上の金額に含まれていません。");
     if (state.support === "online") {
-      total += 1500;
-      notes.push("画面共有サポートは30分1,500円です。それを超える場合は、内容を確認してから金額をご案内します。");
+      total += 5000;
+      notes.push("サポートは＋5,000円です。ビデオ通話1時間と、修正2回まで無料（期限なし）が付きます。後から付ける場合は、差額だけです。");
     }
     if (state.support === "visit") notes.push("訪問サポートは5万円からです。基本プランを含みます。訪問先によっては、追加料金が別にかかります。");
     const from = state.custom === "partial" || state.support === "visit";
@@ -22244,9 +22244,9 @@
   }
 
   function samplePriceMailLabel(state) {
-    const domain = { github: "GitHub Pages", own: "独自ドメイン（接続料金なし）", managed: "独自ドメイン（接続料金なし）" };
+    const domain = { github: "GitHub Pages", own: "独自ドメイン（取得・設定5,000円）", managed: "独自ドメイン（取得・設定5,000円）" };
     const custom = { none: "なし", partial: "一部", full: "全体" };
-    const support = { none: "自分で進める", online: "画面共有サポート（30分）", visit: "訪問サポート" };
+    const support = { none: "自分で進める", online: "サポート付き", visit: "訪問サポート" };
     return {
       domain: domain[state.domain] || "GitHub Pages",
       custom: custom[state.custom] || "なし",
@@ -25014,13 +25014,13 @@
 
     const meta = collectSettings();
     meta.colorFinalAck = true;
-    meta.freeRevisionNote = "作成後の無料修正は2回まで（完成URLの送付から1か月以内）";
+    meta.freeRevisionNote = "作成後の無料修正は2回まで（期限なし）";
     if (samplePriceState().domain === "own") meta.ownDomain = sampleOwnDomainName();
     const zip = new JSZip();
     zip.file("order.json", JSON.stringify(meta, null, 2));
 
     const lines = [
-      "1万円プラン 依頼内容（確定フロー試作）",
+      "5,000円プラン 依頼内容（確定フロー試作）",
       "作成: " + meta.createdAt,
       "レイアウト: " + meta.layoutLabel,
       "デザイン骨格: " + (meta.designVariant || "std"),
@@ -25033,7 +25033,7 @@
       "追加: " + JSON.stringify(meta.extras),
       "画像・文字の確定: " + JSON.stringify(meta.confirmed),
       "色最終確認: はい",
-      "無料修正: 作成後2回まで（完成URLの送付から1か月以内）",
+      "無料修正: 作成後2回まで（期限なし）",
       "使いたいアドレス: " + (meta.ownDomain || "(なし)"),
       "URLローマ字希望: " + ((meta.fields && meta.fields.url_slug_wish) || "(なし)"),
       "",
