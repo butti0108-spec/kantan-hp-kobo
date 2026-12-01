@@ -288,7 +288,19 @@ footer a{color:var(--blue-deep)}
   </div>
   <p style="margin-top:10px"><b>入力内容</b></p>
   <ul id="confirmSummary"></ul>
-  <p style="margin-top:14px"><b>ご利用規約</b></p>
+    <style>
+.wishrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wishrow span{font-size:15px;font-weight:700}
+.wishbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto}
+.wishbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+</style>
+  <div class="wishbox">
+    <p style="margin-top:14px"><b>ご希望（任意）</b></p>
+    <p class="hint">ご希望は、受付のあと工房からご連絡します。お支払いは5,000円のみです。</p>
+    <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><button type="button" class="wishbtn" id="wishDomain" aria-pressed="false">希望しない</button></div>
+    <div class="wishrow"><span>編集し放題（プラス45,000円）</span><button type="button" class="wishbtn" id="wishEdit" aria-pressed="false">希望しない</button></div>
+  </div>
+<p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
 1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）を変更したい場合は、別途オプションで対応します（2万円から）。
 2. 料金は5,000円（税込）です。お支払いの確認が取れてから、制作を開始します。
@@ -1212,6 +1224,24 @@ function saveOrder(){
   try { localStorage.setItem('koboOrderV1', JSON.stringify(data)); } catch(e){}
   return Promise.all(collectPhotoRecs().map(idbPut)).catch(function(){});
 }
+var wishDomain = false, wishEdit = false;
+function wishRender(){
+  var wd = document.getElementById('wishDomain'), we = document.getElementById('wishEdit');
+  if (wd){ wd.textContent = wishDomain ? '希望する' : '希望しない'; wd.classList.toggle('on', wishDomain); wd.setAttribute('aria-pressed', String(wishDomain)); }
+  if (we){ we.textContent = wishEdit ? '希望する' : '希望しない'; we.classList.toggle('on', wishEdit); we.setAttribute('aria-pressed', String(wishEdit)); }
+}
+function wishApply(){
+  wishRender();
+  for (var i = 0; i < summaryPairs.length; i++){
+    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円）' : '希望しない';
+    if (summaryPairs[i][0] === '編集し放題') summaryPairs[i][1] = wishEdit ? '希望する（プラス45,000円）' : '希望しない';
+  }
+  var cs = document.getElementById('confirmSummary');
+  if (cs) cs.innerHTML = summaryPairs.map(function(it){ return '<li>' + esc(it[0]) + '：' + esc(it[1]).replace(/\n/g, '<br>') + '</li>'; }).join('');
+}
+document.getElementById('wishDomain').addEventListener('click', function(){ wishDomain = !wishDomain; wishApply(); });
+document.getElementById('wishEdit').addEventListener('click', function(){ wishEdit = !wishEdit; wishApply(); });
+wishRender();
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
 var payBtn = document.getElementById('payBtn');
@@ -1433,6 +1463,8 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
+  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
+  summaryPairs.push(['編集し放題', wishEdit ? '希望する（プラス45,000円）' : '希望しない']);
   if (!receiptNum) receiptNum = genReceiptNum();
   document.getElementById('receiptNum').textContent = receiptNum;
   document.getElementById('confirmSummary').innerHTML = summaryPairs.map(function(it){
