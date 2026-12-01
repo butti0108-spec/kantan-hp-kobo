@@ -268,20 +268,29 @@ footer a{color:var(--blue-deep)}
 .wishbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto}
 .wishbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .wishbtns{display:flex;gap:8px;flex:0 0 auto}
+.planbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}
+.planbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.planbtn .plannote{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
 </style>
+  <div class="planbox">
+    <p style="margin-top:14px"><b>お支払いのプラン</b></p>
+    <button type="button" class="planbtn on" data-plan="5000" aria-pressed="true">ホームページ作成のみ　5,000円<span class="plannote">通常、修正は1回につき3,000円（税込）がかかります</span></button>
+    <button type="button" class="planbtn" data-plan="10000" aria-pressed="false">＋サポート　10,000円<span class="plannote">ビデオ通話1時間と、修正2回まで無料（期限なし）が付きます</span></button>
+    <button type="button" class="planbtn" data-plan="50000" aria-pressed="false">＋編集し放題　50,000円<span class="plannote">自分で何回でも直せます。Zoom面談サポート1回付きです</span></button>
+    <p class="hint">後から編集し放題（50,000円）へアップグレードもできます。その場合は、差額だけです。</p>
+  </div>
   <div class="wishbox">
     <p style="margin-top:14px"><b>ご希望（任意）</b></p>
-    <p class="hint">ご希望は、受付のあと工房からご連絡します。お支払いは5,000円のみです。</p>
+    <p class="hint">独自ドメインのご希望は、受付のあと工房からご連絡します。</p>
     <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
-    <div class="wishrow"><span>編集し放題（プラス45,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="edit" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="edit" data-val="0" aria-pressed="true">希望しない</button></span></div>
   </div>
 <p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
 1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）を変更したい場合は、別途オプションで対応します（2万円から）。
-2. 料金は5,000円（税込）です。お支払いの確認が取れてから、制作を開始します。
+2. 料金は、お支払いのプランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）です。お支払いの確認が取れてから、制作を開始します。
 3. 写真について：写真の切り取りや位置の調整は、工房では行いません。プレビューに表示された通りの形で公開いたします。表示の枠に合うよう整えた写真をご登録ください。
 4. 納品は、完成したページのURLをお知らせする形で行います。
-5. 完成したページのURLをお知らせしてから、修正を2回まで無料で承ります。無料修正の2回を使い切った場合は、1回につき3,000円です。
+5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、修正2回まで無料（期限なし）です。編集し放題のプラン（50,000円）では、ご自身で何回でも直せます。
 6. 制作開始後のお客様都合による解約は、返金できません。
 7. サーバーや外部サービス（Google、Stripeなど）の障害や仕様変更によって生じた影響は、当工房の責任の範囲外です。
 8. ご入力いただいた文章・写真の権利は、お客様に帰属します。第三者の権利を侵害する内容や、法令に触れる内容はお受けできません。
@@ -1212,8 +1221,10 @@ function wishApply(){
   wishRender();
   for (var i = 0; i < summaryPairs.length; i++){
     if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円）' : '希望しない';
-    if (summaryPairs[i][0] === '編集し放題') summaryPairs[i][1] = wishEdit ? '希望する（プラス45,000円）' : '希望しない';
+    if (summaryPairs[i][0] === 'お支払いプラン') summaryPairs[i][1] = planText();
   }
+  var pb = document.getElementById('payBtn');
+  if (pb) pb.textContent = 'お支払いへ進む（' + planAmt.toLocaleString('ja-JP') + '円）';
   var cs = document.getElementById('confirmSummary');
   if (cs) cs.innerHTML = summaryPairs.map(function(it){ return '<li>' + esc(it[0]) + '：' + esc(it[1]).replace(/\n/g, '<br>') + '</li>'; }).join('');
 }
@@ -1225,6 +1236,23 @@ document.querySelectorAll('.wishbtn[data-wish]').forEach(function(btn){
   });
 });
 wishRender();
+var planAmt = 5000;
+function planText(){
+  if (planAmt === 10000) return '10,000円（サポート付き）';
+  if (planAmt === 50000) return '50,000円（編集し放題付き）';
+  return '5,000円（ホームページ作成のみ）';
+}
+document.querySelectorAll('.planbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    planAmt = parseInt(btn.getAttribute('data-plan'), 10) || 5000;
+    document.querySelectorAll('.planbtn').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    wishApply();
+  });
+});
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
 var payBtn = document.getElementById('payBtn');
@@ -1248,7 +1276,7 @@ document.getElementById('backBtn').addEventListener('click', function(){
 });
 payBtn.addEventListener('click', function(){
   saveOrder().then(function(){
-    location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop());
+    location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop()) + '&amt=' + planAmt;
   });
 });
 
@@ -1447,7 +1475,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   err.style.display = 'none';
   summaryPairs = buildSummary();
   summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
-  summaryPairs.push(['編集し放題', wishEdit ? '希望する（プラス45,000円）' : '希望しない']);
+  summaryPairs.push(['お支払いプラン', planText()]);
   if (!receiptNum) receiptNum = genReceiptNum();
   document.getElementById('receiptNum').textContent = receiptNum;
   document.getElementById('confirmSummary').innerHTML = summaryPairs.map(function(it){
