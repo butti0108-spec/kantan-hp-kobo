@@ -174,6 +174,8 @@ footer a{color:var(--blue-deep)}
 .gitem img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block}
 .gitem span{display:block;font-size:12px;margin-top:5px;text-align:left}
 .galwin-empty{font-size:14px;color:#666;margin-top:16px}
+.shadestick{position:sticky;top:75px;background:#fff;z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.shadestick .cpart{margin-top:0}
 </style>
   <fieldset id="fs-colors">
     <legend>色を細かく調整する</legend>
@@ -182,7 +184,8 @@ footer a{color:var(--blue-deep)}
     <div class="shadebtns"><button type="button" id="shadeLight">うすくする</button><button type="button" id="shadeDark">濃くする</button><button type="button" id="shadeReset">標準に戻す</button></div>
     <p class="hint" id="shadeState">今は標準の濃さです</p>
     <div class="cpart"><span class="cpart-name">背景の色</span><span class="cchip" id="cchip-bg"></span><button type="button" class="creset" data-role="bg">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="bg" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
+    <div class="ctiles"><button type="button" class="ctile" data-role="bg" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div> <div class="cpart"><span class="cpart-name">背景の色（2色目）</span><span class="cchip" id="cchip-bg2"></span><button type="button" class="creset" data-role="bg2">パターンの色に戻す</button></div>
+    <div class="ctiles"><button type="button" class="ctile" data-role="bg2" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg2" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
     <div class="cpart"><span class="cpart-name">文字の色</span><span class="cchip" id="cchip-ink"></span><button type="button" class="creset" data-role="ink">パターンの色に戻す</button></div>
     <div class="ctiles"><button type="button" class="ctile" data-role="ink" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
     <div class="cpart"><span class="cpart-name">ポイントの色</span><span class="cchip" id="cchip-accent"></span><button type="button" class="creset" data-role="accent">パターンの色に戻す</button></div>
@@ -488,7 +491,7 @@ document.querySelectorAll('.patbtn').forEach(function(btn){
     apply(); shadeRender();
   });
 });
-var customRoles = { bg: null, ink: null, accent: null, dim: null, deep: null };
+var customRoles = { bg: null, bg2: null, ink: null, accent: null, dim: null, deep: null };
 function customSummary(){
   Object.keys(customRoles).forEach(function(role){
     var chip = document.getElementById('cchip-' + role);
@@ -631,6 +634,21 @@ function shadeRender(){
       if (cv && cv.style.display !== 'block' && err && err.textContent) activate('text');
     }, 60);
   });
+})();
+/* 濃さ調整は、色タブの中でタブの下に留まるようにする */
+(function(){
+  var fs = document.getElementById('fs-colors');
+  if (!fs) return;
+  var btns = fs.querySelector('.shadebtns');
+  if (!btns || btns.parentElement.classList.contains('shadestick')) return;
+  var head = btns.previousElementSibling;
+  var state = document.getElementById('shadeState');
+  var wrap = document.createElement('div');
+  wrap.className = 'shadestick';
+  fs.insertBefore(wrap, head);
+  wrap.appendChild(head);
+  wrap.appendChild(btns);
+  if (state) wrap.appendChild(state);
 })();
 function shadeBaseColors(){
   var out = [];
@@ -1564,6 +1582,7 @@ function buildSummary(){
   var items = [];
   items.push(['色パターン', CFG.patNames[curPattern]]);
   if (customRoles.bg) items.push(['背景の色（お客様指定）', customRoles.bg]);
+  if (customRoles.bg2) items.push(['背景の色（2色目）（お客様指定）', customRoles.bg2]);
   if (customRoles.ink) items.push(['文字の色（お客様指定）', customRoles.ink]);
   if (customRoles.accent) items.push(['ポイントの色（お客様指定）', customRoles.accent]);
   if (customRoles.dim) items.push(['うすい文字の色（お客様指定）', customRoles.dim]);
