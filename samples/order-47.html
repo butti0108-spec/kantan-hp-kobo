@@ -174,6 +174,8 @@ footer a{color:var(--blue-deep)}
 .gitem img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block}
 .gitem span{display:block;font-size:12px;margin-top:5px;text-align:left}
 .galwin-empty{font-size:14px;color:#666;margin-top:16px}
+.shadestick{position:sticky;top:75px;background:#fff;z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.shadestick .cpart{margin-top:0}
 </style>
   <fieldset id="fs-colors">
     <legend>色を細かく調整する</legend>
@@ -613,6 +615,21 @@ function shadeRender(){
       if (cv && cv.style.display !== 'block' && err && err.textContent) activate('text');
     }, 60);
   });
+})();
+/* 濃さ調整は、色タブの中でタブの下に留まるようにする */
+(function(){
+  var fs = document.getElementById('fs-colors');
+  if (!fs) return;
+  var btns = fs.querySelector('.shadebtns');
+  if (!btns || btns.parentElement.classList.contains('shadestick')) return;
+  var head = btns.previousElementSibling;
+  var state = document.getElementById('shadeState');
+  var wrap = document.createElement('div');
+  wrap.className = 'shadestick';
+  fs.insertBefore(wrap, head);
+  wrap.appendChild(head);
+  wrap.appendChild(btns);
+  if (state) wrap.appendChild(state);
 })();
 function shadeBaseColors(){
   var out = [];
