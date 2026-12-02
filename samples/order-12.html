@@ -152,6 +152,9 @@ footer a{color:var(--blue-deep)}
 #fs-colors .shade-short{margin-left:auto;font-size:13px;color:var(--sub)}
 #fs-colors .shade-short + .acc-arw{margin-left:8px}
 #fs-colors .creset{margin-top:10px}
+.tabbar{display:flex;gap:8px;position:sticky;top:0;z-index:30;background:#fff;padding:10px 0;border-bottom:1px solid var(--line)}
+.ktab{flex:1;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.ktab.on{background:#0052B5;border-color:#0052B5;color:#fff}
 </style>
   <fieldset id="fs-colors">
     <legend>色を細かく調整する</legend>
@@ -621,6 +624,66 @@ function shadeRender(){
     if (t.classList && (t.classList.contains('ctile') || t.classList.contains('creset'))){
       rows.forEach(function(r){ r.body.style.display = 'none'; r.bar.classList.remove('open'); });
     }
+  });
+})();
+/* 入力欄のタブ: 色 / 画像 / 文章 — switch the editing panel per tab */
+(function(){
+  var form = document.querySelector('form');
+  if (!form) return;
+  var firstFs = form.querySelector('fieldset');
+  if (!firstFs) return;
+  var bar = document.createElement('div');
+  bar.className = 'tabbar'; bar.id = 'koboTabs';
+  bar.innerHTML = '<button type="button" class="ktab on" data-tab="color">色</button>' +
+                  '<button type="button" class="ktab" data-tab="photo">画像</button>' +
+                  '<button type="button" class="ktab" data-tab="text">文章</button>';
+  form.insertBefore(bar, firstFs);
+  var panels = {};
+  ['color', 'photo', 'text'].forEach(function(k){
+    var p = document.createElement('div');
+    p.className = 'tpanel'; p.setAttribute('data-panel', k);
+    if (k !== 'color') p.style.display = 'none';
+    panels[k] = p;
+    form.insertBefore(p, firstFs);
+  });
+  panels.color.appendChild(firstFs);
+  var fc = document.getElementById('fs-colors');
+  if (fc) panels.color.appendChild(fc);
+  var photoFs = document.createElement('fieldset');
+  photoFs.id = 'fs-photos';
+  photoFs.innerHTML = '<legend>写真</legend>';
+  var moved = 0;
+  form.querySelectorAll('.unit').forEach(function(u){
+    if (u.closest('#fs-frames') || u.closest('#fs-colors') || u.closest('#fs-band')) return;
+    if (u.querySelector('input[type="file"]')){ photoFs.appendChild(u); moved++; }
+  });
+  if (moved) panels.photo.appendChild(photoFs);
+  var fb = document.getElementById('fs-band');
+  if (fb) panels.photo.appendChild(fb);
+  var ff = document.getElementById('fs-frames');
+  if (ff) panels.photo.appendChild(ff);
+  Array.from(form.querySelectorAll('fieldset')).forEach(function(fs){
+    if (fs.parentNode === form) panels.text.appendChild(fs);
+  });
+  panels.text.querySelectorAll('fieldset').forEach(function(fs){
+    if (!fs.querySelector('.unit') && !fs.querySelector('input, textarea, select, button')) fs.style.display = 'none';
+  });
+  function activate(k){
+    bar.querySelectorAll('.ktab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === k); });
+    Object.keys(panels).forEach(function(key){ panels[key].style.display = key === k ? '' : 'none'; });
+  }
+  bar.querySelectorAll('.ktab').forEach(function(b){
+    b.addEventListener('click', function(){
+      activate(b.getAttribute('data-tab'));
+      bar.scrollIntoView({ block: 'start' });
+    });
+  });
+  form.addEventListener('submit', function(){
+    setTimeout(function(){
+      var cv = document.getElementById('confirmView');
+      var err = document.getElementById('err');
+      if (cv && cv.style.display !== 'block' && err && err.textContent) activate('text');
+    }, 60);
   });
 })();
 function shadeBaseColors(){
