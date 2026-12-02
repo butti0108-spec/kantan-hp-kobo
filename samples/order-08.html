@@ -155,6 +155,10 @@ footer a{color:var(--blue-deep)}
 .tabbar{display:flex;gap:8px;position:sticky;top:0;z-index:30;background:#fff;padding:10px 0;border-bottom:1px solid var(--line)}
 .ktab{flex:1;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
 .ktab.on{background:#0052B5;border-color:#0052B5;color:#fff}
+#fs-colors .cpart{display:flex;align-items:center;gap:8px;width:auto;margin-top:14px;padding:0;border:0;border-radius:0;background:none;cursor:default}
+#fs-colors .cpart .creset{margin-top:0}
+#fs-colors .acc-arw{display:none}
+#fs-colors .shade-short{display:none}
 </style>
   <fieldset id="fs-colors">
     <legend>色を細かく調整する</legend>
@@ -558,49 +562,7 @@ function shadeRender(){
   if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); customSummary(); apply(); });
   shadeRender();
 })();
-/* 「色を細かく調整する」: each part is an accordion that opens downward;
-   picking a color (or resetting) closes its row */
-(function(){
-  var fs = document.getElementById('fs-colors');
-  if (!fs) return;
-  var rows = [];
-  fs.querySelectorAll('.cpart').forEach(function(bar){
-    var body = null;
-    var nx = bar.nextElementSibling;
-    if (nx && nx.classList.contains('ctiles')) body = nx;
-    else if (nx && nx.classList.contains('shadebtns')){
-      body = document.createElement('div');
-      body.className = 'accbody';
-      var st = document.getElementById('shadeState');
-      bar.parentNode.insertBefore(body, nx);
-      body.appendChild(nx);
-      if (st) body.appendChild(st);
-      var short = document.createElement('span');
-      short.className = 'shade-short'; short.id = 'shadeShort';
-      bar.appendChild(short);
-    }
-    if (!body) return;
-    var reset = bar.querySelector('.creset');
-    if (reset) body.appendChild(reset);
-    var arw = document.createElement('span');
-    arw.className = 'acc-arw'; arw.textContent = '▾';
-    bar.appendChild(arw);
-    body.style.display = 'none';
-    var row = { bar: bar, body: body, disp: body.classList.contains('ctiles') ? 'flex' : 'block' };
-    rows.push(row);
-    bar.addEventListener('click', function(){
-      var willOpen = body.style.display === 'none';
-      rows.forEach(function(r){ r.body.style.display = 'none'; r.bar.classList.remove('open'); });
-      if (willOpen){ body.style.display = row.disp; bar.classList.add('open'); }
-    });
-  });
-  fs.addEventListener('click', function(e){
-    var t = e.target;
-    if (t.classList && (t.classList.contains('ctile') || t.classList.contains('creset'))){
-      rows.forEach(function(r){ r.body.style.display = 'none'; r.bar.classList.remove('open'); });
-    }
-  });
-})();
+/* 色の細かい調整は、色タブの中にそのまま並べる（アコーディオンにはしない） */
 /* 入力欄のタブ: 色 / 画像 / 文章 — switch the editing panel per tab */
 (function(){
   var form = document.querySelector('form');
