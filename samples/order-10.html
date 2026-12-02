@@ -146,9 +146,15 @@ footer a{color:var(--blue-deep)}
 .shadebtns button{flex:1 1 110px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
 .shadebtns button:disabled{opacity:.45;cursor:default}
 .shadebtns #shadeReset{flex:0 1 auto;font-weight:400}
+#fs-colors .cpart{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;margin-top:8px;font-size:15px}
+#fs-colors .cpart .acc-arw{margin-left:auto;color:var(--sub);transition:transform .18s}
+#fs-colors .cpart.open .acc-arw{transform:rotate(180deg)}
+#fs-colors .shade-short{margin-left:auto;font-size:13px;color:var(--sub)}
+#fs-colors .shade-short + .acc-arw{margin-left:8px}
+#fs-colors .creset{margin-top:10px}
 </style>
   <fieldset id="fs-colors">
-    <legend>箇所ごとの色設定</legend>
+    <legend>色を細かく調整する</legend>
     <p class="hint">色パターンを選んだあと、気になる所だけ色を変えられます。変えなければ、パターンの色のままです。色パターンを変えても、ここで決めた色は残ります。</p>
     <div class="cpart"><span class="cpart-name">色の濃さ</span></div>
     <div class="shadebtns"><button type="button" id="shadeLight">うすくする</button><button type="button" id="shadeDark">濃くする</button><button type="button" id="shadeReset">標準に戻す</button></div>
@@ -489,6 +495,7 @@ function customSummary(){
       t.classList.toggle('sel', !!customRoles[role] && t.getAttribute('data-color') === customRoles[role]);
     });
   });
+  if (typeof shadeRender === 'function') shadeRender();
 }
 document.querySelectorAll('.ctile').forEach(function(t){
   t.addEventListener('click', function(){
@@ -549,6 +556,8 @@ function shadeRender(){
   var darkMax = shadeDelta <= -64 || !shadeWouldChange(-8);
   if (lb) lb.disabled = lightMax;
   if (db) db.disabled = darkMax;
+  var shEl = document.getElementById('shadeShort');
+  if (shEl) shEl.textContent = shadeDelta === 0 ? '' : (shadeDelta > 0 ? 'うすく ' + steps + '段階' : '濃く ' + steps + '段階');
   if (shadeDelta === 0) st.textContent = '今は標準の濃さです';
   else if (shadeDelta > 0) st.textContent = '今は ' + steps + ' 段階うすくしています' + (lightMax ? '（これ以上うすくできません）' : '');
   else st.textContent = '今は ' + steps + ' 段階濃くしています' + (darkMax ? '（これ以上濃くできません）' : '');
@@ -559,6 +568,49 @@ function shadeRender(){
   if (db) db.addEventListener('click', function(){ shadeDelta = Math.max(-64, shadeDelta - 8); shadeRender(); customSummary(); apply(); });
   if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); customSummary(); apply(); });
   shadeRender();
+})();
+/* 「色を細かく調整する」: each part is an accordion that opens downward;
+   picking a color (or resetting) closes its row */
+(function(){
+  var fs = document.getElementById('fs-colors');
+  if (!fs) return;
+  var rows = [];
+  fs.querySelectorAll('.cpart').forEach(function(bar){
+    var body = null;
+    var nx = bar.nextElementSibling;
+    if (nx && nx.classList.contains('ctiles')) body = nx;
+    else if (nx && nx.classList.contains('shadebtns')){
+      body = document.createElement('div');
+      body.className = 'accbody';
+      var st = document.getElementById('shadeState');
+      bar.parentNode.insertBefore(body, nx);
+      body.appendChild(nx);
+      if (st) body.appendChild(st);
+      var short = document.createElement('span');
+      short.className = 'shade-short'; short.id = 'shadeShort';
+      bar.appendChild(short);
+    }
+    if (!body) return;
+    var reset = bar.querySelector('.creset');
+    if (reset) body.appendChild(reset);
+    var arw = document.createElement('span');
+    arw.className = 'acc-arw'; arw.textContent = '▾';
+    bar.appendChild(arw);
+    body.style.display = 'none';
+    var row = { bar: bar, body: body, disp: body.classList.contains('ctiles') ? 'flex' : 'block' };
+    rows.push(row);
+    bar.addEventListener('click', function(){
+      var willOpen = body.style.display === 'none';
+      rows.forEach(function(r){ r.body.style.display = 'none'; r.bar.classList.remove('open'); });
+      if (willOpen){ body.style.display = row.disp; bar.classList.add('open'); }
+    });
+  });
+  fs.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains('ctile') || t.classList.contains('creset'))){
+      rows.forEach(function(r){ r.body.style.display = 'none'; r.bar.classList.remove('open'); });
+    }
+  });
 })();
 function shadeBaseColors(){
   var out = [];
