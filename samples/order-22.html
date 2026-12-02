@@ -142,16 +142,27 @@ footer a{color:var(--blue-deep)}
 .galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .galitem{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
 .galitem img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}
+.shadebtns{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.shadebtns button{flex:1 1 110px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.shadebtns button:disabled{opacity:.45;cursor:default}
+.shadebtns #shadeReset{flex:0 1 auto;font-weight:400}
 </style>
   <fieldset id="fs-colors">
     <legend>箇所ごとの色設定</legend>
     <p class="hint">色パターンを選んだあと、気になる所だけ色を変えられます。変えなければ、パターンの色のままです。色パターンを変えても、ここで決めた色は残ります。</p>
+    <div class="cpart"><span class="cpart-name">色の濃さ</span></div>
+    <div class="shadebtns"><button type="button" id="shadeLight">うすくする</button><button type="button" id="shadeDark">濃くする</button><button type="button" id="shadeReset">標準に戻す</button></div>
+    <p class="hint" id="shadeState">今は標準の濃さです</p>
     <div class="cpart"><span class="cpart-name">背景の色</span><span class="cchip" id="cchip-bg"></span><button type="button" class="creset" data-role="bg">パターンの色に戻す</button></div>
     <div class="ctiles"><button type="button" class="ctile" data-role="bg" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
     <div class="cpart"><span class="cpart-name">文字の色</span><span class="cchip" id="cchip-ink"></span><button type="button" class="creset" data-role="ink">パターンの色に戻す</button></div>
     <div class="ctiles"><button type="button" class="ctile" data-role="ink" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
     <div class="cpart"><span class="cpart-name">ポイントの色</span><span class="cchip" id="cchip-accent"></span><button type="button" class="creset" data-role="accent">パターンの色に戻す</button></div>
     <div class="ctiles"><button type="button" class="ctile" data-role="accent" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
+    <div class="cpart"><span class="cpart-name">うすい文字の色</span><span class="cchip" id="cchip-dim"></span><button type="button" class="creset" data-role="dim">パターンの色に戻す</button></div>
+    <div class="ctiles"><button type="button" class="ctile" data-role="dim" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
+    <div class="cpart"><span class="cpart-name">ポイントの濃い色</span><span class="cchip" id="cchip-deep"></span><button type="button" class="creset" data-role="deep">パターンの色に戻す</button></div>
+    <div class="ctiles"><button type="button" class="ctile" data-role="deep" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
   </fieldset>
 
   <fieldset id="fs-frames">
@@ -452,14 +463,14 @@ document.querySelectorAll('.patbtn').forEach(function(btn){
   btn.addEventListener('click', function(){
     curPattern = btn.getAttribute('data-pat');
     document.querySelectorAll('.patbtn').forEach(function(b){ b.classList.toggle('sel', b === btn); });
-    apply();
+    apply(); shadeRender();
   });
 });
-var customRoles = { bg: null, ink: null, accent: null };
+var customRoles = { bg: null, ink: null, accent: null, dim: null, deep: null };
 function customSummary(){
   Object.keys(customRoles).forEach(function(role){
     var chip = document.getElementById('cchip-' + role);
-    if (chip) chip.style.background = customRoles[role] || 'transparent';
+    if (chip) chip.style.background = customRoles[role] ? shadeHex(customRoles[role]) : 'transparent';
     document.querySelectorAll('.ctile[data-role="' + role + '"]').forEach(function(t){
       t.classList.toggle('sel', !!customRoles[role] && t.getAttribute('data-color') === customRoles[role]);
     });
@@ -480,6 +491,68 @@ document.querySelectorAll('.creset').forEach(function(b){
   });
 });
 customSummary();
+var shadeDelta = 0;
+function shadeAdj(hex, delta){
+  var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
+  var max = Math.max(r,g,b), min = Math.min(r,g,b);
+  var h = 0, s = 0, l = (max+min)/2;
+  if (max !== min){
+    var d = max - min;
+    s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+    if (max === r) h = (g-b)/d + (g < b ? 6 : 0);
+    else if (max === g) h = (b-r)/d + 2;
+    else h = (r-g)/d + 4;
+    h *= 60;
+  }
+  l = Math.min(0.97, Math.max(0.03, l + delta/100));
+  var c = (1 - Math.abs(2*l - 1)) * s;
+  var x = c * (1 - Math.abs((h/60) % 2 - 1));
+  var m = l - c/2;
+  var rr, gg, bb;
+  if (h < 60){ rr=c; gg=x; bb=0; } else if (h < 120){ rr=x; gg=c; bb=0; }
+  else if (h < 180){ rr=0; gg=c; bb=x; } else if (h < 240){ rr=0; gg=x; bb=c; }
+  else if (h < 300){ rr=x; gg=0; bb=c; } else { rr=c; gg=0; bb=x; }
+  function hx2(v){ var s2 = Math.round((v+m)*255).toString(16); return s2.length < 2 ? '0' + s2 : s2; }
+  return '#' + hx2(rr) + hx2(gg) + hx2(bb);
+}
+function shadeHex(hex){
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex) || shadeDelta === 0) return hex;
+  return shadeAdj(hex, shadeDelta);
+}
+function shadeWouldChange(dir){
+  var cols = shadeBaseColors();
+  for (var i = 0; i < cols.length; i++){
+    if (shadeAdj(cols[i], shadeDelta + dir) !== shadeAdj(cols[i], shadeDelta)) return true;
+  }
+  return false;
+}
+function shadeRender(){
+  var st = document.getElementById('shadeState');
+  if (!st) return;
+  var lb = document.getElementById('shadeLight'), db = document.getElementById('shadeDark');
+  var steps = Math.round(Math.abs(shadeDelta) / 8);
+  var lightMax = shadeDelta >= 64 || !shadeWouldChange(8);
+  var darkMax = shadeDelta <= -64 || !shadeWouldChange(-8);
+  if (lb) lb.disabled = lightMax;
+  if (db) db.disabled = darkMax;
+  if (shadeDelta === 0) st.textContent = '今は標準の濃さです';
+  else if (shadeDelta > 0) st.textContent = '今は ' + steps + ' 段階うすくしています' + (lightMax ? '（これ以上うすくできません）' : '');
+  else st.textContent = '今は ' + steps + ' 段階濃くしています' + (darkMax ? '（これ以上濃くできません）' : '');
+}
+(function(){
+  var lb = document.getElementById('shadeLight'), db = document.getElementById('shadeDark'), rb = document.getElementById('shadeReset');
+  if (lb) lb.addEventListener('click', function(){ shadeDelta = Math.min(64, shadeDelta + 8); shadeRender(); customSummary(); apply(); });
+  if (db) db.addEventListener('click', function(){ shadeDelta = Math.max(-64, shadeDelta - 8); shadeRender(); customSummary(); apply(); });
+  if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); customSummary(); apply(); });
+  shadeRender();
+})();
+function shadeBaseColors(){
+  var out = [];
+  var pat = CFG.patterns[curPattern];
+  if (pat) Object.keys(pat).forEach(function(k){ if (/^#[0-9a-fA-F]{6}$/.test(pat[k])) out.push(pat[k]); });
+  Object.keys(customRoles).forEach(function(r){ if (customRoles[r]) out.push(customRoles[r]); });
+  return out;
+}
 var __galLoaded = false;
 function openGalleryPanel(panel, onPick){
   function render(){
@@ -723,12 +796,12 @@ function apply(){
   var pat = CFG.patterns[curPattern];
   Object.keys(CFG.roles).forEach(function(role){
     var vs = CFG.roles[role]; if (!vs || !vs.length) return;
-    vs.forEach(function(v){ rootEl.style.setProperty(v, pat ? (pat[role] || '') : ''); });
+    vs.forEach(function(v){ rootEl.style.setProperty(v, pat ? shadeHex(pat[role] || '') : ''); });
   });
   Object.keys(customRoles).forEach(function(role){
     var hex = customRoles[role];
     if (!hex || !CFG.roles[role]) return;
-    CFG.roles[role].forEach(function(v){ rootEl.style.setProperty(v, hex); });
+    CFG.roles[role].forEach(function(v){ rootEl.style.setProperty(v, shadeHex(hex)); });
   });
   /* per-sample pattern fixes: dual-use bands / fixed-color elements whose
      colors cannot follow the pattern through vars alone (non-orig only) */
@@ -736,7 +809,7 @@ function apply(){
   if (CFG.fixes && CFG.fixes.length){
     if (!fixEl){ fixEl = d.createElement('style'); fixEl.id = 'pvFix'; d.head.appendChild(fixEl); }
     fixEl.textContent = pat ? CFG.fixes.map(function(f){
-      return f.replace(/\{(\w+)\}/g, function(m, k){ return pat[k] || m; });
+      return f.replace(/\{(\w+)\}/g, function(m, k){ return shadeHex(pat[k] || m); });
     }).join('\n') : '';
   } else if (fixEl){ fixEl.textContent = ''; }
   /* name (only rewritten once the user actually edits it, so the
@@ -1332,6 +1405,9 @@ function buildSummary(){
   if (customRoles.bg) items.push(['背景の色（お客様指定）', customRoles.bg]);
   if (customRoles.ink) items.push(['文字の色（お客様指定）', customRoles.ink]);
   if (customRoles.accent) items.push(['ポイントの色（お客様指定）', customRoles.accent]);
+  if (customRoles.dim) items.push(['うすい文字の色（お客様指定）', customRoles.dim]);
+  if (customRoles.deep) items.push(['ポイントの濃い色（お客様指定）', customRoles.deep]);
+  if (shadeDelta !== 0) items.push(['色の濃さ', shadeDelta > 0 ? ('うすく ' + (shadeDelta / 8) + '段階') : ('濃く ' + (-shadeDelta / 8) + '段階')]);
   if (on('t-name')) items.push(['お店の名前', val('f-name')]);
   if (on('t-catch')) items.push(['キャッチコピー', val('f-catch')]);
   if (CFG.leadSel && on('t-lead')) items.push(['紹介文', val('f-lead')]);
