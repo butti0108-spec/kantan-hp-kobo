@@ -124,6 +124,24 @@ footer a{color:var(--blue-deep)}
 .ctiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .ctile{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer;padding:0}
 .ctile.sel{border-color:#0052B5;box-shadow:0 0 0 2px #0052B5}
+.acc-bar{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.acc-arw{float:right}
+.acc-opts{margin-top:8px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.acc-opts button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-size:15.5px;font-family:inherit;cursor:pointer}
+.acc-opts button:last-child{border-bottom:0}
+.acc-opts button.sel{background:#EAF1FB;font-weight:700}
+.domacc{display:contents}
+.domtld-bar{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer;font-weight:700}
+.domtld-opts{flex:1 1 100%;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-top:2px}
+.domtld-opts button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-size:15px;font-family:inherit;cursor:pointer}
+.domtld-opts button:last-child{border-bottom:0}
+.domtld-opts button.sel{background:#EAF1FB;font-weight:700}
+.galrow{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
+.galbtn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.galthumb img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}
+.galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.galitem{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
+.galitem img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}
 </style>
   <fieldset id="fs-colors">
     <legend>箇所ごとの色設定</legend>
@@ -310,9 +328,9 @@ footer a{color:var(--blue-deep)}
     <p class="hint">ご希望の場合は、取得・設定の5,000円をお支払いに合わせてお支払いいただきます。使いたい文字列を、第三希望までお書きください。</p>
     <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
     <div id="domainBox" style="display:none">
-      <div class="domrow"><span class="domlab">第1希望</span><input type="text" class="domstr" data-slot="1" placeholder="example" autocomplete="off"><select class="domtld" data-slot="1"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="1" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
-      <div class="domrow"><span class="domlab">第2希望</span><input type="text" class="domstr" data-slot="2" placeholder="任意" autocomplete="off"><select class="domtld" data-slot="2"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="2" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
-      <div class="domrow"><span class="domlab">第3希望</span><input type="text" class="domstr" data-slot="3" placeholder="任意" autocomplete="off"><select class="domtld" data-slot="3"><option value=".com">.com</option><option value=".jp">.jp</option><option value=".co.jp">.co.jp</option><option value=".net">.net</option><option value=".shop">.shop</option><option value="other">その他</option></select><input type="text" class="domother" data-slot="3" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第1希望</span><input type="text" class="domstr" data-slot="1" placeholder="example" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="1" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="1" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="1" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第2希望</span><input type="text" class="domstr" data-slot="2" placeholder="任意" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="2" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="2" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="2" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第3希望</span><input type="text" class="domstr" data-slot="3" placeholder="任意" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="3" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="3" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="3" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
       <p class="hint" id="domErr" style="display:none;color:#c0392b">第1希望の文字列を入力してください。</p>
     </div>
   </div>
@@ -448,6 +466,54 @@ document.querySelectorAll('.creset').forEach(function(b){
   });
 });
 customSummary();
+var __galLoaded = false;
+function openGalleryPanel(panel, onPick){
+  function render(){
+    panel.innerHTML = '';
+    if (!window.KOBO_GALLERY){ panel.innerHTML = '<p class="hint">ギャラリーを読み込めませんでした。</p>'; return; }
+    window.KOBO_GALLERY.forEach(function(item){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'galitem';
+      var im = document.createElement('img'); im.src = item.src; im.alt = '';
+      b.appendChild(im);
+      b.addEventListener('click', function(){ onPick(item); });
+      panel.appendChild(b);
+    });
+  }
+  if (window.KOBO_GALLERY){ render(); return; }
+  if (!__galLoaded){
+    __galLoaded = true;
+    var sc = document.createElement('script');
+    sc.src = 'gallery.js';
+    sc.onload = render;
+    sc.onerror = render;
+    document.head.appendChild(sc);
+  } else {
+    var iv = setInterval(function(){ if (window.KOBO_GALLERY){ clearInterval(iv); render(); } }, 200);
+    setTimeout(function(){ clearInterval(iv); }, 5000);
+  }
+}
+document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(function(inp){
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'galbtn'; btn.textContent = 'ギャラリーから選ぶ';
+  btn.style.marginTop = '8px';
+  var panel = document.createElement('div');
+  panel.className = 'galpanel'; panel.style.display = 'none';
+  inp.parentElement.appendChild(btn);
+  inp.parentElement.appendChild(panel);
+  btn.addEventListener('click', function(){
+    if (panel.style.display !== 'none'){ panel.style.display = 'none'; return; }
+    panel.style.display = 'flex';
+    openGalleryPanel(panel, function(item){
+      fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
+        var f = new File([blob], 'gallery.jpg', { type: blob.type || 'image/jpeg' });
+        try { var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch(e){}
+        panel.style.display = 'none';
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+  });
+});
 
 /* ---------- switches + shutters (all units, discovered from the DOM) ---------- */
 document.querySelectorAll('.switch input[id^="t-"]').forEach(function(t){
@@ -1059,23 +1125,58 @@ function buildFrames(){
       '<button type="button" data-fr-up="' + fi + '">↑ 上へ</button>' +
       '<button type="button" data-fr-dn="' + fi + '">↓ 下へ</button>' +
       '<button type="button" data-fr-del="' + fi + '">削除</button></span></div>';
-    html += '<label>枠の形（写真の枚数）</label><select data-fr-count="' + fi + '">' +
-      [1, 2, 3, 4].map(function(n){ return '<option value="' + n + '"' + (fr.count === n ? ' selected' : '') + '>' + n + '枚</option>'; }).join('') + '</select>';
+    html += '<label>枠の形（写真の枚数）</label><div class="acc"><button type="button" class="acc-bar" data-fr-bar="' + fi + '">' + fr.count + '枚 <span class="acc-arw">▾</span></button>' +
+      '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
+      [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
     for (var si = 0; si < fr.count; si++){
-      html += '<label>' + (si + 1) + '枚目</label><input type="file" accept="image/*" data-fr-file="' + fi + '-' + si + '">';
+      html += '<label>' + (si + 1) + '枚目</label><input type="file" accept="image/*" data-fr-file="' + fi + '-' + si + '">' +
+        '<div class="galrow"><button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
+        '<span class="galthumb" data-fr-galthumb="' + fi + '-' + si + '">' + (fr.urls[si] ? '<img src="' + fr.urls[si] + '" alt="">' : '') + '</span></div>' +
+        '<div class="galpanel" data-fr-galpanel="' + fi + '-' + si + '" style="display:none"></div>';
     }
     html += '<p class="hint">置く場所：' + framePosLabel(fr) + '（上下のボタンで動かせます）</p>';
     div.innerHTML = html;
     box.appendChild(div);
   });
-  box.querySelectorAll('[data-fr-count]').forEach(function(sel){
-    sel.addEventListener('change', function(){
-      var fr = framesData[+sel.getAttribute('data-fr-count')];
-      var n = +sel.value;
+  box.querySelectorAll('[data-fr-bar]').forEach(function(bar){
+    bar.addEventListener('click', function(){
+      var opts = box.querySelector('[data-fr-opts="' + bar.getAttribute('data-fr-bar') + '"]');
+      if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+  box.querySelectorAll('[data-fr-opt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-fr-opt').split('-');
+      var fr = framesData[+parts[0]], n = +parts[1];
       while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
       while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
       fr.count = n;
       buildFrames(); apply();
+    });
+  });
+  box.querySelectorAll('[data-fr-gal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-fr-gal');
+      var panel = box.querySelector('[data-fr-galpanel="' + key + '"]');
+      if (!panel) return;
+      if (panel.style.display !== 'none'){ panel.style.display = 'none'; return; }
+      panel.style.display = 'flex';
+      openGalleryPanel(panel, function(item){
+        var parts = key.split('-');
+        var fr = framesData[+parts[0]], si = +parts[1];
+        fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
+          var f = new File([blob], 'gallery.jpg', { type: blob.type || 'image/jpeg' });
+          if (fr.urls[si]) URL.revokeObjectURL(fr.urls[si]);
+          fr.files[si] = f;
+          fr.urls[si] = URL.createObjectURL(f);
+          var inp = box.querySelector('[data-fr-file="' + key + '"]');
+          if (inp){ try { var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch(e){} }
+          var th = box.querySelector('[data-fr-galthumb="' + key + '"]');
+          if (th) th.innerHTML = '<img src="' + fr.urls[si] + '" alt="">';
+          panel.style.display = 'none';
+          apply();
+        });
+      });
     });
   });
   box.querySelectorAll('[data-fr-file]').forEach(function(inp){
@@ -1340,8 +1441,8 @@ function domainPairs(){
     var v = inp.value.trim();
     if (!v) return;
     var slot = inp.getAttribute('data-slot');
-    var sel = document.querySelector('.domtld[data-slot="' + slot + '"]');
-    var tld = sel ? sel.value : '.com';
+    var sel = document.querySelector('.domtld-bar[data-slot="' + slot + '"]');
+    var tld = sel ? (sel.getAttribute('data-val') || '.com') : '.com';
     if (tld === 'other'){
       var o = document.querySelector('.domother[data-slot="' + slot + '"]');
       var ov = o ? o.value.trim() : '';
@@ -1354,11 +1455,25 @@ function domainPairs(){
 document.querySelectorAll('.domstr,.domother').forEach(function(inp){
   inp.addEventListener('input', function(){ wishApply(); if (typeof payReady === 'function') payReady(); });
 });
-document.querySelectorAll('.domtld').forEach(function(sel){
-  sel.addEventListener('change', function(){
-    var o = document.querySelector('.domother[data-slot="' + sel.getAttribute('data-slot') + '"]');
-    if (o) o.style.display = sel.value === 'other' ? '' : 'none';
-    wishApply();
+document.querySelectorAll('.domtld-bar').forEach(function(bar){
+  bar.addEventListener('click', function(){
+    var opts = document.querySelector('.domtld-opts[data-slot="' + bar.getAttribute('data-slot') + '"]');
+    if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+  });
+});
+document.querySelectorAll('.domtld-opts').forEach(function(opts){
+  opts.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var slot = opts.getAttribute('data-slot');
+      var v = btn.getAttribute('data-tld');
+      var bar = document.querySelector('.domtld-bar[data-slot="' + slot + '"]');
+      if (bar){ bar.setAttribute('data-val', v); bar.innerHTML = (v === 'other' ? 'その他' : v) + ' <span class="acc-arw">▾</span>'; }
+      opts.querySelectorAll('button').forEach(function(b){ b.classList.toggle('sel', b === btn); });
+      opts.style.display = 'none';
+      var o = document.querySelector('.domother[data-slot="' + slot + '"]');
+      if (o) o.style.display = v === 'other' ? '' : 'none';
+      wishApply();
+    });
   });
 });
 var termsBox = document.getElementById('termsBox');
