@@ -4806,7 +4806,7 @@
   function buildFolderOrderPayload() {
     const draft = buildDraftPayload();
     draft.colorFinalAck = true;
-    draft.freeRevisionNote = "作成後の無料修正は2回まで（期限なし）";
+    draft.freeRevisionNote = "無料修正は、サポート付きの場合に、公開するまで回数の制限なく承ります";
     draft.kind = "sample1man-order";
     draft.saveMode = "folder";
     return draft;
@@ -22236,7 +22236,7 @@
     if (state.custom === "full") notes.push("全体の独自構成は、個別の見積もりです。その費用は、上の金額に含まれていません。");
     if (state.support === "online") {
       total += 5000;
-      notes.push("サポートは＋5,000円です。ビデオ通話1時間と、修正2回まで無料（期限なし）が付きます。後から付ける場合は、差額だけです。");
+      notes.push("サポートは＋5,000円です。ビデオ通話1時間と、公開するまで何度でも修正できることが付きます。後から付ける場合は、差額だけです。");
     }
     if (state.support === "visit") notes.push("訪問サポートは5万円からです。基本プランを含みます。訪問先によっては、追加料金が別にかかります。");
     const from = state.custom === "partial" || state.support === "visit";
@@ -25014,7 +25014,7 @@
 
     const meta = collectSettings();
     meta.colorFinalAck = true;
-    meta.freeRevisionNote = "作成後の無料修正は2回まで（期限なし）";
+    meta.freeRevisionNote = "無料修正は、サポート付きの場合に、公開するまで回数の制限なく承ります";
     if (samplePriceState().domain === "own") meta.ownDomain = sampleOwnDomainName();
     const zip = new JSZip();
     zip.file("order.json", JSON.stringify(meta, null, 2));
@@ -25033,7 +25033,7 @@
       "追加: " + JSON.stringify(meta.extras),
       "画像・文字の確定: " + JSON.stringify(meta.confirmed),
       "色最終確認: はい",
-      "無料修正: 作成後2回まで（期限なし）",
+      "無料修正: サポート付きの場合、公開するまで回数の制限なし",
       "使いたいアドレス: " + (meta.ownDomain || "(なし)"),
       "URLローマ字希望: " + ((meta.fields && meta.fields.url_slug_wish) || "(なし)"),
       "",
