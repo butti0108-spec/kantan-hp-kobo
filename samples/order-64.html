@@ -107,11 +107,16 @@ footer a{color:var(--blue-deep)}
   <fieldset>
     <legend>色パターン</legend>
     <p class="hint">まず色を選んでください。押すとプレビューの色が変わります。</p>
-    <button type="button" class="patbtn sel" data-pat="orig"><span class="dots"><span class="dot" style="background:#f7f2e7"></span><span class="dot" style="background:#6b4a2f"></span><span class="dot" style="background:#3a2e22"></span></span>見本の色（見本の色）</button>
-    <button type="button" class="patbtn" data-pat="ai"><span class="dots"><span class="dot" style="background:#1c2b4d"></span><span class="dot" style="background:#bfc9d8"></span><span class="dot" style="background:#e9ecf2"></span></span>藍と銀</button>
-    <button type="button" class="patbtn" data-pat="midori"><span class="dots"><span class="dot" style="background:#1d4030"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ecf0e2"></span></span>緑と金</button>
-    <button type="button" class="patbtn" data-pat="enji"><span class="dots"><span class="dot" style="background:#472228"></span><span class="dot" style="background:#d9a45c"></span><span class="dot" style="background:#f2e7dd"></span></span>臙脂と金</button>
-    <button type="button" class="patbtn" data-pat="sumi"><span class="dots"><span class="dot" style="background:#26241f"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ece7db"></span></span>墨と金</button>
+    <button type="button" class="patbtn sel" data-pat="orig"><span class="dots"><span class="dot" style="background:#f7f2e7"></span><span class="dot" style="background:#6b4a2f"></span><span class="dot" style="background:#3a2e22"></span></span>見本の色</button>
+    <button type="button" class="patbtn" data-pat="ai"><span class="dots"><span class="dot" style="background:#1c2b4d"></span><span class="dot" style="background:#bfc9d8"></span><span class="dot" style="background:#e9ecf2"></span></span>ネイビー</button>
+    <button type="button" class="patbtn" data-pat="midori"><span class="dots"><span class="dot" style="background:#1d4030"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ecf0e2"></span></span>グリーン</button>
+    <button type="button" class="patbtn" data-pat="enji"><span class="dots"><span class="dot" style="background:#472228"></span><span class="dot" style="background:#d9a45c"></span><span class="dot" style="background:#f2e7dd"></span></span>バーガンディ</button>
+    <button type="button" class="patbtn" data-pat="sumi"><span class="dots"><span class="dot" style="background:#26241f"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ece7db"></span></span>チャコール</button>
+    <button type="button" class="patbtn" data-pat="shiro"><span class="dots"><span class="dot" style="background:#f8f6f1"></span><span class="dot" style="background:#0052B5"></span><span class="dot" style="background:#26241f"></span></span>ホワイト</button>
+    <button type="button" class="patbtn" data-pat="amber"><span class="dots"><span class="dot" style="background:#3a2a12"></span><span class="dot" style="background:#e0a83c"></span><span class="dot" style="background:#f5ead2"></span></span>アンバー</button>
+    <button type="button" class="patbtn" data-pat="gray"><span class="dots"><span class="dot" style="background:#2e3236"></span><span class="dot" style="background:#b8c4cc"></span><span class="dot" style="background:#eceff1"></span></span>グレー</button>
+    <button type="button" class="patbtn" data-pat="teal"><span class="dots"><span class="dot" style="background:#0f3538"></span><span class="dot" style="background:#7fc8bc"></span><span class="dot" style="background:#e2f0ee"></span></span>ティール</button>
+    <button type="button" class="patbtn" data-pat="purple"><span class="dots"><span class="dot" style="background:#2e2140"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ede7f5"></span></span>パープル</button>
     <p class="hint">色パターンは、すべての型で共通です。業種や写真に関係なく、お好きなものを選べます。</p>
   </fieldset>
 
@@ -178,21 +183,10 @@ footer a{color:var(--blue-deep)}
 .shadestick .cpart{margin-top:0}
 </style>
   <fieldset id="fs-colors">
-    <legend>色を細かく調整する</legend>
-    <p class="hint">色パターンを選んだあと、気になる所だけ色を変えられます。変えなければ、パターンの色のままです。色パターンを変えても、ここで決めた色は残ります。</p>
-    <div class="cpart"><span class="cpart-name">色の濃さ</span></div>
+    <legend>色の濃さ</legend>
+    <p class="hint">選んだ色を、全体にうすく／濃くできます。</p>
     <div class="shadebtns"><button type="button" id="shadeLight">うすくする</button><button type="button" id="shadeDark">濃くする</button><button type="button" id="shadeReset">標準に戻す</button></div>
     <p class="hint" id="shadeState">今は標準の濃さです</p>
-    <div class="cpart"><span class="cpart-name">背景の色</span><span class="cchip" id="cchip-bg"></span><button type="button" class="creset" data-role="bg">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="bg" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="bg" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
-    <div class="cpart"><span class="cpart-name">見出しの色</span><span class="cchip" id="cchip-accent"></span><button type="button" class="creset" data-role="accent">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="accent" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="accent" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
-    <div class="cpart"><span class="cpart-name">大きい文字の色</span><span class="cchip" id="cchip-deep"></span><button type="button" class="creset" data-role="deep">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="deep" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="deep" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
-    <div class="cpart"><span class="cpart-name">文字の色</span><span class="cchip" id="cchip-ink"></span><button type="button" class="creset" data-role="ink">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="ink" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="ink" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
-    <div class="cpart"><span class="cpart-name">小さい文字の色</span><span class="cchip" id="cchip-dim"></span><button type="button" class="creset" data-role="dim">パターンの色に戻す</button></div>
-    <div class="ctiles"><button type="button" class="ctile" data-role="dim" data-color="#131417" style="background:#131417" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#1c2b4d" style="background:#1c2b4d" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#0052B5" style="background:#0052B5" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#1d4030" style="background:#1d4030" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#472228" style="background:#472228" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#7a1f1f" style="background:#7a1f1f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#5b4a2f" style="background:#5b4a2f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#75705f" style="background:#75705f" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#c8a45c" style="background:#c8a45c" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#e9ecf2" style="background:#e9ecf2" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#ece7db" style="background:#ece7db" aria-label="この色にする"></button><button type="button" class="ctile" data-role="dim" data-color="#f8f6f1" style="background:#f8f6f1" aria-label="この色にする"></button></div>
   </fieldset>
 
   <fieldset id="fs-frames">
@@ -446,7 +440,7 @@ footer a{color:var(--blue-deep)}
 </div>
 
 <script>
-var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "本屋 ひなた", "initCatch": "本屋 ひなた", "initLead": "店主が選んだ棚を、歩くように。", "containerSel": ".shelves", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": "b", "kind": "t"}, {"k": "k", "sel": ".au", "kind": "t"}, {"k": "p", "sel": ".pr", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.newin", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--cha"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "藍と銀", "midori": "緑と金", "enji": "臙脂と金", "sumi": "墨と金"}, "fixes": [], "accentVar": "--cha", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.newin"], ["fs-list", "section.shelves"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "店主の推し棚", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A1p} ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["読み聞かせ会", "住所", "営業時間"], "sample": "64-bookstore-hinata.html", "subLabel": "新しく入った本", "subTexts": [{"label": "見出し", "init": "新しく入った本", "path": [1, 0], "pre": "", "post": ""}, {"label": "名前1", "init": "『駅前の花屋』", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者1", "init": "藤原 なつ", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "NEW", "path": [3, 1, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間1", "init": "1,540円", "path": [3, 1, 2, 0], "pre": "", "post": ""}, {"label": "名前2", "init": "『冬の灯台』", "path": [3, 3, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者2", "init": "青木 遥", "path": [3, 3, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "NEW", "path": [3, 3, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間2", "init": "1,870円", "path": [3, 3, 2, 0], "pre": "", "post": ""}, {"label": "名前3", "init": "『ことりの手紙』", "path": [3, 5, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者3", "init": "石田 ゆき", "path": [3, 5, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "NEW", "path": [3, 5, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間3", "init": "1,210円", "path": [3, 5, 2, 0], "pre": "", "post": ""}]};
+var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "本屋 ひなた", "initCatch": "本屋 ひなた", "initLead": "店主が選んだ棚を、歩くように。", "containerSel": ".shelves", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": "b", "kind": "t"}, {"k": "k", "sel": ".au", "kind": "t"}, {"k": "p", "sel": ".pr", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.newin", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--cha"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--cha", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.newin"], ["fs-list", "section.shelves"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "店主の推し棚", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A1p} ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["読み聞かせ会", "住所", "営業時間"], "sample": "64-bookstore-hinata.html", "subLabel": "新しく入った本", "subTexts": [{"label": "見出し", "init": "新しく入った本", "path": [1, 0], "pre": "", "post": ""}, {"label": "名前1", "init": "『駅前の花屋』", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者1", "init": "藤原 なつ", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "NEW", "path": [3, 1, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間1", "init": "1,540円", "path": [3, 1, 2, 0], "pre": "", "post": ""}, {"label": "名前2", "init": "『冬の灯台』", "path": [3, 3, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者2", "init": "青木 遥", "path": [3, 3, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "NEW", "path": [3, 3, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間2", "init": "1,870円", "path": [3, 3, 2, 0], "pre": "", "post": ""}, {"label": "名前3", "init": "『ことりの手紙』", "path": [3, 5, 0, 0, 0], "pre": "", "post": ""}, {"label": "作者3", "init": "石田 ゆき", "path": [3, 5, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "NEW", "path": [3, 5, 1, 0], "pre": "", "post": ""}, {"label": "料金・時間3", "init": "1,210円", "path": [3, 5, 2, 0], "pre": "", "post": ""}]};
 var listData = [{"n": "『夕日の町の郵便屋』", "k": "三島 陽子", "p": "1,760円"}, {"n": "『海辺の図書室』", "k": "佐伯 凛", "p": "1,540円"}, {"n": "『台所の道具帖』", "k": "井上 かなえ", "p": "1,980円"}, {"n": "『小さな庭の一年』", "k": "高橋 緑", "p": "1,650円"}, {"n": "『こぐまのパン屋さん』", "k": "森下 あかり", "p": "1,320円"}, {"n": "『お月さまの電車』", "k": "中村 そら", "p": "1,430円"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -494,32 +488,6 @@ document.querySelectorAll('.patbtn').forEach(function(btn){
     apply(); shadeRender();
   });
 });
-var customRoles = { bg: null, ink: null, accent: null, dim: null, deep: null };
-function customSummary(){
-  Object.keys(customRoles).forEach(function(role){
-    var chip = document.getElementById('cchip-' + role);
-    if (chip) chip.style.background = customRoles[role] ? shadeHex(customRoles[role]) : 'transparent';
-    document.querySelectorAll('.ctile[data-role="' + role + '"]').forEach(function(t){
-      t.classList.toggle('sel', !!customRoles[role] && t.getAttribute('data-color') === customRoles[role]);
-    });
-  });
-  if (typeof shadeRender === 'function') shadeRender();
-}
-document.querySelectorAll('.ctile').forEach(function(t){
-  t.addEventListener('click', function(){
-    customRoles[t.getAttribute('data-role')] = t.getAttribute('data-color');
-    customSummary();
-    apply();
-  });
-});
-document.querySelectorAll('.creset').forEach(function(b){
-  b.addEventListener('click', function(){
-    customRoles[b.getAttribute('data-role')] = null;
-    customSummary();
-    apply();
-  });
-});
-customSummary();
 var shadeDelta = 0;
 function shadeAdj(hex, delta){
   var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
@@ -572,9 +540,9 @@ function shadeRender(){
 }
 (function(){
   var lb = document.getElementById('shadeLight'), db = document.getElementById('shadeDark'), rb = document.getElementById('shadeReset');
-  if (lb) lb.addEventListener('click', function(){ shadeDelta = Math.min(64, shadeDelta + 8); shadeRender(); customSummary(); apply(); });
-  if (db) db.addEventListener('click', function(){ shadeDelta = Math.max(-64, shadeDelta - 8); shadeRender(); customSummary(); apply(); });
-  if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); customSummary(); apply(); });
+  if (lb) lb.addEventListener('click', function(){ shadeDelta = Math.min(64, shadeDelta + 8); shadeRender(); apply(); });
+  if (db) db.addEventListener('click', function(){ shadeDelta = Math.max(-64, shadeDelta - 8); shadeRender(); apply(); });
+  if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); apply(); });
   shadeRender();
 })();
 /* 色の細かい調整は、色タブの中にそのまま並べる（アコーディオンにはしない） */
@@ -657,7 +625,6 @@ function shadeBaseColors(){
   var out = [];
   var pat = CFG.patterns[curPattern];
   if (pat) Object.keys(pat).forEach(function(k){ if (/^#[0-9a-fA-F]{6}$/.test(pat[k])) out.push(pat[k]); });
-  Object.keys(customRoles).forEach(function(r){ if (customRoles[r]) out.push(customRoles[r]); });
   return out;
 }
 var __galLoaded = false;
@@ -1000,11 +967,6 @@ function apply(){
   Object.keys(CFG.roles).forEach(function(role){
     var vs = CFG.roles[role]; if (!vs || !vs.length) return;
     vs.forEach(function(v){ rootEl.style.setProperty(v, pat ? shadeHex(pat[role] || '') : ''); });
-  });
-  Object.keys(customRoles).forEach(function(role){
-    var hex = customRoles[role];
-    if (!hex || !CFG.roles[role]) return;
-    CFG.roles[role].forEach(function(v){ rootEl.style.setProperty(v, shadeHex(hex)); });
   });
   /* per-sample pattern fixes: dual-use bands / fixed-color elements whose
      colors cannot follow the pattern through vars alone (non-orig only) */
@@ -1613,11 +1575,6 @@ if (addFrameBtn) addFrameBtn.addEventListener('click', function(){
 function buildSummary(){
   var items = [];
   items.push(['色パターン', CFG.patNames[curPattern]]);
-  if (customRoles.bg) items.push(['背景の色（お客様指定）', customRoles.bg]);
-  if (customRoles.ink) items.push(['文字の色（お客様指定）', customRoles.ink]);
-  if (customRoles.accent) items.push(['見出しの色（お客様指定）', customRoles.accent]);
-  if (customRoles.dim) items.push(['小さい文字の色（お客様指定）', customRoles.dim]);
-  if (customRoles.deep) items.push(['大きい文字の色（お客様指定）', customRoles.deep]);
   if (shadeDelta !== 0) items.push(['色の濃さ', shadeDelta > 0 ? ('うすく ' + (shadeDelta / 8) + '段階') : ('濃く ' + (-shadeDelta / 8) + '段階')]);
   if (on('t-name')) items.push(['お店の名前', val('f-name')]);
   if (on('t-catch')) items.push(['キャッチコピー', val('f-catch')]);
