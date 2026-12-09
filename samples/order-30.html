@@ -89,6 +89,10 @@ iframe{width:100%;height:640px;border:0;display:block;transform-origin:top left}
 footer{margin:34px 0 30px;font-size:12.5px;color:var(--ink-dim);text-align:center}
 footer a{color:var(--blue-deep)}
 </style>
+<style data-phrase-break="2026-12-09">
+h1,h2,h3,h4,button,.btn,[class*="catch"],[class*="lead"],legend{word-break:auto-phrase;text-wrap:balance}
+p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -439,7 +443,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 </div>
 
 <footer>
-  <p><a href="index.html">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
+  <p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
 </footer>
 </div>
 
@@ -637,11 +641,22 @@ var __galLoaded = false;
 var galPickCallback = null;
 var galCat = '';
 var galLoaded = false, galLoading = false, galPending = null;
+var KOBO_TAG_MAP = [['飲食','foodshop'],['カフェ','cafe'],['サロン','salon'],['美容','salon'],['占い','fortune'],['整体','clinic'],['治療','clinic'],['教室','school'],['スクール','school'],['スポーツ','sports'],['健康','sports'],['商店','shop'],['小売','shop'],['士業','office'],['事務所','office'],['工房','craft'],['制作','craft'],['宿','hotel'],['観光','hotel'],['サークル','event'],['イベント','event'],['料理','food'],['花','florist'],['ペット','pet'],['動物','animal'],['ヨガ','yoga'],['パン','bakery'],['ベーカリー','bakery'],['バー','bar'],['居酒屋','izakaya'],['ラーメン','ramen'],['スイーツ','sweets'],['クリニック','clinic'],['歯科','clinic'],['写真','studio'],['スタジオ','studio']];
+function galTagsFor(text){ var t=[]; KOBO_TAG_MAP.forEach(function(m){ if(text && text.indexOf(m[0])>=0 && t.indexOf(m[1])<0) t.push(m[1]); }); return t.length?t:['sonota']; }
 function galAllItems(){
   var items = [];
-  (window.KOBO_GALLERY || []).forEach(function(g){ items.push({ label: g.name || g.alt || '', kind: g.cat || '', cat: '工房のフリー写真', src: g.src }); });
-  (window.KOBO_GALLERY_SAMPLES || []).forEach(function(g){ items.push({ label: g.n, kind: g.k, cat: '見本の写真', src: g.d }); });
+  (window.KOBO_GALLERY_CATALOG || []).forEach(function(g){ items.push({ label: g.label || '', tags: g.tags || [], src: g.src }); });
+  (window.KOBO_GALLERY || []).forEach(function(g){ items.push({ label: g.name || g.alt || '', tags: g.tags || galTagsFor((g.cat||'')+' '+(g.name||'')), src: g.src }); });
+  (window.KOBO_GALLERY_SAMPLES || []).forEach(function(g){ items.push({ label: g.n, tags: galTagsFor((g.k||'')+' '+(g.n||'')), src: g.d }); });
   return items;
+}
+function galChipsHtml(){
+  var labels = window.KOBO_TAG_LABELS || {};
+  var seen = {};
+  galAllItems().forEach(function(it){ it.tags.forEach(function(t){ seen[t]=1; }); });
+  var h = '<button type="button" class="gchip on" data-cat="">すべて</button>';
+  Object.keys(labels).forEach(function(t){ if(seen[t] && t!=='card-upper') h += '<button type="button" class="gchip" data-cat="' + t + '">' + labels[t] + '</button>'; });
+  return h;
 }
 function galEnsureWin(){
   if (document.getElementById('galWin')) return;
@@ -652,9 +667,7 @@ function galEnsureWin(){
       '<div class="galwin-head"><span class="galwin-title">ギャラリーから選ぶ</span><button type="button" class="galwin-close">閉じる</button></div>' +
       '<input type="text" class="galwin-q" placeholder="写真を探す（店の名前・業種など）">' +
       '<div class="galwin-chips">' +
-        '<button type="button" class="gchip on" data-cat="">すべて</button>' +
-        '<button type="button" class="gchip" data-cat="見本の写真">見本の写真</button>' +
-        '<button type="button" class="gchip" data-cat="工房のフリー写真">工房のフリー写真</button>' +
+        galChipsHtml() +
       '</div>' +
       '<p class="galwin-count"></p>' +
     '</div>' +
@@ -685,26 +698,28 @@ function galFiltered(){
   var qEl = document.querySelector('.galwin-q');
   if (qEl) q = qEl.value.trim();
   return galAllItems().filter(function(it){
-    if (galCat && it.cat !== galCat) return false;
-    if (q && (it.label + ' ' + it.kind + ' ' + it.cat).indexOf(q) === -1) return false;
+    if (galCat && it.tags.indexOf(galCat) < 0) return false;
+    if (q && (it.label + ' ' + it.tags.map(function(t){return (window.KOBO_TAG_LABELS||{})[t]||t;}).join(' ')).indexOf(q) === -1) return false;
     return true;
   });
 }
 function renderGal(){
+  var chips = document.querySelector('.galwin-chips');
+  if (chips && chips.querySelectorAll('.gchip').length < 2) chips.innerHTML = galChipsHtml();
   var grid = document.querySelector('.galwin-grid');
   if (!grid) return;
   var items = galFiltered();
   document.querySelector('.galwin-count').textContent = items.length + '枚あります';
   document.querySelector('.galwin-empty').style.display = items.length ? 'none' : '';
   grid.innerHTML = items.map(function(it, i){
-    return '<button type="button" class="gitem" data-i="' + i + '"><img loading="lazy" src="' + it.src + '" alt=""><span>' + it.label + (it.kind ? '（' + it.kind + '）' : '') + '</span></button>';
+    return '<button type="button" class="gitem" data-i="' + i + '"><img loading="lazy" src="' + it.src + '" alt=""><span>' + it.label + '</span></button>';
   }).join('');
 }
 function loadGalData(done){
   if (galLoaded){ done(); return; }
   if (galLoading){ galPending = done; return; }
   galLoading = true;
-  var files = ['gallery.js', 'gallery-samples-a.js', 'gallery-samples-b.js'];
+  var files = ['gallery-catalog.js', 'gallery.js', 'gallery-samples-a.js', 'gallery-samples-b.js'];
   var left = files.length;
   files.forEach(function(fn){
     var sc = document.createElement('script');
@@ -825,6 +840,7 @@ document.querySelectorAll('.switch input[id^="t-"]').forEach(function(t){
 /* ---------- repeatable rows in the form ---------- */
 function buildRows(containerId, data, labels, keys){
   var box = document.getElementById(containerId);
+  if (!box) return;
   box.innerHTML = '';
   data.forEach(function(row, i){
     var div = document.createElement('div');
@@ -855,11 +871,11 @@ function buildRows(containerId, data, labels, keys){
 var LIST_LABELS = FIELD_KEYS.map(function(k){ return FIELD_LABELS[k]; });
 function buildItems(){ buildRows('itemRows', listData, LIST_LABELS, FIELD_KEYS); }
 function buildFaqs(){ buildRows('faqRows', faqData, ['質問','答え'], ['q','a']); }
-document.getElementById('addItem').addEventListener('click', function(){
+(document.getElementById('addItem')||{addEventListener:function(){}}).addEventListener('click', function(){
   var row = {}; FIELD_KEYS.forEach(function(k){ row[k] = ''; });
   listData.push(row); buildItems(); apply();
 });
-document.getElementById('addFaq').addEventListener('click', function(){
+(document.getElementById('addFaq')||{addEventListener:function(){}}).addEventListener('click', function(){
   faqData.push({q:'', a:''}); buildFaqs(); apply();
 });
 
@@ -887,7 +903,7 @@ function setRowField(rowEl, f, row){
     if (!doneOt) rowEl.insertBefore(rowEl.ownerDocument.createTextNode(row[f.k]), rowEl.firstChild);
     return;
   }
-  var el = qf(rowEl, f); if (!el) return;
+  var el = qf(rowEl, f); if (!el){ if (!row[f.k]) return; el = rowEl.ownerDocument.createElement('span'); if (/^\.[\w-]+$/.test(f.sel)) el.className = f.sel.slice(1); el.textContent = row[f.k]; rowEl.appendChild(el); return; }
   if (f.kind === 'ns'){
     el.innerHTML = esc(row[f.k]) + (row.d ? '<small>' + esc(row.d) + '</small>' : '');
   } else if (f.kind === 'liName' || f.kind === 'mt'){
@@ -1229,6 +1245,7 @@ function apply(){
           var bb = el.querySelector(CFG.badgeSel);
           if (bb) bb.remove();
         }
+        if (el.textContent.indexOf(f.a) < 0){ var ap = d.createElement('p'); ap.textContent = f.a; el.appendChild(ap); }
         holder.appendChild(el);
       });
     }
@@ -2311,7 +2328,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   function applyExtras(){
     var d = previewDoc(); if (!d || !d.body) return;
     /* texts: re-find by current/previous value + occurrence */
-    var nodes = textNodes(d);
+    var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
       if (ex.input.value === ex.init) return;
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
@@ -2328,6 +2345,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     extraImgs.forEach(function(ei){
       var im = imgs[ei.idx];
       if (!im) return;
+      im.style.display = ei.deleted ? 'none' : ''; var fig = im.closest('figure.kobo-extra-photo'); if (fig) fig.style.display = ei.deleted ? 'none' : '';
       im.src = ei.url || ei.orig;
       if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
     });
@@ -2396,6 +2414,8 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         '<div style="display:flex;align-items:center;gap:10px">' +
         '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
         '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">ギャラリーから選ぶ</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">この写真を削除する</button>' +
         '<input type="file" accept="image/*" style="display:none"></div>';
       fs.appendChild(div);
       var thumb = div.querySelector('img');
@@ -2461,6 +2481,18 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   var d0 = previewDoc();
   if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
 })();
+</script>
+<script>
+/* koboLeftFocus: choosing a left item moves the preview to it */
+document.addEventListener('focusin', function(e){
+  var el = e.target; if (!el.closest || !el.closest('#orderForm')) return;
+  var unit = el.closest('.unit, .rowbox, fieldset'); if (!unit) return;
+  var fs = el.closest('fieldset'); if (!fs) return;
+  var pair = (typeof SECTION_MAP !== 'undefined') ? SECTION_MAP.filter(function(p){ return p[0] === fs.id; })[0] : null;
+  if (!pair) return;
+  try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
+    var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
+});
 </script>
 </body>
 </html>
