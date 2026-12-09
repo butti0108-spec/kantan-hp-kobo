@@ -231,9 +231,9 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   </fieldset>
 
   <fieldset id="fs-sub">
-    <legend>今日の詰将棋</legend>
+    <legend>教室の様子</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">今日の詰将棋</span><label class="switch"><input type="checkbox" id="t-sub" checked><span class="track"></span></label></div>
+      <div class="unit-head"><span class="nm">教室の様子</span><label class="switch"><input type="checkbox" id="t-sub" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-sub"><div id="subRows"></div><p class="hint">このコーナーの文字や数字は、ここで書き換えられます。コーナー自体を入れる／入れないは、上のスイッチで選べます。</p></div>
       <div class="shutter" id="s-sub">この項目は使いません</div>
     </div>
@@ -447,7 +447,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 </div>
 
 <script>
-var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "将棋教室 一手堂", "initCatch": "将棋教室 一手堂", "initLead": "盤の前で、考える楽しさを。", "containerSel": ".list .rows", "containerIdx": 0, "rowSel": ".row", "groupSel": null, "fields": [{"k": "n", "sel": ".nm", "kind": "t"}, {"k": "p", "sel": ".pr", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": ".list .note", "subSel": "section.subsec", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--board-line"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.subsec"], ["fs-list", "section.list"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "教室と月謝", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A0} ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["住所", "開室"], "sample": "76-shogi-ittedo.html", "subLabel": "今日の詰将棋", "subTexts": [{"label": "見出し", "init": "今日の詰将棋", "path": [1, 0], "pre": "", "post": ""}, {"label": "説明文1", "init": "先手の番です。持ち駒は金一枚。三手で詰みます。盤を見て、まず自分で考えてみてください。", "path": [3, 0], "pre": "", "post": ""}, {"label": "説明文2", "init": "上が後手・下が先手", "path": [5, 3, 0, 0], "pre": "", "post": ""}, {"label": "説明文3", "init": "持ち駒：金", "path": [5, 3, 1, 0], "pre": "", "post": ""}, {"label": "開く所の文字", "init": "答えを見る", "path": [7, 1, 0], "pre": "", "post": ""}, {"label": "説明文4", "init": "一手目、玉の頭に金を打ちます。玉は逃げ場がなく、金を取り返すしかありません。そこで飛車を成り込んで、詰み上がりです。教室では、こうした短い詰将棋から読みの力を付けていきます。", "path": [7, 3, 0], "pre": "", "post": ""}]};
+var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "将棋教室 一手堂", "initCatch": "将棋教室 一手堂", "initLead": "盤の前で、考える楽しさを。", "containerSel": ".list .rows", "containerIdx": 0, "rowSel": ".row", "groupSel": null, "fields": [{"k": "n", "sel": ".nm", "kind": "t"}, {"k": "p", "sel": ".pr", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": ".list .note", "subSel": "section.subsec", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--board-line"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.subsec"], ["fs-list", "section.list"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "教室と月謝", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A0} ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["住所", "開室"], "sample": "76-shogi-ittedo.html", "subLabel": "教室の様子", "subTexts": [{"label": "見出し", "init": "教室の様子", "path": [1, 0], "pre": "", "post": ""}, {"label": "説明文", "init": "盤の前でじっくり考える時間を、大事にしています。初めての方も、駒の動きからゆっくり覚えられます。", "path": [3, 0], "pre": "", "post": ""}]};
 var listData = [{"n": "こども教室土曜 10:00〜11:30／駒の動きから", "p": "月 4,000円"}, {"n": "大人入門水曜 19:00〜20:30／ルールと対局", "p": "月 5,000円"}, {"n": "対局道場日曜 13:00〜17:00／自由対局と指導", "p": "1回 1,000円"}, {"n": "体験初回のみ・盤と駒は貸し出し", "p": "無料"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -2284,6 +2284,216 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   cv.scrollIntoView({behavior: 'smooth', block: 'start'});
   setTimeout(termsCheck, 60);
 });
+</script>
+<script>
+/* 全文字・全画像を編集可能にする追加分（2026-12-09 増渕さん原則）:
+   プレビューに出ている文字で、既存の入力欄に対応していないものを
+   自動で拾って入力欄を作る。2枚目以降の写真も個別に変えられる。 */
+(function(){
+  var pv = document.getElementById('pv');
+  if (!pv) return;
+  var extraTexts = [];   /* {init, prev, occ, label, input} */
+  var extraImgs = [];    /* {idx, orig, url, file, thumb} */
+  var built = false;
+
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function previewDoc(){ try { return pv.contentDocument; } catch(e){ return null; } }
+
+  function textNodes(d){
+    var out = [], walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), node;
+    while (node = walker.nextNode()){
+      var t = node.textContent.trim();
+      if (!t) continue;
+      var el = node.parentElement;
+      if (!el || el.closest('#koboColorBar,#koboDecide,script,style')) continue;
+      out.push({node: node, t: t, el: el});
+    }
+    return out;
+  }
+
+  function fieldsetFor(el){
+    try {
+      var follow = (typeof CFG !== 'undefined' && CFG.follow) || [];
+      for (var i = 0; i < follow.length; i++){
+        var fsId = follow[i][0], sel = follow[i][1];
+        if (fsId === 'fs-frames' || fsId === 'fs-photo' || fsId === 'fs-news' || fsId === 'fs-faq' || fsId === 'fs-link') continue;
+        var host = null;
+        try { host = el.closest(sel); } catch(e){}
+        if (host){
+          var fs = document.getElementById(fsId);
+          if (fs) return fs;
+        }
+      }
+    } catch(e){}
+    return null;
+  }
+
+  function otherFieldset(panelSel, id, legend){
+    var fs = document.getElementById(id);
+    if (fs) return fs;
+    var panel = document.querySelector(panelSel);
+    if (!panel) return null;
+    fs = document.createElement('fieldset');
+    fs.id = id;
+    fs.innerHTML = '<legend>' + legend + '</legend>';
+    panel.appendChild(fs);
+    return fs;
+  }
+
+  function applyExtras(){
+    var d = previewDoc(); if (!d || !d.body) return;
+    /* texts: re-find by current/previous value + occurrence */
+    var nodes = textNodes(d);
+    extraTexts.forEach(function(ex){
+      if (ex.input.value === ex.init) return;
+      var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
+      var target = cands[Math.min(ex.occ, cands.length - 1)];
+      if (target){
+        target.node.nodeValue = target.node.nodeValue.replace(target.t, ex.input.value);
+        ex.prev = ex.input.value;
+      }
+    });
+    /* images beyond the first: restore originals / apply chosen */
+    var imgs = Array.prototype.slice.call(d.querySelectorAll('img')).filter(function(im){
+      return !im.hasAttribute('data-koboframe') && !im.closest('#koboColorBar,#koboDecide');
+    });
+    extraImgs.forEach(function(ei){
+      var im = imgs[ei.idx];
+      if (!im) return;
+      im.src = ei.url || ei.orig;
+      if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
+    });
+  }
+
+  var buildTries = 0;
+  function build(){
+    var d = previewDoc();
+    if (built) { applyExtras(); return; }
+    if (!d || !d.body || textNodes(d).length < 5){
+      if (++buildTries < 20) setTimeout(build, 200);
+      return;
+    }
+    built = true;
+
+    /* --- uncovered texts --- */
+    var vals = Array.prototype.slice.call(
+      document.querySelectorAll('input[type=text], input:not([type]), textarea')
+    ).map(function(e){ return e.value || ''; }).filter(function(v){ return v.trim(); });
+    var nodes = textNodes(d);
+    var occCount = {};
+    nodes.forEach(function(item){
+      var t = item.t;
+      occCount[t] = (occCount[t] || 0) + 1;
+      var occ = occCount[t] - 1;
+      if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
+      var idx = -1;
+      for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
+      if (idx >= 0){ vals.splice(idx, 1); return; }
+      if (vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
+      if (vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
+      var parts = t.split(/[・／/｜|]/).map(function(p){ return p.trim(); }).filter(Boolean);
+      if (parts.length > 1 && parts.every(function(p){
+        return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
+      })) return;
+
+      var tag = item.el.tagName;
+      var kind = /^H[1-4]$/.test(tag) ? '見出し' : (tag === 'TH' ? '項目名' : (tag === 'A' ? 'ボタンの文字' : '文字'));
+      var label = kind + '「' + (t.length > 14 ? t.slice(0, 14) + '…' : t) + '」';
+      var fs = fieldsetFor(item.el) || otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
+      if (!fs) return;
+      var div = document.createElement('div');
+      div.className = 'rowbox';
+      var long = t.length > 28;
+      div.innerHTML = '<label>' + escHtml(label) + '</label>' + (long
+        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(t) + '</textarea>'
+        : '<input type="text" data-kobo-extra-text value="' + escHtml(t) + '">');
+      fs.appendChild(div);
+      var input = div.querySelector('[data-kobo-extra-text]');
+      var ex = {init: t, prev: t, occ: occ, label: label, input: input};
+      extraTexts.push(ex);
+      input.addEventListener('input', applyExtras);
+    });
+
+    /* --- images beyond the first --- */
+    var imgs = Array.prototype.slice.call(d.querySelectorAll('img')).filter(function(im){
+      return !im.hasAttribute('data-koboframe') && !im.closest('#koboColorBar,#koboDecide');
+    });
+    imgs.forEach(function(im, i){
+      if (i === 0) return;
+      var fs = otherFieldset('[data-panel="photo"]', 'fs-other-photo', 'その他の写真');
+      if (!fs) return;
+      var div = document.createElement('div');
+      div.className = 'rowbox';
+      div.innerHTML = '<label>写真' + (i + 1) + '</label>' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+        '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
+        '<input type="file" accept="image/*" style="display:none"></div>';
+      fs.appendChild(div);
+      var thumb = div.querySelector('img');
+      thumb.src = im.src;
+      var fileInp = div.querySelector('input[type=file]');
+      var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
+      extraImgs.push(ei);
+      div.querySelector('button').addEventListener('click', function(){ fileInp.click(); });
+      fileInp.addEventListener('change', function(){
+        var f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        ei.file = f;
+        ei.url = URL.createObjectURL(f);
+        thumb.src = ei.url;
+        applyExtras();
+      });
+    });
+
+    /* --- wrap apply / summary / photo collection --- */
+    if (typeof apply === 'function'){
+      var origApply = apply;
+      apply = function(){ origApply(); applyExtras(); };
+    }
+    if (typeof buildSummary === 'function'){
+      var origSummary = buildSummary;
+      buildSummary = function(){
+        var items = origSummary();
+        extraTexts.forEach(function(ex){
+          if (ex.input.value !== ex.init) items.push([ex.label, ex.input.value]);
+        });
+        extraImgs.forEach(function(ei){
+          if (ei.file) items.push(['写真' + (ei.idx + 1), '選択済み']);
+        });
+        return items;
+      };
+    }
+    window.__koboExtraSummary = function(){
+      var items = [];
+      extraTexts.forEach(function(ex){
+        if (ex.input.value !== ex.init) items.push([ex.label, ex.input.value]);
+      });
+      extraImgs.forEach(function(ei){
+        if (ei.file) items.push(['写真' + (ei.idx + 1), '選択済み']);
+      });
+      return items;
+    };
+    if (typeof collectPhotoRecs === 'function'){
+      var origCollect = collectPhotoRecs;
+      collectPhotoRecs = function(){
+        var recs = origCollect();
+        extraImgs.forEach(function(ei){
+          if (!ei.file) return;
+          recs.push({key: receiptNum + '|x' + ei.idx, num: receiptNum,
+            slot: '写真' + (ei.idx + 1), name: ei.file.name, type: ei.file.type, blob: ei.file});
+        });
+        return recs;
+      };
+    }
+    applyExtras();
+  }
+
+  pv.addEventListener('load', function(){ setTimeout(build, 0); });
+  var d0 = previewDoc();
+  if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
+})();
 </script>
 </body>
 </html>
