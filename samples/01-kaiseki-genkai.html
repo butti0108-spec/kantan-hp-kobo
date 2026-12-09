@@ -213,17 +213,23 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   function init(){
   var kd = document.getElementById('koboDecide');
   if(!kd || document.getElementById('koboOmakaseBtn')) return;
-  var NAMES = {orig:'\u898b\u672c\u306e\u8272', ai:'\u30cd\u30a4\u30d3\u30fc', midori:'\u30b0\u30ea\u30fc\u30f3', enji:'\u30d0\u30fc\u30ac\u30f3\u30c7\u30a3', sumi:'\u30c1\u30e3\u30b3\u30fc\u30eb', shiro:'\u30db\u30ef\u30a4\u30c8', amber:'\u30a2\u30f3\u30d0\u30fc', gray:'\u30b0\u30ec\u30fc', teal:'\u30c6\u30a3\u30fc\u30eb', purple:'\u30d1\u30fc\u30d7\u30eb'};
+  var NAMES = {orig:'見本の色', ai:'ネイビー', midori:'グリーン', enji:'バーガンディ', sumi:'チャコール', shiro:'ホワイト', amber:'アンバー', gray:'グレー', teal:'ティール', purple:'パープル'};
+  var qs = new URLSearchParams(location.search);
+  var viaOmakase = qs.get('via') === 'omakase';
   var wrap = document.createElement('div');
   wrap.style.cssText = 'margin-top:22px;border-top:1px solid #c9d6e8;padding-top:20px';
   var cap = document.createElement('p');
   cap.style.cssText = 'margin:0 0 12px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em';
-  cap.textContent = '\u3053\u3061\u3089\u3067\u4f5c\u308b\u300c\u304a\u4efb\u305b\u5236\u4f5c\uff08\uff12\u4e07\u5186\u30fb\u7a0e\u8fbc\uff09\u300d\u3092\u3054\u5e0c\u671b\u306e\u65b9\u306f\u3001\u9078\u3093\u3060\u8272\u306e\u307e\u307e\u5f15\u304d\u7d99\u3052\u307e\u3059';
+  cap.textContent = viaOmakase
+    ? 'お任せ制作（2万円・税込）をご希望の方は、この見本でよければ「これにする」を押してください。上の色バーで選んだ色が、そのまま引き継がれます。'
+    : 'こちらで作る「お任せ制作（2万円・税込）」をご希望の方は、選んだ色のまま引き継げます';
   wrap.appendChild(cap);
+  var btns = document.createElement('div');
+  btns.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:12px';
   var a = document.createElement('a');
   a.id = 'koboOmakaseBtn';
   a.href = 'https://webkobo.ai-shin-ka.com/omakase.html';
-  a.textContent = '\u304a\u4efb\u305b\u5236\u4f5c\uff08\uff12\u4e07\u5186\uff09\u3067\u3053\u308c\u306b\u3059\u308b';
+  a.textContent = viaOmakase ? 'これにする' : 'お任せ制作（2万円）でこれにする';
   a.style.cssText = 'display:inline-block;background:#ffffff;color:#b3541e;border:2px solid #b3541e;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px';
   a.addEventListener('click', function(){
     var link = kd.querySelector('a');
@@ -236,7 +242,18 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       a.href = base;
     }
   });
-  wrap.appendChild(a);
+  btns.appendChild(a);
+  if (viaOmakase){
+    var back = document.createElement('a');
+    back.id = 'koboOmakaseBack';
+    var prevSample = qs.get('prev_sample');
+    var prevColor = qs.get('prev_color');
+    back.href = 'https://webkobo.ai-shin-ka.com/omakase.html' + (prevSample ? '?sample=' + encodeURIComponent(prevSample) + '&color=' + encodeURIComponent(prevColor || '見本の色') : '');
+    back.textContent = '戻る';
+    back.style.cssText = 'display:inline-block;background:#ffffff;color:#33506e;border:2px solid #33506e;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px';
+    btns.appendChild(back);
+  }
+  wrap.appendChild(btns);
   kd.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
