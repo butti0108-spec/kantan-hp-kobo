@@ -143,6 +143,13 @@ footer a{color:var(--blue-deep)}
 .galrow{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
 .galbtn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer}
 .galthumb img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}
+.photowidget{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
+.photothumb{width:96px;height:72px;flex:0 0 96px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f1ec;display:flex;align-items:center;justify-content:center;color:var(--ink-dim);font-size:11px;text-align:center}
+.photothumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photochange{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.photochoices{display:none;flex-direction:column;gap:8px;align-items:flex-start}
+.photochoices.open{display:flex}
+input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .galitem{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
 .galitem img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}
@@ -716,16 +723,69 @@ function openGalleryPanel(panel, onPick){
   loadGalData(renderGal);
 }
 
+/* photo widget: show the image currently in the preview as a small
+   thumbnail next to a 変更 button; pressing it offers 自分の画像を選ぶ /
+   ギャラリーから選ぶ, so it is clear which preview photo this replaces
+   (2026-12-09, user instruction). */
+function previewPhotoSrc(inp){
+  var d = doc(); if (!d) return '';
+  var sel = inp.id === 'f-photoA' ? 'img.dish' : (inp.id === 'f-photoB' ? '.band img' : null);
+  var im = sel ? d.querySelector(sel) : null;
+  if (!im){
+    var imgs = d.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++){
+      if (!imgs[i].hasAttribute('data-koboframe')){ im = imgs[i]; break; }
+    }
+  }
+  return im ? im.src : '';
+}
 document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(function(inp){
-  var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'galbtn'; btn.textContent = 'ギャラリーから選ぶ';
-  btn.style.marginTop = '8px';
+  inp.classList.add('photofile-hidden');
+  var wrap = document.createElement('div');
+  wrap.className = 'photowidget';
+  wrap.innerHTML = '<span class="photothumb"><img alt=""></span>' +
+    '<span class="photochange"><button type="button" class="galbtn" data-photo-change>変更</button>' +
+    '<span class="photochoices">' +
+    '<button type="button" class="galbtn" data-photo-own>自分の画像を選ぶ</button>' +
+    '<button type="button" class="galbtn" data-photo-gal>ギャラリーから選ぶ</button>' +
+    '</span></span>';
+  inp.parentElement.insertBefore(wrap, inp);
   var panel = document.createElement('div');
   panel.className = 'galpanel'; panel.style.display = 'none';
-  inp.parentElement.appendChild(btn);
   inp.parentElement.appendChild(panel);
-  btn.addEventListener('click', function(){
-    if (panel.style.display !== 'none'){ panel.style.display = 'none'; return; }
+  var thumb = wrap.querySelector('.photothumb img');
+  var choices = wrap.querySelector('.photochoices');
+  var ownURL = null;
+  function syncThumb(){
+    if (ownURL){ thumb.src = ownURL; return; }
+    var src = previewPhotoSrc(inp);
+    if (src) thumb.src = src;
+  }
+  syncThumb();
+  pv.addEventListener('load', syncThumb);
+  var tries = 0;
+  var timer = setInterval(function(){
+    if (thumb.getAttribute('src') || ++tries > 25){ clearInterval(timer); return; }
+    syncThumb();
+  }, 200);
+  wrap.querySelector('[data-photo-change]').addEventListener('click', function(){
+    choices.classList.toggle('open');
+  });
+  wrap.querySelector('[data-photo-own]').addEventListener('click', function(){
+    choices.classList.remove('open');
+    inp.click();
+  });
+  inp.addEventListener('change', function(){
+    var f = inp.files && inp.files[0];
+    if (f){
+      if (ownURL) URL.revokeObjectURL(ownURL);
+      ownURL = URL.createObjectURL(f);
+      thumb.src = ownURL;
+    }
+    choices.classList.remove('open');
+  });
+  wrap.querySelector('[data-photo-gal]').addEventListener('click', function(){
+    choices.classList.remove('open');
     panel.style.display = 'flex';
     openGalleryPanel(panel, function(item){
       fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
@@ -1330,6 +1390,16 @@ function framePosLabel(fr){
   if (typeof prev === 'string') return (BLOCK_LABELS[prev] || '') + 'の後';
   return '追加の写真枠 ' + (framesData.indexOf(prev) + 1) + 'の後';
 }
+/* image a fresh added frame shows in the preview (first sample photo),
+   so the form-side thumbnail can show the same picture */
+function frameFallbackSrc(){
+  var d = doc(); if (!d) return '';
+  var imgs = d.querySelectorAll('img');
+  for (var i = 0; i < imgs.length; i++){
+    if (!imgs[i].hasAttribute('data-koboframe')) return imgs[i].src;
+  }
+  return '';
+}
 function buildFrames(){
   var box = document.getElementById('frameRows');
   if (!box) return;
@@ -1347,9 +1417,15 @@ function buildFrames(){
       '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
       [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
     for (var si = 0; si < fr.count; si++){
-      html += '<label>' + (si + 1) + '枚目</label><input type="file" accept="image/*" data-fr-file="' + fi + '-' + si + '">' +
-        '<div class="galrow"><button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
-        '<span class="galthumb" data-fr-galthumb="' + fi + '-' + si + '">' + (fr.urls[si] ? '<img src="' + fr.urls[si] + '" alt="">' : '') + '</span></div>' +
+      var frThumbSrc = fr.urls[si] || frameFallbackSrc();
+      html += '<label>' + (si + 1) + '枚目</label>' +
+        '<div class="photowidget"><span class="photothumb" data-fr-thumb="' + fi + '-' + si + '">' + (frThumbSrc ? '<img src="' + frThumbSrc + '" alt="">' : '写真なし') + '</span>' +
+        '<span class="photochange"><button type="button" class="galbtn" data-fr-change="' + fi + '-' + si + '">変更</button>' +
+        '<span class="photochoices" data-fr-choices="' + fi + '-' + si + '">' +
+        '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">自分の画像を選ぶ</button>' +
+        '<button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
+        '</span></span></div>' +
+        '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '">' +
         '<div class="galpanel" data-fr-galpanel="' + fi + '-' + si + '" style="display:none"></div>';
     }
     html += '<p class="hint">置く場所：' + framePosLabel(fr) + '（上下のボタンで動かせます）</p>';
@@ -1372,6 +1448,21 @@ function buildFrames(){
       buildFrames(); apply();
     });
   });
+  box.querySelectorAll('[data-fr-change]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ch = box.querySelector('[data-fr-choices="' + btn.getAttribute('data-fr-change') + '"]');
+      if (ch) ch.classList.toggle('open');
+    });
+  });
+  box.querySelectorAll('[data-fr-own]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-fr-own');
+      var ch = box.querySelector('[data-fr-choices="' + key + '"]');
+      if (ch) ch.classList.remove('open');
+      var inp = box.querySelector('[data-fr-file="' + key + '"]');
+      if (inp) inp.click();
+    });
+  });
   box.querySelectorAll('[data-fr-gal]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-fr-gal');
@@ -1389,8 +1480,10 @@ function buildFrames(){
           fr.urls[si] = URL.createObjectURL(f);
           var inp = box.querySelector('[data-fr-file="' + key + '"]');
           if (inp){ try { var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch(e){} }
-          var th = box.querySelector('[data-fr-galthumb="' + key + '"]');
+          var th = box.querySelector('[data-fr-thumb="' + key + '"]');
           if (th) th.innerHTML = '<img src="' + fr.urls[si] + '" alt="">';
+          var ch2 = box.querySelector('[data-fr-choices="' + key + '"]');
+          if (ch2) ch2.classList.remove('open');
           panel.style.display = 'none';
           apply();
         });
@@ -1405,6 +1498,11 @@ function buildFrames(){
       if (fr.urls[si]) URL.revokeObjectURL(fr.urls[si]);
       fr.files[si] = f || null;
       fr.urls[si] = f ? URL.createObjectURL(f) : null;
+      var th = box.querySelector('[data-fr-thumb="' + inp.getAttribute('data-fr-file') + '"]');
+      if (th){
+        var src = fr.urls[si] || frameFallbackSrc();
+        th.innerHTML = src ? '<img src="' + src + '" alt="">' : '写真なし';
+      }
       apply();
     });
   });
