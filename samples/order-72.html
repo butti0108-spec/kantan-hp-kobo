@@ -208,101 +208,18 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-hero">
     <legend>ページの最初</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">キャッチコピー（改行できます）</span><label class="switch"><input type="checkbox" id="t-catch" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-catch"><textarea id="f-catch" rows="2">山歩きの会 てくてく</textarea></div>
-      <div class="shutter" id="s-catch">この項目は使いません</div>
-    </div>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">紹介文</span><label class="switch"><input type="checkbox" id="t-lead" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-lead"><textarea id="f-lead" rows="3">月いち、里山を歩く会です。</textarea></div>
-      <div class="shutter" id="s-lead">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-photo">
-    <legend>写真</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">写真</span><label class="switch"><input type="checkbox" id="t-photo" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-photo"><input type="file" id="f-photo" accept="image/*">
-        <p class="hint">選ぶと、プレビューの写真が差し替わります。未選択の場合は見本の写真のままです。</p>
-        <p class="hint">写真の切り取りや位置の調整は行いません。プレビューで表示された通りの形で公開します。写真は表示の枠に合うよう調整のうえ、ご登録をお願いいたします。</p></div>
-      <div class="shutter" id="s-photo">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-sub">
-    <legend>コースの見どころ</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">コースの見どころ</span><label class="switch"><input type="checkbox" id="t-sub" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-sub"><div id="subRows"></div><p class="hint">このコーナーの文字や数字は、ここで書き換えられます。コーナー自体を入れる／入れないは、上のスイッチで選べます。</p></div>
-      <div class="shutter" id="s-sub">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-list">
-    <legend>当日の流れ</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">品目</span><label class="switch"><input type="checkbox" id="t-items" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-items">
-        <div id="itemRows"></div>
-        <button type="button" class="addbtn" id="addItem">＋ 品目を追加する</button>
-        <p class="hint">品目は好きなだけ増やせます。長くなれば、ページもそのまま長くなります。</p>
-      </div>
-      <div class="shutter" id="s-items">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-news">
-    <legend>お知らせ</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">お知らせ</span><label class="switch"><input type="checkbox" id="t-news"><span class="track"></span></label></div>
-      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">詳しくはお電話でお問い合わせください。</textarea></div></div>
-      <div class="shutter" id="s-news">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-faq">
-    <legend>よくある質問</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">よくある質問</span><label class="switch"><input type="checkbox" id="t-faq"><span class="track"></span></label></div>
-      <div class="unit-body" id="w-faq">
-        <div id="faqRows"></div>
-        <button type="button" class="addbtn" id="addFaq">＋ 質問を追加する</button>
-      </div>
-      <div class="shutter" id="s-faq">この項目は使いません</div>
-    </div>
-  </fieldset>
-
-  <fieldset id="fs-link">
-    <legend>リンク</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">リンク</span><label class="switch"><input type="checkbox" id="t-link"><span class="track"></span></label></div>
-      <div class="unit-body" id="w-link"><div class="rowbox" style="margin-top:4px"><label>リンクの文字</label><input type="text" id="f-linkT" value="Instagramはこちら"><label>リンク先のアドレス</label><input type="text" id="f-linkU" value="https://www.instagram.com/"></div></div>
-      <div class="shutter" id="s-link">この項目は使いません</div>
-    </div>
-    <p class="hint">追加した項目は、この型のデザイン（字体や色）に合わせて表示されます。レイアウト自体を変更したい場合は、別途オプションで対応します（10,000円から）。</p>
-  </fieldset>
-
-  <fieldset id="fs-info">
-    <legend>開催概要</legend>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">電話番号 <span class="req">必須</span></span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-tel"><input type="text" id="f-tel" value="045-000-0000"></div>
-      <div class="shutter" id="s-tel">この項目は使いません</div>
-    </div>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">登山口 〜 見晴らし台</span><label class="switch"><input type="checkbox" id="t-info0" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-info0"><input type="text" id="f-info0" value="約40分"></div>
+      <div class="unit-head"><span class="nm">日時</span><label class="switch"><input type="checkbox" id="t-info0" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-info0"><input type="text" id="f-info0" value="2027年2月13日（土）9:00〜15:00"></div>
       <div class="shutter" id="s-info0">この項目は使いません</div>
     </div>
     <div class="unit">
-      <div class="unit-head"><span class="nm">見晴らし台 〜 山頂</span><label class="switch"><input type="checkbox" id="t-info1" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-info1"><input type="text" id="f-info1" value="約30分"></div>
+      <div class="unit-head"><span class="nm">集合場所</span><label class="switch"><input type="checkbox" id="t-info1" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-info1"><input type="text" id="f-info1" value="JR横浜線 ○○駅 改札前"></div>
       <div class="shutter" id="s-info1">この項目は使いません</div>
     </div>
     <div class="unit">
-      <div class="unit-head"><span class="nm">山頂 〜 ふもとの茶屋</span><label class="switch"><input type="checkbox" id="t-info2" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-info2"><input type="text" id="f-info2" value="約50分"></div>
+      <div class="unit-head"><span class="nm">費用</span><label class="switch"><input type="checkbox" id="t-info2" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-info2"><input type="text" id="f-info2" value="300円（保険料）。交通費は各自でお願いします"></div>
       <div class="shutter" id="s-info2">この項目は使いません</div>
     </div>
   </fieldset>
@@ -442,12 +359,12 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 </div>
 
 <footer>
-  <p><a href="index.html">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
+  <p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
 </footer>
 </div>
 
 <script>
-var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "山歩きの会 てくてく", "initCatch": "山歩きの会 てくてく", "initLead": "月いち、里山を歩く会です。", "containerSel": "section.flow ol", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": ".t", "kind": "t"}, {"k": "d", "sel": ".d", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.course", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.course"], ["fs-list", "section.flow"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "当日の流れ", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["登山口 〜 見晴らし台", "見晴らし台 〜 山頂", "山頂 〜 ふもとの茶屋"], "sample": "72-yamaaruki-tekuteku.html", "subLabel": "コースの見どころ", "subTexts": [{"label": "見出し", "init": "コースの見どころ", "path": [1, 0], "pre": "", "post": ""}, {"label": "表の見出し1", "init": "登山口 〜 見晴らし台", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し2", "init": "杉林の中の、ゆるやかな登り道", "path": [3, 1, 0, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "約40分", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し3", "init": "見晴らし台 〜 山頂", "path": [3, 1, 2, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し4", "init": "谷と田んぼが見渡せる、開けた道", "path": [3, 1, 2, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "約30分", "path": [3, 1, 2, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し5", "init": "山頂 〜 ふもとの茶屋", "path": [3, 1, 4, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し6", "init": "下りは膝にやさしい、なだらかな道", "path": [3, 1, 4, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "約50分", "path": [3, 1, 4, 1, 0], "pre": "", "post": ""}]};
+var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "山歩きの会 てくてく", "initCatch": "山歩きの会 てくてく", "initLead": "月いち、里山を歩く会です。", "containerSel": "section.flow ol", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": ".t", "kind": "t"}, {"k": "d", "sel": ".d", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.course", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.course"], ["fs-list", "section.flow"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "当日の流れ", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["日時", "集合場所", "費用", "持ち物"], "sample": "72-yamaaruki-tekuteku.html", "subLabel": "コースの見どころ", "subTexts": [{"label": "見出し", "init": "コースの見どころ", "path": [1, 0], "pre": "", "post": ""}, {"label": "表の見出し1", "init": "登山口 〜 見晴らし台", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し2", "init": "杉林の中の、ゆるやかな登り道", "path": [3, 1, 0, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "約40分", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し3", "init": "見晴らし台 〜 山頂", "path": [3, 1, 2, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し4", "init": "谷と田んぼが見渡せる、開けた道", "path": [3, 1, 2, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "約30分", "path": [3, 1, 2, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し5", "init": "山頂 〜 ふもとの茶屋", "path": [3, 1, 4, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し6", "init": "下りは膝にやさしい、なだらかな道", "path": [3, 1, 4, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "約50分", "path": [3, 1, 4, 1, 0], "pre": "", "post": ""}]};
 var listData = [{"n": "集合・受付", "d": "駅前に集合します。初めての方には、会の進め方をご説明します。"}, {"n": "山歩き", "d": "ゆっくりしたペースで、休憩をはさみながら歩きます。"}, {"n": "山頂でお昼", "d": "お弁当は、各自でご用意ください。温かいお茶の用意があります。"}, {"n": "解散", "d": "駅まで戻って解散です。おつかれさまでした。"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -640,11 +557,22 @@ var __galLoaded = false;
 var galPickCallback = null;
 var galCat = '';
 var galLoaded = false, galLoading = false, galPending = null;
+var KOBO_TAG_MAP = [['飲食','foodshop'],['カフェ','cafe'],['サロン','salon'],['美容','salon'],['占い','fortune'],['整体','clinic'],['治療','clinic'],['教室','school'],['スクール','school'],['スポーツ','sports'],['健康','sports'],['商店','shop'],['小売','shop'],['士業','office'],['事務所','office'],['工房','craft'],['制作','craft'],['宿','hotel'],['観光','hotel'],['サークル','event'],['イベント','event'],['料理','food'],['花','florist'],['ペット','pet'],['動物','animal'],['ヨガ','yoga'],['パン','bakery'],['ベーカリー','bakery'],['バー','bar'],['居酒屋','izakaya'],['ラーメン','ramen'],['スイーツ','sweets'],['クリニック','clinic'],['歯科','clinic'],['写真','studio'],['スタジオ','studio']];
+function galTagsFor(text){ var t=[]; KOBO_TAG_MAP.forEach(function(m){ if(text && text.indexOf(m[0])>=0 && t.indexOf(m[1])<0) t.push(m[1]); }); return t.length?t:['sonota']; }
 function galAllItems(){
   var items = [];
-  (window.KOBO_GALLERY || []).forEach(function(g){ items.push({ label: g.name || g.alt || '', kind: g.cat || '', cat: '工房のフリー写真', src: g.src }); });
-  (window.KOBO_GALLERY_SAMPLES || []).forEach(function(g){ items.push({ label: g.n, kind: g.k, cat: '見本の写真', src: g.d }); });
+  (window.KOBO_GALLERY_CATALOG || []).forEach(function(g){ items.push({ label: g.label || '', tags: g.tags || [], src: g.src }); });
+  (window.KOBO_GALLERY || []).forEach(function(g){ items.push({ label: g.name || g.alt || '', tags: g.tags || galTagsFor((g.cat||'')+' '+(g.name||'')), src: g.src }); });
+  (window.KOBO_GALLERY_SAMPLES || []).forEach(function(g){ items.push({ label: g.n, tags: galTagsFor((g.k||'')+' '+(g.n||'')), src: g.d }); });
   return items;
+}
+function galChipsHtml(){
+  var labels = window.KOBO_TAG_LABELS || {};
+  var seen = {};
+  galAllItems().forEach(function(it){ it.tags.forEach(function(t){ seen[t]=1; }); });
+  var h = '<button type="button" class="gchip on" data-cat="">すべて</button>';
+  Object.keys(labels).forEach(function(t){ if(seen[t] && t!=='card-upper') h += '<button type="button" class="gchip" data-cat="' + t + '">' + labels[t] + '</button>'; });
+  return h;
 }
 function galEnsureWin(){
   if (document.getElementById('galWin')) return;
@@ -655,9 +583,7 @@ function galEnsureWin(){
       '<div class="galwin-head"><span class="galwin-title">ギャラリーから選ぶ</span><button type="button" class="galwin-close">閉じる</button></div>' +
       '<input type="text" class="galwin-q" placeholder="写真を探す（店の名前・業種など）">' +
       '<div class="galwin-chips">' +
-        '<button type="button" class="gchip on" data-cat="">すべて</button>' +
-        '<button type="button" class="gchip" data-cat="見本の写真">見本の写真</button>' +
-        '<button type="button" class="gchip" data-cat="工房のフリー写真">工房のフリー写真</button>' +
+        galChipsHtml() +
       '</div>' +
       '<p class="galwin-count"></p>' +
     '</div>' +
@@ -688,26 +614,28 @@ function galFiltered(){
   var qEl = document.querySelector('.galwin-q');
   if (qEl) q = qEl.value.trim();
   return galAllItems().filter(function(it){
-    if (galCat && it.cat !== galCat) return false;
-    if (q && (it.label + ' ' + it.kind + ' ' + it.cat).indexOf(q) === -1) return false;
+    if (galCat && it.tags.indexOf(galCat) < 0) return false;
+    if (q && (it.label + ' ' + it.tags.map(function(t){return (window.KOBO_TAG_LABELS||{})[t]||t;}).join(' ')).indexOf(q) === -1) return false;
     return true;
   });
 }
 function renderGal(){
+  var chips = document.querySelector('.galwin-chips');
+  if (chips && chips.querySelectorAll('.gchip').length < 2) chips.innerHTML = galChipsHtml();
   var grid = document.querySelector('.galwin-grid');
   if (!grid) return;
   var items = galFiltered();
   document.querySelector('.galwin-count').textContent = items.length + '枚あります';
   document.querySelector('.galwin-empty').style.display = items.length ? 'none' : '';
   grid.innerHTML = items.map(function(it, i){
-    return '<button type="button" class="gitem" data-i="' + i + '"><img loading="lazy" src="' + it.src + '" alt=""><span>' + it.label + (it.kind ? '（' + it.kind + '）' : '') + '</span></button>';
+    return '<button type="button" class="gitem" data-i="' + i + '"><img loading="lazy" src="' + it.src + '" alt=""><span>' + it.label + '</span></button>';
   }).join('');
 }
 function loadGalData(done){
   if (galLoaded){ done(); return; }
   if (galLoading){ galPending = done; return; }
   galLoading = true;
-  var files = ['gallery.js', 'gallery-samples-a.js', 'gallery-samples-b.js'];
+  var files = ['gallery-catalog.js', 'gallery.js', 'gallery-samples-a.js', 'gallery-samples-b.js'];
   var left = files.length;
   files.forEach(function(fn){
     var sc = document.createElement('script');
@@ -828,6 +756,7 @@ document.querySelectorAll('.switch input[id^="t-"]').forEach(function(t){
 /* ---------- repeatable rows in the form ---------- */
 function buildRows(containerId, data, labels, keys){
   var box = document.getElementById(containerId);
+  if (!box) return;
   box.innerHTML = '';
   data.forEach(function(row, i){
     var div = document.createElement('div');
@@ -879,11 +808,11 @@ function buildSub(){
 }
 
 function buildFaqs(){ buildRows('faqRows', faqData, ['質問','答え'], ['q','a']); }
-document.getElementById('addItem').addEventListener('click', function(){
+(document.getElementById('addItem')||{addEventListener:function(){}}).addEventListener('click', function(){
   var row = {}; FIELD_KEYS.forEach(function(k){ row[k] = ''; });
   listData.push(row); buildItems(); apply();
 });
-document.getElementById('addFaq').addEventListener('click', function(){
+(document.getElementById('addFaq')||{addEventListener:function(){}}).addEventListener('click', function(){
   faqData.push({q:'', a:''}); buildFaqs(); apply();
 });
 
@@ -911,7 +840,7 @@ function setRowField(rowEl, f, row){
     if (!doneOt) rowEl.insertBefore(rowEl.ownerDocument.createTextNode(row[f.k]), rowEl.firstChild);
     return;
   }
-  var el = qf(rowEl, f); if (!el) return;
+  var el = qf(rowEl, f); if (!el){ if (!row[f.k]) return; el = rowEl.ownerDocument.createElement('span'); if (/^\.[\w-]+$/.test(f.sel)) el.className = f.sel.slice(1); el.textContent = row[f.k]; rowEl.appendChild(el); return; }
   if (f.kind === 'ns'){
     el.innerHTML = esc(row[f.k]) + (row.d ? '<small>' + esc(row.d) + '</small>' : '');
   } else if (f.kind === 'liName' || f.kind === 'mt'){
@@ -1261,6 +1190,7 @@ function apply(){
           var bb = el.querySelector(CFG.badgeSel);
           if (bb) bb.remove();
         }
+        if (el.textContent.indexOf(f.a) < 0){ var ap = d.createElement('p'); ap.textContent = f.a; el.appendChild(ap); }
         holder.appendChild(el);
       });
     }
@@ -2344,7 +2274,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   function applyExtras(){
     var d = previewDoc(); if (!d || !d.body) return;
     /* texts: re-find by current/previous value + occurrence */
-    var nodes = textNodes(d);
+    var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
       if (ex.input.value === ex.init) return;
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
@@ -2361,6 +2291,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     extraImgs.forEach(function(ei){
       var im = imgs[ei.idx];
       if (!im) return;
+      im.style.display = ei.deleted ? 'none' : ''; var fig = im.closest('figure.kobo-extra-photo'); if (fig) fig.style.display = ei.deleted ? 'none' : '';
       im.src = ei.url || ei.orig;
       if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
     });
@@ -2429,6 +2360,8 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         '<div style="display:flex;align-items:center;gap:10px">' +
         '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
         '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">ギャラリーから選ぶ</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">この写真を削除する</button>' +
         '<input type="file" accept="image/*" style="display:none"></div>';
       fs.appendChild(div);
       var thumb = div.querySelector('img');
@@ -2436,7 +2369,10 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       var fileInp = div.querySelector('input[type=file]');
       var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
       extraImgs.push(ei);
-      div.querySelector('button').addEventListener('click', function(){ fileInp.click(); });
+      var btns = div.querySelectorAll('button');
+      btns[0].addEventListener('click', function(){ try{ var w=pv.contentWindow; w.scrollTo({top:Math.max(0,im.getBoundingClientRect().top+w.scrollY-8),behavior:'smooth'}); }catch(e){} fileInp.click(); });
+      if (btns[1]) btns[1].addEventListener('click', function(){ openGalleryPanel(null, function(item){ fetch(item.src).then(function(r){return r.blob();}).then(function(bl){ if(ei.url) URL.revokeObjectURL(ei.url); ei.file = new File([bl],'gallery.jpg',{type:bl.type||'image/jpeg'}); ei.url = URL.createObjectURL(bl); ei.deleted=false; thumb.src = ei.url; applyExtras(); }); }); });
+      if (btns[2]) btns[2].addEventListener('click', function(){ ei.deleted = !ei.deleted; btns[2].textContent = ei.deleted ? '戻す' : 'この写真を削除する'; div.style.opacity = ei.deleted ? '0.45' : ''; applyExtras(); });
       fileInp.addEventListener('change', function(){
         var f = fileInp.files && fileInp.files[0];
         if (!f) return;
@@ -2494,6 +2430,18 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   var d0 = previewDoc();
   if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
 })();
+</script>
+<script>
+/* koboLeftFocus: choosing a left item moves the preview to it */
+document.addEventListener('focusin', function(e){
+  var el = e.target; if (!el.closest || !el.closest('#orderForm')) return;
+  var unit = el.closest('.unit, .rowbox, fieldset'); if (!unit) return;
+  var fs = el.closest('fieldset'); if (!fs) return;
+  var pair = (typeof SECTION_MAP !== 'undefined') ? SECTION_MAP.filter(function(p){ return p[0] === fs.id; })[0] : null;
+  if (!pair) return;
+  try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
+    var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
+});
 </script>
 </body>
 </html>
