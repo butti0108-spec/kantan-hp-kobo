@@ -1096,6 +1096,213 @@ window.addEventListener('scroll', function(){
 }, {passive: true});
 
 pv.addEventListener('load', function(){ buildCourses(); buildFaqs(); buildFrames(); apply(); layoutPreview(); });
+
+/* ---------- left/right alignment (2026-12-09, user instruction) ----------
+   1. Selecting the 画像 tab or a photo frame scrolls the preview so the
+      corresponding photo is visible (it used to stay wherever the
+      section-follow had left it, e.g. 店の案内).
+   2. The 文章 tab's inputs are reordered to match the order they appear
+      in the preview (e.g. 電話番号 sat at the top of 店の案内 on the
+      left while the preview shows it last). Units are sorted inside
+      their fieldset and fieldsets inside the text panel, by the
+      preview element's visual position. */
+function koboPhotoEl(inputId){
+  var d = doc(); if (!d) return null;
+  var sel = inputId === 'f-photoA' ? 'img.dish' : (inputId === 'f-photoB' ? '.band img' : null);
+  var im = sel ? d.querySelector(sel) : null;
+  if (!im){
+    var imgs = d.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++){
+      if (!imgs[i].hasAttribute('data-koboframe')){ im = imgs[i]; break; }
+    }
+  }
+  return im;
+}
+function koboScrollPreviewTo(el){
+  if (!el || !pv.contentWindow) return;
+  focusGuardUntil = Date.now() + 1200;
+  var w = pv.contentWindow;
+  var y = el.getBoundingClientRect().top + w.scrollY;
+  w.scrollTo({top: Math.max(0, y - 8), behavior: 'smooth'});
+}
+function koboWidgetTarget(wrap){
+  var d = doc(); if (!d || !wrap) return null;
+  var fr = wrap.querySelector('[data-fr-change]');
+  if (fr){
+    var parts = fr.getAttribute('data-fr-change').split('-');
+    var sec = d.querySelector('.kobo-frames[data-fr-idx="' + parts[0] + '"]');
+    if (!sec) return null;
+    return sec.querySelectorAll('img')[+parts[1]] || sec;
+  }
+  var inp = wrap.parentElement ? wrap.parentElement.querySelector('input[type="file"]') : null;
+  return inp ? koboPhotoEl(inp.id) : null;
+}
+document.addEventListener('click', function(ev){
+  var tab = ev.target.closest ? ev.target.closest('.ktab[data-tab="photo"]') : null;
+  if (tab){
+    setTimeout(function(){
+      var wrap = document.querySelector('[data-panel="photo"] .photowidget') ||
+                 document.querySelector('.photowidget');
+      koboScrollPreviewTo(koboWidgetTarget(wrap) || koboPhotoEl('f-photo'));
+    }, 30);
+    return;
+  }
+  var wrap2 = ev.target.closest ? ev.target.closest('.photowidget') : null;
+  if (wrap2){ koboScrollPreviewTo(koboWidgetTarget(wrap2)); return; }
+  var row = ev.target.closest ? ev.target.closest('#frameRows .rowbox') : null;
+  if (row){
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#frameRows .rowbox'));
+    var d = doc();
+    var sec = d ? d.querySelector('.kobo-frames[data-fr-idx="' + rows.indexOf(row) + '"]') : null;
+    koboScrollPreviewTo(sec);
+  }
+});
+function koboUnitTarget(unit){
+  var d = doc(); if (!d || !d.body) return null;
+  var sw = unit.querySelector('.switch input[id^="t-"]');
+  var key = sw ? sw.id.slice(2) : null;
+  if (!key){
+    var inp = unit.querySelector('[id^="f-"]');
+    if (inp) key = inp.id.slice(2);
+  }
+  if (!key) return null;
+  var cfg = (typeof CFG !== 'undefined') ? CFG : null;
+  function q(sel){
+    if (!sel) return null;
+    try { return qHost(d, sel) || d.querySelector(sel); } catch(e){ return null; }
+  }
+  function infoSec(){ return cfg ? q(cfg.infoSecSel) : d.querySelector('.info'); }
+  function infoRow(label){
+    var sec = infoSec(); if (!sec) return null;
+    var trs = sec.querySelectorAll('tr');
+    for (var i = 0; i < trs.length; i++){
+      var th = trs[i].querySelector('th');
+      if (th && th.textContent.trim() === label) return trs[i];
+    }
+    return null;
+  }
+  var m;
+  if (key === 'name') return {el: cfg ? q(cfg.nameSel) : d.querySelector('.v-title')};
+  if (key === 'catch') return {el: cfg ? q(cfg.catchSel) : d.querySelector('.hero h1')};
+  if (key === 'lead') return {el: cfg ? q(cfg.leadSel) : null};
+  if (key === 'facts') return {el: cfg ? q(cfg.factsSel) : d.querySelector('.facts')};
+  if (key === 'tel'){
+    if (unit.closest('#fs-info')){
+      var row = infoRow('電話');
+      if (row) return {el: row};
+      var isec = infoSec();
+      var ia = isec ? isec.querySelector('a[href^="tel:"]') : null;
+      if (ia) return {el: ia};
+    }
+    var hero = cfg ? q(cfg.heroSel) : d.querySelector('.hero');
+    var ha = hero ? hero.querySelector('a[href^="tel:"]') : null;
+    return {el: ha || d.querySelector('a[href^="tel:"]') || infoRow('電話')};
+  }
+  if (key === 'photo' || key === 'photoA' || key === 'photoB')
+    return {el: koboPhotoEl('f-' + key)};
+  if (key === 'listnote') return {el: cfg ? q(cfg.listNoteSel) : null};
+  if (key === 'note') return {el: d.querySelector('.course .note')};
+  if (key === 'items' || key === 'courses'){
+    if (cfg){
+      var conts = d.querySelectorAll(cfg.containerSel);
+      var cont = conts[cfg.containerIdx || 0];
+      return {el: cont ? (cont.querySelector(cfg.rowSel) || cont) : null};
+    }
+    return {el: d.querySelector('.course-row') || d.querySelector('.course')};
+  }
+  if (key === 'sub'){
+    if (!cfg || !cfg.subSel) return null;
+    var subs = d.querySelectorAll(cfg.subSel);
+    return {el: subs[cfg.subIdx || 0] || null};
+  }
+  if (key === 'infotext') return {el: cfg ? q(cfg.infoTextSel) : null};
+  if ((m = key.match(/^info(\d+)$/)))
+    return {el: cfg && cfg.infoLabels ? infoRow(cfg.infoLabels[+m[1]]) : null};
+  if (key === 'place') return {el: infoRow('場所')};
+  if (key === 'hours') return {el: infoRow('営業')};
+  if (key === 'seats') return {el: infoRow('席')};
+  if ((m = key.match(/^x(\d+)$/))){
+    if (!cfg || !cfg.extras || !cfg.extras[+m[1]]) return null;
+    var ex = cfg.extras[+m[1]];
+    var els = d.querySelectorAll(ex.sel);
+    return {el: els[ex.idx || 0] || null};
+  }
+  if (key === 'news' || key === 'faq' || key === 'link'){
+    var id = key === 'news' ? 'extraNews' : (key === 'faq' ? 'extraFaq' : 'extraLink');
+    var sec2 = d.getElementById(id);
+    if (sec2) return {el: sec2};
+    /* switched off: it will be inserted just before the info section */
+    return {el: infoSec(), bias: key === 'news' ? -30 : (key === 'faq' ? -20 : -10)};
+  }
+  return null;
+}
+function koboPosKey(target){
+  if (!target || !target.el || !pv.contentWindow) return null;
+  var r = target.el.getBoundingClientRect();
+  if (!r.width && !r.height) return null;
+  return {top: r.top + pv.contentWindow.scrollY + (target.bias || 0), left: r.left};
+}
+function koboSortByPreview(items, getKey){
+  var decorated = items.map(function(it, i){ return {it: it, i: i, k: getKey(it)}; });
+  decorated.sort(function(a, b){
+    if (!a.k || !b.k) return a.i - b.i;
+    if (Math.abs(a.k.top - b.k.top) > 12) return a.k.top - b.k.top;
+    if (Math.abs(a.k.left - b.k.left) > 4) return a.k.left - b.k.left;
+    return a.i - b.i;
+  });
+  return decorated.map(function(x){ return x.it; });
+}
+var koboOrderDone = false;
+function koboAlignOrder(){
+  if (koboOrderDone) return;
+  var d = doc(); if (!d || !d.body) return;
+  koboOrderDone = true;
+  /* a tel unit sitting in the hero fieldset whose preview phone number
+     only appears in the info section belongs with 店の案内, otherwise
+     the left order cannot match the preview order (types 04/29/38/46/48) */
+  var telUnit = null;
+  document.querySelectorAll('.unit').forEach(function(u){
+    if (u.querySelector('#t-tel')) telUnit = u;
+  });
+  var infoFs = document.getElementById('fs-info');
+  if (telUnit && infoFs && !telUnit.closest('#fs-info')){
+    var tt = koboUnitTarget(telUnit);
+    var cfg2 = (typeof CFG !== 'undefined') ? CFG : null;
+    var isec = null;
+    try { isec = cfg2 ? (qHost(d, cfg2.infoSecSel) || d.querySelector(cfg2.infoSecSel)) : d.querySelector('.info'); } catch(e){}
+    if (tt && tt.el && isec && isec.contains(tt.el)) infoFs.appendChild(telUnit);
+  }
+  /* units inside every fieldset (text and photo panels alike) */
+  document.querySelectorAll('fieldset').forEach(function(fs){
+    var units = Array.prototype.slice.call(fs.children).filter(function(c){
+      return c.classList && c.classList.contains('unit');
+    });
+    if (units.length < 2) return;
+    var sorted = koboSortByPreview(units, function(u){
+      return koboPosKey(koboUnitTarget(u));
+    });
+    var anchor = units[units.length - 1].nextSibling;
+    sorted.forEach(function(u){ fs.insertBefore(u, anchor); });
+  });
+  /* fieldsets inside the text panel, by their first unit's position */
+  var panel = document.querySelector('[data-panel="text"]');
+  if (!panel) return;
+  var sets = Array.prototype.slice.call(panel.children).filter(function(c){
+    return c.tagName === 'FIELDSET';
+  });
+  if (sets.length < 2) return;
+  var sortedSets = koboSortByPreview(sets, function(fs){
+    var units = fs.querySelectorAll(':scope > .unit');
+    var best = null;
+    units.forEach(function(u){
+      var k = koboPosKey(koboUnitTarget(u));
+      if (k && (!best || k.top < best.top)) best = k;
+    });
+    return best;
+  });
+  sortedSets.forEach(function(fs){ panel.appendChild(fs); });
+}
+pv.addEventListener('load', function(){ setTimeout(koboAlignOrder, 0); });
 document.querySelectorAll('#orderForm input[type=text], #orderForm textarea').forEach(function(el){
   el.addEventListener('input', apply);
 });
