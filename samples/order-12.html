@@ -2312,5 +2312,215 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   setTimeout(termsCheck, 60);
 });
 </script>
+<script>
+/* 全文字・全画像を編集可能にする追加分（2026-12-09 増渕さん原則）:
+   プレビューに出ている文字で、既存の入力欄に対応していないものを
+   自動で拾って入力欄を作る。2枚目以降の写真も個別に変えられる。 */
+(function(){
+  var pv = document.getElementById('pv');
+  if (!pv) return;
+  var extraTexts = [];   /* {init, prev, occ, label, input} */
+  var extraImgs = [];    /* {idx, orig, url, file, thumb} */
+  var built = false;
+
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function previewDoc(){ try { return pv.contentDocument; } catch(e){ return null; } }
+
+  function textNodes(d){
+    var out = [], walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), node;
+    while (node = walker.nextNode()){
+      var t = node.textContent.trim();
+      if (!t) continue;
+      var el = node.parentElement;
+      if (!el || el.closest('#koboColorBar,#koboDecide,script,style')) continue;
+      out.push({node: node, t: t, el: el});
+    }
+    return out;
+  }
+
+  function fieldsetFor(el){
+    try {
+      var follow = (typeof CFG !== 'undefined' && CFG.follow) || [];
+      for (var i = 0; i < follow.length; i++){
+        var fsId = follow[i][0], sel = follow[i][1];
+        if (fsId === 'fs-frames' || fsId === 'fs-photo' || fsId === 'fs-news' || fsId === 'fs-faq' || fsId === 'fs-link') continue;
+        var host = null;
+        try { host = el.closest(sel); } catch(e){}
+        if (host){
+          var fs = document.getElementById(fsId);
+          if (fs) return fs;
+        }
+      }
+    } catch(e){}
+    return null;
+  }
+
+  function otherFieldset(panelSel, id, legend){
+    var fs = document.getElementById(id);
+    if (fs) return fs;
+    var panel = document.querySelector(panelSel);
+    if (!panel) return null;
+    fs = document.createElement('fieldset');
+    fs.id = id;
+    fs.innerHTML = '<legend>' + legend + '</legend>';
+    panel.appendChild(fs);
+    return fs;
+  }
+
+  function applyExtras(){
+    var d = previewDoc(); if (!d || !d.body) return;
+    /* texts: re-find by current/previous value + occurrence */
+    var nodes = textNodes(d);
+    extraTexts.forEach(function(ex){
+      if (ex.input.value === ex.init) return;
+      var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
+      var target = cands[Math.min(ex.occ, cands.length - 1)];
+      if (target){
+        target.node.nodeValue = target.node.nodeValue.replace(target.t, ex.input.value);
+        ex.prev = ex.input.value;
+      }
+    });
+    /* images beyond the first: restore originals / apply chosen */
+    var imgs = Array.prototype.slice.call(d.querySelectorAll('img')).filter(function(im){
+      return !im.hasAttribute('data-koboframe') && !im.closest('#koboColorBar,#koboDecide');
+    });
+    extraImgs.forEach(function(ei){
+      var im = imgs[ei.idx];
+      if (!im) return;
+      im.src = ei.url || ei.orig;
+      if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
+    });
+  }
+
+  var buildTries = 0;
+  function build(){
+    var d = previewDoc();
+    if (built) { applyExtras(); return; }
+    if (!d || !d.body || textNodes(d).length < 5){
+      if (++buildTries < 20) setTimeout(build, 200);
+      return;
+    }
+    built = true;
+
+    /* --- uncovered texts --- */
+    var vals = Array.prototype.slice.call(
+      document.querySelectorAll('input[type=text], input:not([type]), textarea')
+    ).map(function(e){ return e.value || ''; }).filter(function(v){ return v.trim(); });
+    var nodes = textNodes(d);
+    var occCount = {};
+    nodes.forEach(function(item){
+      var t = item.t;
+      occCount[t] = (occCount[t] || 0) + 1;
+      var occ = occCount[t] - 1;
+      if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
+      var idx = -1;
+      for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
+      if (idx >= 0){ vals.splice(idx, 1); return; }
+      if (vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
+      if (vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
+      var parts = t.split(/[・／/｜|]/).map(function(p){ return p.trim(); }).filter(Boolean);
+      if (parts.length > 1 && parts.every(function(p){
+        return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
+      })) return;
+
+      var tag = item.el.tagName;
+      var kind = /^H[1-4]$/.test(tag) ? '見出し' : (tag === 'TH' ? '項目名' : (tag === 'A' ? 'ボタンの文字' : '文字'));
+      var label = kind + '「' + (t.length > 14 ? t.slice(0, 14) + '…' : t) + '」';
+      var fs = fieldsetFor(item.el) || otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
+      if (!fs) return;
+      var div = document.createElement('div');
+      div.className = 'rowbox';
+      var long = t.length > 28;
+      div.innerHTML = '<label>' + escHtml(label) + '</label>' + (long
+        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(t) + '</textarea>'
+        : '<input type="text" data-kobo-extra-text value="' + escHtml(t) + '">');
+      fs.appendChild(div);
+      var input = div.querySelector('[data-kobo-extra-text]');
+      var ex = {init: t, prev: t, occ: occ, label: label, input: input};
+      extraTexts.push(ex);
+      input.addEventListener('input', applyExtras);
+    });
+
+    /* --- images beyond the first --- */
+    var imgs = Array.prototype.slice.call(d.querySelectorAll('img')).filter(function(im){
+      return !im.hasAttribute('data-koboframe') && !im.closest('#koboColorBar,#koboDecide');
+    });
+    imgs.forEach(function(im, i){
+      if (i === 0) return;
+      var fs = otherFieldset('[data-panel="photo"]', 'fs-other-photo', 'その他の写真');
+      if (!fs) return;
+      var div = document.createElement('div');
+      div.className = 'rowbox';
+      div.innerHTML = '<label>写真' + (i + 1) + '</label>' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+        '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
+        '<input type="file" accept="image/*" style="display:none"></div>';
+      fs.appendChild(div);
+      var thumb = div.querySelector('img');
+      thumb.src = im.src;
+      var fileInp = div.querySelector('input[type=file]');
+      var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
+      extraImgs.push(ei);
+      div.querySelector('button').addEventListener('click', function(){ fileInp.click(); });
+      fileInp.addEventListener('change', function(){
+        var f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        ei.file = f;
+        ei.url = URL.createObjectURL(f);
+        thumb.src = ei.url;
+        applyExtras();
+      });
+    });
+
+    /* --- wrap apply / summary / photo collection --- */
+    if (typeof apply === 'function'){
+      var origApply = apply;
+      apply = function(){ origApply(); applyExtras(); };
+    }
+    if (typeof buildSummary === 'function'){
+      var origSummary = buildSummary;
+      buildSummary = function(){
+        var items = origSummary();
+        extraTexts.forEach(function(ex){
+          if (ex.input.value !== ex.init) items.push([ex.label, ex.input.value]);
+        });
+        extraImgs.forEach(function(ei){
+          if (ei.file) items.push(['写真' + (ei.idx + 1), '選択済み']);
+        });
+        return items;
+      };
+    }
+    window.__koboExtraSummary = function(){
+      var items = [];
+      extraTexts.forEach(function(ex){
+        if (ex.input.value !== ex.init) items.push([ex.label, ex.input.value]);
+      });
+      extraImgs.forEach(function(ei){
+        if (ei.file) items.push(['写真' + (ei.idx + 1), '選択済み']);
+      });
+      return items;
+    };
+    if (typeof collectPhotoRecs === 'function'){
+      var origCollect = collectPhotoRecs;
+      collectPhotoRecs = function(){
+        var recs = origCollect();
+        extraImgs.forEach(function(ei){
+          if (!ei.file) return;
+          recs.push({key: receiptNum + '|x' + ei.idx, num: receiptNum,
+            slot: '写真' + (ei.idx + 1), name: ei.file.name, type: ei.file.type, blob: ei.file});
+        });
+        return recs;
+      };
+    }
+    applyExtras();
+  }
+
+  pv.addEventListener('load', function(){ setTimeout(build, 0); });
+  var d0 = previewDoc();
+  if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
+})();
+</script>
 </body>
 </html>
