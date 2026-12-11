@@ -282,7 +282,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     var m = /order-(\d+)\.html(?:\?pat=(\w+))?/.exec(href);
     var base = 'https://webkobo.ai-shin-ka.com/omakase.html';
     if (m){
-      a.href = base + '?sample=' + m[1] + '&color=' + encodeURIComponent(NAMES[m[2] || 'orig'] || NAMES.orig);
+      a.href = base + '?sample=' + String(parseInt(m[1], 10)) + '&color=' + encodeURIComponent(NAMES[m[2] || 'orig'] || NAMES.orig);
     } else {
       a.href = base;
     }
@@ -300,6 +300,12 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   }
   wrap.appendChild(btns);
   kd.appendChild(wrap);
+  if (viaOmakase){
+    wrap.style.marginTop = '0';
+    wrap.style.borderTop = 'none';
+    wrap.style.paddingTop = '0';
+    Array.prototype.forEach.call(kd.children, function(ch){ if (ch !== wrap) ch.style.display = 'none'; });
+  }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
