@@ -281,5 +281,12 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<style>
+/* 2026-12-13 レスポンシブ修正：狭い幅で行の説明文が潰れるため、480px以下では説明文を独立した行に落とす */
+@media (max-width:480px){
+  .lrow{flex-wrap:wrap;row-gap:3px}
+  .lrow .mid{flex:1 1 100%;order:4;text-align:left}
+}
+</style>
 </body>
 </html>

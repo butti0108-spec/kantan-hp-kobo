@@ -304,5 +304,13 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<style>
+/* 2026-12-13 レスポンシブ修正：収穫カレンダーの野菜名の列が文字の幅より狭く、文字が罫線と隣の列の印に重なるため列幅を広げる。480px以下ではセルの余白と文字を詰めて12か月分を収める */
+.cal th.veg,.cal td.veg{width:98px}
+@media (max-width:480px){
+  .kv .cal th,.kv .cal td{padding:9px 1px!important;font-size:13.5px}
+  .kv .cal thead th{font-size:10.5px;letter-spacing:0}
+}
+</style>
 </body>
 </html>

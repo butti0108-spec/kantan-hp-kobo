@@ -310,5 +310,9 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<style>
+/* 2026-12-13 レスポンシブ修正：狭い幅でチーム名がセルに収まらず省略されてしまうため、480px以下では折り返しを許可する */
+@media (max-width:480px){.standings td.team{white-space:normal}}
+</style>
 </body>
 </html>

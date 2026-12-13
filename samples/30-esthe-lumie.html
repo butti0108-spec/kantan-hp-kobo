@@ -157,5 +157,12 @@ footer{padding:22px clamp(18px,5vw,64px);display:flex;justify-content:space-betw
 (function(){var b=document.getElementById('toTopBtn');if(!b)return;function t(){if(window.scrollY>300||document.documentElement.scrollTop>300){b.classList.add('show')}else{b.classList.remove('show')}}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
 </script>
 <!-- /to-top-button -->
+<style>
+/* 2026-12-13 レスポンシブ修正：狭い幅で行の説明文が潰れるため、480px以下では説明文を独立した行に落とす */
+@media (max-width:480px){
+  .course li{flex-wrap:wrap;row-gap:3px}
+  .course .ds{flex:1 1 100%;order:4}
+}
+</style>
 </body>
 </html>
