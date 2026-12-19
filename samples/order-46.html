@@ -2492,5 +2492,53 @@ document.addEventListener('focusin', function(e){
     var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
 });
 </script>
+<!-- omakase-route (2026-12-19): ?mode=omakase の時だけ、冒頭の案内と進め方・ボタンをお任せ用に切り替える。通常表示は変更しない -->
+<style>
+#omakaseNotice{display:none;margin:4px 0 0}
+#omakaseNotice .box{background:#fdf3d8;border:1.5px solid #e5cf8a;border-radius:12px;padding:14px 18px;font-size:14.5px;line-height:1.9;text-align:left}
+#omakaseNotice .box b{font-size:15.5px}
+#omakaseNotice .sample{margin-top:2px;font-weight:700}
+</style>
+<script>
+(function(){
+  var q = null;
+  try { q = new URLSearchParams(location.search); } catch(e){}
+  if (!q || q.get('mode') !== 'omakase') return;
+  var sample = q.get('sample') || '';
+  var notice = document.createElement('div');
+  notice.id = 'omakaseNotice';
+  var box = document.createElement('div');
+  box.className = 'box';
+  var b = document.createElement('b');
+  b.textContent = 'お任せ制作（20,000円）の見本を選んでいただきました。制作は工房が引き受けます。';
+  box.appendChild(b);
+  if (sample) {
+    var sm = document.createElement('div');
+    sm.className = 'sample';
+    sm.textContent = '選んだ見本：' + sample;
+    box.appendChild(sm);
+  }
+  var ds = document.createElement('div');
+  ds.textContent = 'このページでは、作ってほしい内容を工房へお伝えいただきます。色や文章・写真のご希望を、上から順に入れてください。';
+  box.appendChild(ds);
+  notice.appendChild(box);
+  notice.style.display = 'block';
+  var header = document.querySelector('header');
+  if (header && header.parentNode) header.parentNode.insertBefore(notice, header);
+  else if (document.body) document.body.insertBefore(notice, document.body.firstChild);
+  var h1 = document.querySelector('header h1');
+  if (h1) h1.textContent = 'お任せ制作のご相談';
+  var steps = document.querySelectorAll('.steps span');
+  if (steps.length >= 3) {
+    steps[0].innerHTML = '<b>1</b> ご希望の内容を伝える';
+    steps[1].innerHTML = '<b>2</b> プレビューで確認';
+    steps[2].innerHTML = '<b>3</b> 送信とお支払い';
+  }
+  var l1 = document.querySelector('.lead .l1');
+  if (l1) l1.innerHTML = 'まず色を選んでください。<br>あとは、ページに出てくる順番のまま、上から順に、作ってほしい内容を入れていくだけです。入れた内容をもとに、工房が制作します。';
+  var submit = document.querySelector('#orderForm button[type="submit"]');
+  if (submit) submit.textContent = 'この内容で工房に伝える';
+})();
+</script>
 </body>
 </html>
