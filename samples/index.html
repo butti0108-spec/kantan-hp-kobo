@@ -274,5 +274,47 @@ render();
 (function(){var b=document.getElementById('toTopBtn');if(!b)return;function t(){if(window.scrollY>300||document.documentElement.scrollTop>300){b.classList.add('show')}else{b.classList.remove('show')}}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
 </script>
 <!-- /to-top-button -->
+<!-- omakase-route (2026-12-19): ?mode=omakase の時だけ、冒頭の案内と見本ボタンをお任せ用に切り替える。通常表示は変更しない -->
+<script>
+(function(){
+  var mode = '';
+  try { mode = new URLSearchParams(location.search).get('mode') || ''; } catch(e){}
+  if (mode !== 'omakase') return;
+  var brand = document.querySelector('header .brand');
+  if (brand) brand.style.display = 'none';
+  var h1 = document.querySelector('header h1');
+  if (h1) {
+    var p = document.createElement('p');
+    p.className = 'lead';
+    p.textContent = 'お任せ制作（20,000円）の見本です。お客様は見本を選ぶだけです。制作は工房が引き受けます。';
+    h1.parentNode.insertBefore(p, h1.nextSibling);
+  }
+  var leads = document.querySelectorAll('header .lead');
+  for (var i = 0; i < leads.length; i++) {
+    if (leads[i].textContent.indexOf('5,000円（税込）のプランで作れます') >= 0) leads[i].style.display = 'none';
+  }
+  function rewrite(){
+    var links = document.querySelectorAll('a.cmake');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute('data-omakase') === '1') continue;
+      var card = a.closest ? a.closest('.card') : null;
+      var name = '';
+      if (card) {
+        var cn = card.querySelector('.cname');
+        if (cn) name = cn.textContent.trim();
+      }
+      var href = a.getAttribute('href') || '';
+      var sep = href.indexOf('?') >= 0 ? '&' : '?';
+      a.setAttribute('href', href + sep + 'mode=omakase' + (name ? '&sample=' + encodeURIComponent(name) : ''));
+      a.textContent = 'この見本で制作を相談する';
+      a.setAttribute('data-omakase', '1');
+    }
+  }
+  rewrite();
+  var mo = new MutationObserver(function(){ rewrite(); });
+  if (document.body) mo.observe(document.body, {childList: true, subtree: true});
+})();
+</script>
 </body>
 </html>
