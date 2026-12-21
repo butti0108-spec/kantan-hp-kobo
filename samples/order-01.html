@@ -963,13 +963,18 @@ function apply(){
     }
   }
   var trs = d.querySelectorAll('.info tr');
-  trs.forEach(function(tr){
-    var th = tr.querySelector('th'); if (!th) return;
+  if (!apply._infoKeys01){
+    apply._infoKeys01 = Array.prototype.map.call(trs, function(tr){
+      var th0 = tr.querySelector('th'); return th0 ? th0.textContent : '';
+    });
+  }
+  trs.forEach(function(tr, ri){
+    var key = apply._infoKeys01[ri];
     var td = tr.querySelector('td');
-    if (th.textContent === '場所'){ tr.style.display = on('t-place') ? '' : 'none'; if (td) td.textContent = val('f-place'); }
-    if (th.textContent === '営業'){ tr.style.display = on('t-hours') ? '' : 'none'; if (td) td.textContent = val('f-hours'); }
-    if (th.textContent === '席'){ tr.style.display = on('t-seats') ? '' : 'none'; if (td) td.textContent = val('f-seats'); }
-    if (th.textContent === '電話'){ tr.style.display = on('t-tel') ? '' : 'none'; if (td) td.textContent = tel; }
+    if (key === '場所'){ tr.style.display = on('t-place') ? '' : 'none'; if (td) td.textContent = val('f-place'); }
+    if (key === '営業'){ tr.style.display = on('t-hours') ? '' : 'none'; if (td) td.textContent = val('f-hours'); }
+    if (key === '席'){ tr.style.display = on('t-seats') ? '' : 'none'; if (td) td.textContent = val('f-seats'); }
+    if (key === '電話'){ tr.style.display = on('t-tel') ? '' : 'none'; if (td) td.textContent = tel; }
   });
   /* extra sections: each topic is its OWN section, classed after the
      page's own sections (news/link -> info, faq -> course), so spacing,
@@ -2070,7 +2075,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     /* texts: re-find by current/previous value + occurrence */
     var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
-      if (ex.input.value === ex.init) return;
+      /* restore-to-init is written back as well (audit fix) */
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
       var target = cands[Math.min(ex.occ, cands.length - 1)];
       if (target){
@@ -2106,6 +2111,15 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       document.querySelectorAll('input[type=text], input:not([type]), textarea')
     ).map(function(e){ return e.value || ''; }).filter(function(v){ return v.trim(); });
     var nodes = textNodes(d);
+    var ownedEls = [];
+    (function(){
+      var sels = ['.v-title', '.hero h1', '.facts', '.tel', '.course .note',
+                  '.course .course-row', 'section.info table td', 'footer',
+                  '#extraNews', '#extraFaq', '#extraLink'];
+      sels.forEach(function(sel){
+        try { d.querySelectorAll(sel).forEach(function(e){ ownedEls.push(e); }); } catch(e){}
+      });
+    })();
     var occCount = {};
     nodes.forEach(function(item){
       var t = item.t;
@@ -2114,11 +2128,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
       var idx = -1;
       for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
-      if (idx >= 0){ vals.splice(idx, 1); return; }
-      if (vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
-      if (vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
+      var owned = ownedEls.some(function(e){ return e === item.el || e.contains(item.el); });
+      if (idx >= 0 && owned){ vals.splice(idx, 1); return; }
+      if (owned && vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
+      if (owned && vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
       var parts = t.split(/[・／/｜|]/).map(function(p){ return p.trim(); }).filter(Boolean);
-      if (parts.length > 1 && parts.every(function(p){
+      if (owned && parts.length > 1 && parts.every(function(p){
         return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
       })) return;
 
@@ -2182,6 +2197,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       var origApply = apply;
       apply = function(){ origApply(); applyExtras(); };
     }
+    /* the standard text inputs hold a pre-wrap reference to apply;
+       give them applyExtras directly so builder content survives
+       their edits too (audit fix) */
+    document.querySelectorAll('#orderForm input[type=text], #orderForm textarea').forEach(function(el){
+      el.addEventListener('input', applyExtras);
+    });
     if (typeof buildSummary === 'function'){
       var origSummary = buildSummary;
       buildSummary = function(){
