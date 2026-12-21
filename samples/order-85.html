@@ -173,6 +173,29 @@ footer a{color:var(--blue-deep)}
     <p class="hint">色パターンは全ての型で共通です。業種や写真に関係なく、好きなものを選べます。</p>
   </fieldset>
 
+  <style>
+.cpart{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cpart-name{font-weight:700;font-size:15px}
+.cchip{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:inline-block;background:transparent}
+.creset{margin-left:auto;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.ctiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ctile{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer;padding:0}
+.ctile.sel{border-color:#0052B5;box-shadow:0 0 0 2px #0052B5}
+.acc-bar{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.acc-arw{float:right}
+.acc-opts{margin-top:8px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.acc-opts button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-size:15.5px;font-family:inherit;cursor:pointer}
+.acc-opts button:last-child{border-bottom:0}
+.acc-opts button.sel{background:#EAF1FB;font-weight:700}
+.domacc{display:contents}
+.domtld-bar{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer;font-weight:700}
+.domtld-opts{flex:1 1 100%;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-top:2px}
+.domtld-opts button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-size:15px;font-family:inherit;cursor:pointer}
+.domtld-opts button:last-child{border-bottom:0}
+.domtld-opts button.sel{background:#EAF1FB;font-weight:700}
+.shadestick{position:sticky;top:75px;background:#fff;z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.shadestick .cpart{margin-top:0}
+  </style>
   <fieldset id="fs-colors">
     <legend>色の濃さ</legend>
     <p class="hint">選んだ色を、全体にうすく／濃くできます。</p>
@@ -182,12 +205,11 @@ footer a{color:var(--blue-deep)}
 
   <fieldset id="fs-frames">
     <legend>追加の写真枠</legend>
-    <p class="hint">写真だけの枠を、好きな場所に追加できます。枠1つに写真は1〜4枚まで。枠は7個まで追加できます。文章の並びは変わりません。枠は上下のボタンで動かせます。</p>
+    <p class="hint">写真だけの枠を、好きな場所に追加できます（1つの枠に写真は1〜4枚、追加できる写真枠は7個まで）。枠を足しても、今ある文章の順番はそのまま変わりません。追加した枠は、上下のボタンで好きな位置へ動かせます。</p>
     <div id="frameRows"></div>
     <button type="button" class="addbtn" id="addFrame">＋ 写真の枠を追加する</button>
-    <p class="err" id="frameLimit" style="display:none">これ以上は追加できません（写真枠は7個までです）。</p>
-    <p id="photoTotal" style="margin-top:10px;font-weight:700">写真の合計：0枚（約0.0MB）</p>
-    <p class="hint">写真が10枚を超えると、送信はファイルで送る方法だけになります。</p>
+    <p class="err" id="frameLimit" style="display:none">写真枠は7個までなので、これ以上は追加できません。</p>
+    <p id="photoTotal" style="margin-top:10px;font-weight:700">写真の合計：0枚（今 約0.0MB／上限100MBまで）</p>
   </fieldset>
 
   <fieldset id="fs-hero">
@@ -262,7 +284,7 @@ footer a{color:var(--blue-deep)}
       <div class="unit-body" id="w-link"><div class="rowbox" style="margin-top:4px"><label>リンクの文字</label><input type="text" id="f-linkT" value="Instagramはこちら"><label>リンク先のアドレス</label><input type="text" id="f-linkU" value="https://www.instagram.com/"></div></div>
       <div class="shutter" id="s-link">この項目は使いません</div>
     </div>
-    <p class="hint">追加した項目は、この型のデザイン（字体や色）に合わせて表示されます。レイアウト自体の変更は、別途オプション（2万円から）で承ります。</p>
+    <p class="hint">追加した項目は、この型のデザイン（字体や色）に合わせて表示されます。レイアウト自体を変更したい場合は、別途オプションで対応します（10,000円から）。</p>
   </fieldset>
 
   <fieldset id="fs-info">
@@ -290,8 +312,8 @@ footer a{color:var(--blue-deep)}
 
   <div class="send">
     <button type="submit">入力内容を確定する</button>
-    <p class="err" id="err">「入れる」設定の名前と電話番号を入れてください。</p>
-    <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、お支払いに進みます。お支払いの後、ご案内に沿って入力内容をお送りください。</p>
+    <p class="err" id="err">『入れる』設定の名前と電話番号を入れてください。</p>
+    <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、お支払いに進みます。お支払いの後は、画面の案内に沿って入力内容をお送りください。</p>
   </div>
 
 
@@ -316,41 +338,110 @@ footer a{color:var(--blue-deep)}
     <p class="rnum" id="receiptNum"></p>
     <p class="hint">この番号をメモしてください。お支払いの確認や、内容を送る時に使います。</p>
   </div>
+  <div class="custinfo">
+    <p style="margin-top:14px"><b>お客様の情報</b></p>
+    <label class="fl" for="f-custName">お名前（ニックネームでも大丈夫です）</label>
+    <input type="text" id="f-custName" autocomplete="name">
+    <label class="fl" for="f-custMail">メールアドレス</label>
+    <input type="email" id="f-custMail" autocomplete="email">
+    <p class="err" id="custErr" style="display:none">お名前とメールアドレスを入れてください。</p>
+    <p class="hint">受け付けのご連絡は、このメールアドレスへお送りします。</p>
+  </div>
   <p style="margin-top:10px"><b>入力内容</b></p>
   <ul id="confirmSummary"></ul>
-  <p style="margin-top:14px"><b>ご利用規約</b></p>
+    <style>
+.wishrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wishrow span{font-size:15px;font-weight:700}
+.wishbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto}
+.wishbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wishbtns{display:flex;gap:8px;flex:0 0 auto}
+.planbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}
+.planbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.planbtn .plannote{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
+.domrow{display:flex;gap:8px;align-items:center;padding:8px 0;flex-wrap:wrap}
+.domlab{font-weight:700;font-size:14.5px}
+.domstr{flex:1 1 140px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
+.domtld,.domother{padding:9px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+.domother{flex:0 1 130px}
+</style>
+  <div class="planbox">
+    <p style="margin-top:14px"><b>お支払いのプラン</b></p>
+    <button type="button" class="planbtn on" data-plan="5000" aria-pressed="true">ホームページ作成のみ　5,000円<span class="plannote">通常、修正は1回につき3,000円（税込）がかかります</span></button>
+    <button type="button" class="planbtn" data-plan="10000" aria-pressed="false">＋サポート　10,000円<span class="plannote">ビデオ通話1時間と、公開するまで何度でも修正できることが付きます</span></button>
+    <button type="button" class="planbtn" data-plan="50000" aria-pressed="false">＋編集し放題　50,000円<span class="plannote">自分で何回でも直せます。Zoom面談サポート1回付きです</span></button>
+    <p class="hint">後から編集し放題（50,000円）へアップグレードもできます。その場合は、差額だけです。</p>
+  </div>
+  <div class="wishbox">
+    <p style="margin-top:14px"><b>独自ドメイン（任意）</b></p>
+    <p class="hint">ご希望の場合は、取得・設定の5,000円をお支払いに合わせてお支払いいただきます。使いたい文字列を、第三希望までお書きください。</p>
+    <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
+    <div id="domainBox" style="display:none">
+      <div class="domrow"><span class="domlab">第1希望</span><input type="text" class="domstr" data-slot="1" placeholder="example" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="1" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="1" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="1" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第2希望</span><input type="text" class="domstr" data-slot="2" placeholder="任意" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="2" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="2" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="2" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <div class="domrow"><span class="domlab">第3希望</span><input type="text" class="domstr" data-slot="3" placeholder="任意" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="3" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="3" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="3" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
+      <p class="hint" id="domErr" style="display:none;color:#c0392b">第1希望の文字列を入力してください。</p>
+    </div>
+  </div>
+<p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
-1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）の変更は、別途オプション（2万円から）で承ります。
-2. 料金は10,000円（税込）です。お支払いの確認が取れてから、制作を開始します。
-3. 写真について：写真の切り取りや位置の調整は、工房では行っておりません。プレビューで表示された通りの形で公開いたします。写真は表示の枠に合うよう調整のうえ、ご登録をお願いいたします。
+1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）を変更したい場合は、別途オプションで対応します（10,000円から）。
+2. 料金は、お支払いのプランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）です。独自ドメインをご希望の場合は、別途5,000円が加わります。お支払いの確認が取れてから、制作を開始します。
+3. 写真について：写真の切り取りや位置の調整は、工房では行いません。プレビューに表示された通りの形で公開いたします。表示の枠に合うよう整えた写真をご登録ください。
 4. 納品は、完成したページのURLをお知らせする形で行います。
-5. 完成URLのお知らせから1ヶ月以内は、修正を2回まで無料で承ります。それ以降の修正は、1回3,000円です。
+5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、公開するまでは、修正を回数の制限なく無料で承ります。編集し放題のプラン（50,000円）では、ご自身で何回でも直せます。
 6. 制作開始後のお客様都合による解約は、返金できません。
-7. サーバーや外部サービス（Google、Stripe等）の障害・仕様変更によって生じた影響は、当工房の責任範囲外とさせていただきます。
+7. サーバーや外部サービス（Google、Stripeなど）の障害や仕様変更によって生じた影響は、当工房の責任の範囲外です。
 8. ご入力いただいた文章・写真の権利は、お客様に帰属します。第三者の権利を侵害する内容や、法令に触れる内容はお受けできません。
 9. お支払いの後は、送信案内ページから入力内容をお送りください。送信をもって、制作の受け付けが完了します。</div>
   <p class="hint">規約を一番下まで読むと、チェックできるようになります。</p>
   <label class="agree"><input type="checkbox" id="agreeCheck" disabled> 規約を読み、内容に同意します</label>
-  <p class="photonote">写真の切り取りや位置の調整は行いません。プレビュー通りに公開します</p>
-  <button type="button" id="payBtn" disabled>お支払いへ進む（10,000円）</button>
+  <p class="photonote">工房では写真の切り取りや位置の調整をせず、プレビューで見た通りの形で公開します</p>
+  <button type="button" id="payBtn" disabled>お支払いへ進む（5,000円）</button>
   <button type="button" class="backbtn" id="backBtn">戻って直す</button>
 </div>
 
-<div class="paid" id="paidView">
-  <h2>お支払いが完了しました</h2>
-  <p class="hint">試作品のため、実際の決済は行われていません。本番では、この画面の前にStripeの決済画面でお支払いいただきます。</p>
-  <p style="margin-top:8px">ご案内メールをお送りします。メールに記載のリンク先（送信案内ページ）から、入力いただいた内容と写真をお送りください。このまま送信案内ページへ進むこともできます。</p>
-  <p style="margin-top:8px">受付番号：<b id="paidNum"></b></p>
-  <a class="sendlink" href="send.html">送信案内ページへ</a>
+<style>
+.custinfo label.fl{display:block;font-size:13px;font-weight:700;margin-top:12px}
+.custinfo input[type=text],.custinfo input[type=email]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15.5px;font-family:inherit;background:#fff;margin-top:4px;box-sizing:border-box}
+.spinner{width:44px;height:44px;margin:20px auto;border-radius:50%;border:5px solid var(--line);border-top-color:var(--blue);animation:kobospin .9s linear infinite}
+@keyframes kobospin{to{transform:rotate(360deg)}}
+</style>
+
+<div class="paid" id="sendView">
+  <h2>工房へ送信しています</h2>
+  <div class="spinner" aria-label="送信中"></div>
+  <p style="text-align:center"><b>ファイルの送信完了までブラウザを閉じないでください。</b></p>
+  <p class="hint" style="text-align:center">入力いただいた内容と写真を工房へ送っています。そのままお待ちください。</p>
+  <p style="margin-top:8px">受付番号：<b id="sendNum"></b></p>
+</div>
+
+<div class="paid" id="doneView">
+  <h2>送信が完了しました</h2>
+  <p style="margin-top:8px">ご注文を受け付けました。</p>
+  <p style="margin-top:8px" id="doneMailLine">受付内容を書いたメールを、ご入力のメールアドレスへお送りしました。</p>
+  <p class="hint" id="doneSimNote" style="display:none">試作品のため、実際の送信とメール送信は行われていません。本番では、工房への送信が自動で行われ、受付メールが送られます。</p>
+  <p style="margin-top:8px">受付番号：<b id="doneNum"></b></p>
+  <p style="margin-top:8px">これから制作を開始します。完成しましたら、ページのURLをお知らせします。</p>
+</div>
+
+<div class="paid" id="sendErrView">
+  <h2>送信できませんでした</h2>
+  <p style="margin-top:8px" id="errLead">通信の状態により、工房への送信が完了しませんでした。</p>
+  <p style="margin-top:8px">お手数ですが、ファイルをダウンロードしていただき、メールまたは公式LINEからご自身でご送信ください。</p>
+  <p style="margin-top:8px">受付番号：<b id="errNum"></b></p>
+  <button type="button" class="backbtn" id="dlZipBtn">ファイルをダウンロードする</button>
+  <a class="sendlink" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEを開く</a>
+  <button type="button" class="backbtn" id="retrySendBtn">もう一度送信する</button>
+  <p class="hint" style="margin-top:10px">「もう一度送信する」で送り直すこともできます。送信は何度でもやり直せます（受付番号が同じなら、工房では同じご注文として1件にまとめます）。</p>
 </div>
 
 <footer>
-  <p><a href="index.html">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
+  <p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px">見本を選ぶページへ戻る</a> ／ アーチデザイン工房</p>
 </footer>
 </div>
 
 <script>
-var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "手紙の店 ポスト舎", "initCatch": "手紙の店 ポスト舎", "initLead": "便箋と封筒、切手と、手紙の代筆のお店です。\n切手シートの形で、品物と料金をご案内します。", "containerSel": ".subsec .sheet", "containerIdx": 0, "rowSel": ".stamp", "groupSel": null, "fields": [{"k": "n", "sel": ".nm", "kind": "ns"}, {"k": "p", "sel": ".dn", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": "section.info .msg p", "listNoteSel": ".subsec .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--acc"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-list", "section.subsec"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "切手シート", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "神奈川県 0-0-0 ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": [], "sample": "85-letter-postsha.html", "subLabel": "", "subTexts": []};
+var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "手紙の店 ポスト舎", "initCatch": "手紙の店 ポスト舎", "initLead": "便箋と封筒、切手と、手紙の代筆のお店です。\n切手シートの形で、品物と料金をご案内します。", "containerSel": ".subsec .sheet", "containerIdx": 0, "rowSel": ".stamp", "groupSel": null, "fields": [{"k": "n", "sel": ".nm", "kind": "ns"}, {"k": "p", "sel": ".dn", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": "section.info .msg p", "listNoteSel": ".subsec .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--acc"], "bg2": ["--card"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [".cta{background:{accentbg} !important}"], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-list", "section.subsec"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "切手シート", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "神奈川県 0-0-0 ・ {T}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": [], "sample": "85-letter-postsha.html", "subLabel": "", "subTexts": []};
 var listData = [{"n": "便箋と封筒の揃い", "d": "便箋20枚・封筒5枚", "p": "650円"}, {"n": "はがき", "d": "季節の絵・1枚から", "p": "85円"}, {"n": "切手シート", "d": "記念切手・10枚綴り", "p": "940円"}, {"n": "インクの量り売り", "d": "万年筆用・10色", "p": "380円"}, {"n": "手紙の代筆", "d": "お礼状・お詫び状など1通", "p": "1,200円"}, {"n": "封かんシール", "d": "蝋のシール・その場で押します", "p": "300円"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -446,6 +537,8 @@ function shadeRender(){
   var steps = Math.round(Math.abs(shadeDelta) / 8);
   var lightMax = shadeDelta >= 64 || !shadeWouldChange(8);
   var darkMax = shadeDelta <= -64 || !shadeWouldChange(-8);
+  var shEl = document.getElementById('shadeShort');
+  if (shEl) shEl.textContent = shadeDelta === 0 ? '' : (shadeDelta > 0 ? 'うすく ' + steps + '段階' : '濃く ' + steps + '段階');
   if (lb) lb.disabled = lightMax;
   if (db) db.disabled = darkMax;
   if (shadeDelta === 0) st.textContent = '今は標準の濃さです';
@@ -458,6 +551,82 @@ function shadeRender(){
   if (db) db.addEventListener('click', function(){ shadeDelta = Math.max(-64, shadeDelta - 8); shadeRender(); apply(); });
   if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); apply(); });
   shadeRender();
+})();
+/* 色の細かい調整は、色タブの中にそのまま並べる（アコーディオンにはしない） */
+/* 入力欄のタブ: 色 / 画像 / 文章 — switch the editing panel per tab */
+(function(){
+  var form = document.querySelector('form');
+  if (!form) return;
+  var firstFs = form.querySelector('fieldset');
+  if (!firstFs) return;
+  var bar = document.createElement('div');
+  bar.className = 'tabbar'; bar.id = 'koboTabs';
+  bar.innerHTML = '<button type="button" class="ktab on" data-tab="color">色</button>' +
+                  '<button type="button" class="ktab" data-tab="photo">画像</button>' +
+                  '<button type="button" class="ktab" data-tab="text">文章</button>';
+  form.insertBefore(bar, firstFs);
+  var panels = {};
+  ['color', 'photo', 'text'].forEach(function(k){
+    var p = document.createElement('div');
+    p.className = 'tpanel'; p.setAttribute('data-panel', k);
+    if (k !== 'color') p.style.display = 'none';
+    panels[k] = p;
+    form.insertBefore(p, firstFs);
+  });
+  panels.color.appendChild(firstFs);
+  var fc = document.getElementById('fs-colors');
+  if (fc) panels.color.appendChild(fc);
+  var photoFs = document.createElement('fieldset');
+  photoFs.id = 'fs-photos';
+  photoFs.innerHTML = '<legend>写真</legend>';
+  var moved = 0;
+  form.querySelectorAll('.unit').forEach(function(u){
+    if (u.closest('#fs-frames') || u.closest('#fs-colors') || u.closest('#fs-band')) return;
+    if (u.querySelector('input[type="file"]')){ photoFs.appendChild(u); moved++; }
+  });
+  if (moved) panels.photo.appendChild(photoFs);
+  var fb = document.getElementById('fs-band');
+  if (fb) panels.photo.appendChild(fb);
+  var ff = document.getElementById('fs-frames');
+  if (ff) panels.photo.appendChild(ff);
+  Array.from(form.querySelectorAll('fieldset')).forEach(function(fs){
+    if (fs.parentNode === form) panels.text.appendChild(fs);
+  });
+  panels.text.querySelectorAll('fieldset').forEach(function(fs){
+    if (!fs.querySelector('.unit') && !fs.querySelector('input, textarea, select, button')) fs.style.display = 'none';
+  });
+  function activate(k){
+    bar.querySelectorAll('.ktab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === k); });
+    Object.keys(panels).forEach(function(key){ panels[key].style.display = key === k ? '' : 'none'; });
+  }
+  bar.querySelectorAll('.ktab').forEach(function(b){
+    b.addEventListener('click', function(){
+      activate(b.getAttribute('data-tab'));
+      bar.scrollIntoView({ block: 'start' });
+    });
+  });
+  form.addEventListener('submit', function(){
+    setTimeout(function(){
+      var cv = document.getElementById('confirmView');
+      var err = document.getElementById('err');
+      if (cv && cv.style.display !== 'block' && err && err.textContent) activate('text');
+    }, 60);
+  });
+})();
+/* 濃さ調整は、色タブの中でタブの下に留まるようにする */
+(function(){
+  var fs = document.getElementById('fs-colors');
+  if (!fs) return;
+  var btns = fs.querySelector('.shadebtns');
+  if (!btns || btns.parentElement.classList.contains('shadestick')) return;
+  var head = btns.previousElementSibling;
+  var state = document.getElementById('shadeState');
+  var wrap = document.createElement('div');
+  wrap.className = 'shadestick';
+  fs.insertBefore(wrap, head);
+  wrap.appendChild(head);
+  wrap.appendChild(btns);
+  if (state) wrap.appendChild(state);
 })();
 
 var __galLoaded = false;
@@ -665,6 +834,7 @@ document.querySelectorAll('.switch input[id^="t-"]').forEach(function(t){
 /* ---------- repeatable rows in the form ---------- */
 function buildRows(containerId, data, labels, keys){
   var box = document.getElementById(containerId);
+  if (!box) return;
   box.innerHTML = '';
   data.forEach(function(row, i){
     var div = document.createElement('div');
@@ -716,11 +886,11 @@ function buildSub(){
 }
 
 function buildFaqs(){ buildRows('faqRows', faqData, ['質問','答え'], ['q','a']); }
-document.getElementById('addItem').addEventListener('click', function(){
+(document.getElementById('addItem')||{addEventListener:function(){}}).addEventListener('click', function(){
   var row = {}; FIELD_KEYS.forEach(function(k){ row[k] = ''; });
   listData.push(row); buildItems(); apply();
 });
-document.getElementById('addFaq').addEventListener('click', function(){
+(document.getElementById('addFaq')||{addEventListener:function(){}}).addEventListener('click', function(){
   faqData.push({q:'', a:''}); buildFaqs(); apply();
 });
 
@@ -748,7 +918,7 @@ function setRowField(rowEl, f, row){
     if (!doneOt) rowEl.insertBefore(rowEl.ownerDocument.createTextNode(row[f.k]), rowEl.firstChild);
     return;
   }
-  var el = qf(rowEl, f); if (!el) return;
+  var el = qf(rowEl, f); if (!el){ if (!row[f.k]) return; el = rowEl.ownerDocument.createElement('span'); if (/^\.[\w-]+$/.test(f.sel)) el.className = f.sel.slice(1); el.textContent = row[f.k]; rowEl.appendChild(el); return; }
   if (f.kind === 'ns'){
     el.innerHTML = esc(row[f.k]) + (row.d ? '<small>' + esc(row.d) + '</small>' : '');
   } else if (f.kind === 'liName' || f.kind === 'mt'){
@@ -849,6 +1019,9 @@ function renderList(d){
     });
   }
 }
+var pvSnap = {};
+function pvSnapEl(key, el){ if (el && !(key in pvSnap)) pvSnap[key] = el.innerHTML; }
+function pvSnapAll(key, els){ if (els && els.length && !(key in pvSnap)) pvSnap[key] = Array.prototype.map.call(els, function(e){ return e.innerHTML; }); }
 function apply(){
   var d = doc(); if (!d || !d.body || !d.querySelector('h1')) return;
   sizeSpacer(d);
@@ -879,14 +1052,14 @@ function apply(){
   var name = val('f-name');
   var nameEl = d.querySelector(CFG.nameSel);
   showEl(nameEl, on('t-name'));
-  if (nameEl && name && name !== CFG.initName) nameEl.textContent = name;
+  if (nameEl){ pvSnapEl('name', nameEl); if (name && name !== CFG.initName) nameEl.textContent = name; else if (name) nameEl.innerHTML = pvSnap.name; }
   var foot = d.querySelectorAll('footer p');
   if (foot[0]){ foot[0].style.display = on('t-name') ? '' : 'none'; if (name) foot[0].textContent = name; }
   /* catch copy */
   var catchEl = d.querySelector(CFG.catchSel);
   showEl(catchEl, on('t-catch'));
   var catchVal = val('f-catch');
-  if (catchEl && catchVal !== CFG.initCatch) catchEl.innerHTML = catchVal.split('\n').map(esc).join('<br>');
+  if (catchEl){ pvSnapEl('catch', catchEl); if (catchVal !== CFG.initCatch) catchEl.innerHTML = catchVal.split('\n').map(esc).join('<br>'); else catchEl.innerHTML = pvSnap.catch; }
   /* lead */
   if (CFG.leadSel){
     var leadEl = d.querySelector(CFG.leadSel);
@@ -896,11 +1069,16 @@ function apply(){
       /* the text was extracted from several paragraphs: put it back
          into the first one and hide the rest, so both stay editable */
       var leadEls = d.querySelectorAll(CFG.leadSel);
-      if (leadEls.length && leadVal !== CFG.initLead){
-        leadEls[0].innerHTML = leadVal.split('\n').map(esc).join('<br>');
-        for (var li2 = 1; li2 < leadEls.length; li2++) leadEls[li2].style.display = 'none';
+      if (leadEls.length){
+        pvSnapAll('lead', leadEls);
+        if (leadVal !== CFG.initLead){
+          leadEls[0].innerHTML = leadVal.split('\n').map(esc).join('<br>');
+          for (var li2 = 1; li2 < leadEls.length; li2++) leadEls[li2].style.display = 'none';
+        } else {
+          for (var li3 = 0; li3 < leadEls.length; li3++){ leadEls[li3].innerHTML = pvSnap.lead[li3]; leadEls[li3].style.display = ''; }
+        }
       }
-    } else if (leadEl && leadVal !== CFG.initLead) leadEl.textContent = leadVal;
+    } else if (leadEl){ pvSnapEl('lead', leadEl); if (leadVal !== CFG.initLead) leadEl.textContent = leadVal; else leadEl.innerHTML = pvSnap.lead; }
   }
   /* facts */
   if (CFG.factsSel){ show(d, CFG.factsSel, on('t-facts')); setText(d, CFG.factsSel, val('f-facts')); }
@@ -912,6 +1090,34 @@ function apply(){
     if (/[0-9]/.test(a.textContent)) a.textContent = a.textContent.replace(/[0-9][0-9\-]+/, tel);
     a.style.display = on('t-tel') ? '' : 'none';
   });
+  /* text-style info samples: the phone number also sits as plain text
+     inside the info section -- keep it in sync with f-tel (audit fix) */
+  if (CFG.infoTextSel && CFG.infoSecSel){
+    if (!('tel0' in pvSnap)){ pvSnap.tel0 = tel; pvSnap.telCur = tel; }
+    if (pvSnap.telCur && pvSnap.telCur !== tel){
+      var isec = null;
+      var itel = d.querySelector(CFG.infoTextSel);
+      if (itel) isec = itel.closest('section') || itel.parentElement;
+      if (!isec || isec.textContent.indexOf(pvSnap.telCur) < 0){
+        isec = null;
+        d.querySelectorAll(CFG.infoSecSel).forEach(function(s){
+          if (!isec && s.textContent.indexOf(pvSnap.telCur) >= 0) isec = s;
+        });
+      }
+      if (isec){
+        var nrep = 0;
+        var twalker = d.createTreeWalker(isec, NodeFilter.SHOW_TEXT);
+        var tnode;
+        while (tnode = twalker.nextNode()){
+          if (tnode.nodeValue.indexOf(pvSnap.telCur) >= 0 && !(tnode.parentElement && tnode.parentElement.closest('a'))){
+            tnode.nodeValue = tnode.nodeValue.split(pvSnap.telCur).join(tel);
+            nrep++;
+          }
+        }
+        if (nrep) pvSnap.telCur = tel;
+      }
+    }
+  }
   /* section note */
   if (CFG.listNoteSel){ show(d, CFG.listNoteSel, on('t-listnote')); setText(d, CFG.listNoteSel, val('f-listnote')); }
   /* sub section (whole-section toggle) */
@@ -920,7 +1126,7 @@ function apply(){
     showEl(subs[CFG.subIdx || 0], on('t-sub'));
     var subEl = subs[CFG.subIdx || 0];
     if (subEl && CFG.subTexts) CFG.subTexts.forEach(function(st){
-      if (st.value === undefined || st.value === st.init) return;
+      if (st.value === undefined) return;
       var node = subEl;
       for (var pi = 0; pi < st.path.length && node; pi++) node = node.childNodes[st.path[pi]];
       if (node && node.nodeType === 3) node.nodeValue = (st.pre || '') + st.value + (st.post || '');
@@ -1098,6 +1304,7 @@ function apply(){
           var bb = el.querySelector(CFG.badgeSel);
           if (bb) bb.remove();
         }
+        if (el.textContent.indexOf(f.a) < 0){ var ap = d.createElement('p'); ap.textContent = f.a; el.appendChild(ap); }
         holder.appendChild(el);
       });
     }
@@ -1122,7 +1329,7 @@ function updatePhotoTotal(){
   framesData.forEach(function(fr){
     fr.files.forEach(function(f){ if (f){ n++; bytes += f.size; } });
   });
-  el.textContent = '写真の合計：' + n + '枚（約' + (bytes / 1048576).toFixed(1) + 'MB）';
+  el.textContent = '写真の合計：' + n + '枚（今 約' + (bytes / 1048576).toFixed(1) + 'MB／上限100MBまで）';
 }
 /* ---------- preview device tabs ---------- */
 var pvMode = 'phone';
@@ -1431,12 +1638,13 @@ if (photoInput){
   });
 }
 
-/* ---------- order flow: 確定 -> 確認画面 -> 保存 -> 決済 ----------
-   本番の決済: STRIPE_LINK にStripe支払いリンクを設定すると、お支払いボタンで
-   受付番号を client_reference_id として渡して決済画面へ進む。
-   試作品ではリンク未設定のため、保存の後にモック決済ページ (mock-pay.html) へ進み、
-   完了するとこのページへ戻って決済完了画面を表示する。 */
-var STRIPE_LINK = '';
+/* ---------- order flow: 確定 -> 確認画面 -> 保存 -> 決済 -> 自動送信 ----------
+   決済はモック決済ページ (mock-pay.html) へ進み、完了するとこのページへ戻る。
+   戻ったら、送信ボタンを別に押させることはせず、そのまま工房の受け口へ自動で送る。
+   受け口（Google Apps Script のWebアプリ）のURLは RECEIVER_URL に設定する。
+   未設定の間は試作品モードとして、送信の流れだけを再現する（実際の送信は行われない）。 */
+var RECEIVER_URL = 'https://script.google.com/macros/s/AKfycbzCeYl3j5GW0G4q7Y_CbZFLvuBL0iSfO9PCq8eLKmyh1alb-pLTTMc0VP0GEBamyoqU/exec';
+var PAY_LINKS = { 5000: 'https://buy.stripe.com/dRm00j1ux0b6gf41Qs6EU01', 10000: 'https://buy.stripe.com/9B6fZhb577Dy8MCfHi6EU02', 15000: 'https://buy.stripe.com/14AbJ1ehj7Dye6Wbr26EU04', 50000: 'https://buy.stripe.com/00w6oH5KNf60aUKbr26EU03', 55000: 'https://buy.stripe.com/eVqcN56ORf609QGbr26EU05' };
 var receiptNum = null;
 var summaryPairs = [];
 function genReceiptNum(){
@@ -1498,8 +1706,9 @@ function buildFrames(){
       '<button type="button" data-fr-up="' + fi + '">↑ 上へ</button>' +
       '<button type="button" data-fr-dn="' + fi + '">↓ 下へ</button>' +
       '<button type="button" data-fr-del="' + fi + '">削除</button></span></div>';
-    html += '<label>枠の形（写真の枚数）</label><select data-fr-count="' + fi + '">' +
-      [1, 2, 3, 4].map(function(n){ return '<option value="' + n + '"' + (fr.count === n ? ' selected' : '') + '>' + n + '枚</option>'; }).join('') + '</select>';
+    html += '<label>枠の形（写真の枚数）</label><div class="acc"><button type="button" class="acc-bar" data-fr-bar="' + fi + '">' + fr.count + '枚 <span class="acc-arw">▾</span></button>' +
+      '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
+      [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
     for (var si = 0; si < fr.count; si++){
       var frThumbSrc = fr.urls[si] || frameFallbackSrc();
       html += '<label>' + (si + 1) + '枚目</label>' +
@@ -1516,10 +1725,16 @@ function buildFrames(){
     div.innerHTML = html;
     box.appendChild(div);
   });
-  box.querySelectorAll('[data-fr-count]').forEach(function(sel){
-    sel.addEventListener('change', function(){
-      var fr = framesData[+sel.getAttribute('data-fr-count')];
-      var n = +sel.value;
+  box.querySelectorAll('[data-fr-bar]').forEach(function(bar){
+    bar.addEventListener('click', function(){
+      var opts = box.querySelector('[data-fr-opts="' + bar.getAttribute('data-fr-bar') + '"]');
+      if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+  box.querySelectorAll('[data-fr-opt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-fr-opt').split('-');
+      var fr = framesData[+parts[0]], n = +parts[1];
       while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
       while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
       fr.count = n;
@@ -1761,11 +1976,114 @@ function saveOrder(){
     shop: CFG.initName,
     patternName: CFG.patNames[curPattern],
     frames: framesData.map(function(fr){ return {count: fr.count, pos: framePosLabel(fr)}; }),
-    summary: summaryPairs
+    summary: summaryPairs,
+    custName: val('f-custName'),
+    custMail: val('f-custMail')
   };
   try { localStorage.setItem('koboOrderV1', JSON.stringify(data)); } catch(e){}
   return Promise.all(collectPhotoRecs().map(idbPut)).catch(function(){});
 }
+var wishDomain = false, wishEdit = false;
+function wishRender(){
+  document.querySelectorAll('.wishbtn[data-wish]').forEach(function(btn){
+    var cur = btn.getAttribute('data-wish') === 'domain' ? wishDomain : wishEdit;
+    var on = cur === (btn.getAttribute('data-val') === '1');
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+}
+function wishApply(){
+  wishRender();
+  for (var i = 0; i < summaryPairs.length; i++){
+    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない';
+    if (summaryPairs[i][0] === 'お支払いプラン') summaryPairs[i][1] = planText();
+  }
+  var pb = document.getElementById('payBtn');
+  if (pb) pb.textContent = 'お支払いへ進む（' + payTotal().toLocaleString('ja-JP') + '円）';
+  var db = document.getElementById('domainBox');
+  if (db) db.style.display = wishDomain ? 'block' : 'none';
+  var de = document.getElementById('domErr');
+  if (de) de.style.display = (wishDomain && !domainFirstOk()) ? 'block' : 'none';
+  for (var j = summaryPairs.length - 1; j >= 0; j--){
+    if (/^ドメイン第[0-9]希望$/.test(summaryPairs[j][0])) summaryPairs.splice(j, 1);
+  }
+  domainPairs().forEach(function(pr){ summaryPairs.push(pr); });
+  var cs = document.getElementById('confirmSummary');
+  if (cs) cs.innerHTML = summaryPairs.map(function(it){ return '<li>' + esc(it[0]) + '：' + esc(it[1]).replace(/\n/g, '<br>') + '</li>'; }).join('');
+}
+document.querySelectorAll('.wishbtn[data-wish]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-val') === '1';
+    if (btn.getAttribute('data-wish') === 'domain') wishDomain = v; else wishEdit = v;
+    wishApply();
+  });
+});
+wishRender();
+var planAmt = 5000;
+function planText(){
+  if (planAmt === 10000) return '10,000円（サポート付き）';
+  if (planAmt === 50000) return '50,000円（編集し放題付き）';
+  return '5,000円（ホームページ作成のみ）';
+}
+document.querySelectorAll('.planbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    planAmt = parseInt(btn.getAttribute('data-plan'), 10) || 5000;
+    document.querySelectorAll('.planbtn').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    wishApply();
+  });
+});
+function payTotal(){ return planAmt + (wishDomain ? 5000 : 0); }
+function domainFirstOk(){
+  if (!wishDomain) return true;
+  var el = document.querySelector('.domstr[data-slot="1"]');
+  return !!(el && el.value.trim());
+}
+function domainPairs(){
+  var out = [];
+  if (!wishDomain) return out;
+  document.querySelectorAll('.domstr').forEach(function(inp){
+    var v = inp.value.trim();
+    if (!v) return;
+    var slot = inp.getAttribute('data-slot');
+    var sel = document.querySelector('.domtld-bar[data-slot="' + slot + '"]');
+    var tld = sel ? (sel.getAttribute('data-val') || '.com') : '.com';
+    if (tld === 'other'){
+      var o = document.querySelector('.domother[data-slot="' + slot + '"]');
+      var ov = o ? o.value.trim() : '';
+      tld = ov ? (ov.charAt(0) === '.' ? ov : '.' + ov) : '';
+    }
+    out.push(['ドメイン第' + slot + '希望', v + tld]);
+  });
+  return out;
+}
+document.querySelectorAll('.domstr,.domother').forEach(function(inp){
+  inp.addEventListener('input', function(){ wishApply(); if (typeof payReady === 'function') payReady(); });
+});
+document.querySelectorAll('.domtld-bar').forEach(function(bar){
+  bar.addEventListener('click', function(){
+    var opts = document.querySelector('.domtld-opts[data-slot="' + bar.getAttribute('data-slot') + '"]');
+    if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+  });
+});
+document.querySelectorAll('.domtld-opts').forEach(function(opts){
+  opts.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var slot = opts.getAttribute('data-slot');
+      var v = btn.getAttribute('data-tld');
+      var bar = document.querySelector('.domtld-bar[data-slot="' + slot + '"]');
+      if (bar){ bar.setAttribute('data-val', v); bar.innerHTML = (v === 'other' ? 'その他' : v) + ' <span class="acc-arw">▾</span>'; }
+      opts.querySelectorAll('button').forEach(function(b){ b.classList.toggle('sel', b === btn); });
+      opts.style.display = 'none';
+      var o = document.querySelector('.domother[data-slot="' + slot + '"]');
+      if (o) o.style.display = v === 'other' ? '' : 'none';
+      wishApply();
+    });
+  });
+});
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
 var payBtn = document.getElementById('payBtn');
@@ -1773,30 +2091,219 @@ function termsCheck(){
   if (termsBox.scrollTop + termsBox.clientHeight >= termsBox.scrollHeight - 10) agreeCheck.disabled = false;
 }
 termsBox.addEventListener('scroll', termsCheck);
-agreeCheck.addEventListener('change', function(){ payBtn.disabled = !agreeCheck.checked; });
+function payReady(){
+  var mailOk = /.+@.+\..+/.test(val('f-custMail'));
+  var ok = agreeCheck.checked && !!val('f-custName') && mailOk && domainFirstOk();
+  payBtn.disabled = !ok;
+  var ce = document.getElementById('custErr');
+  if (ce) ce.style.display = (agreeCheck.checked && (!val('f-custName') || !mailOk)) ? 'block' : 'none';
+}
+agreeCheck.addEventListener('change', payReady);
+document.getElementById('f-custName').addEventListener('input', payReady);
+document.getElementById('f-custMail').addEventListener('input', payReady);
 document.getElementById('backBtn').addEventListener('click', function(){
   document.getElementById('confirmView').style.display = 'none';
   document.getElementById('orderForm').scrollIntoView({behavior: 'smooth', block: 'start'});
 });
 payBtn.addEventListener('click', function(){
   saveOrder().then(function(){
-    if (STRIPE_LINK){
-      location.href = STRIPE_LINK + '?client_reference_id=' + encodeURIComponent(receiptNum);
-      return;
+    var link = PAY_LINKS[payTotal()];
+    if (link){
+      try { localStorage.setItem('koboReturn', JSON.stringify({ page: location.pathname.split('/').pop(), num: receiptNum })); } catch(e){}
+      location.href = link + '?client_reference_id=' + encodeURIComponent(receiptNum);
+    } else {
+      location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop()) + '&amt=' + payTotal();
     }
-    location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop());
   });
 });
 
-/* モック決済の完了後に戻ってきたら、決済完了画面を表示する */
+/* 決済（モック）から戻ってきたら、送信ボタンを押させず、そのまま工房へ自動送信する。
+   送信の前に注文ファイル（ZIP）を端末内に作っておき、失敗した時は
+   そのファイルをダウンロードして送ってもらえるようにする。 */
+var sendState = { order: null, photos: [], zipBlob: null, zipName: '' };
+
+function idbAllPhotos(){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var rq = db.transaction('photos', 'readonly').objectStore('photos').getAll();
+      rq.onsuccess = function(){ res(rq.result || []); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  }).catch(function(){ return []; });
+}
+function blobBytes(blob){ return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); }); }
+function b64FromBytes(bytes){
+  var s = '', CH = 0x8000;
+  for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+/* ---------- ZIP (store / 無圧縮。写真はもともと圧縮済みの形式のため) ---------- */
+var CRC_TABLE = null;
+function crc32(bytes){
+  if (!CRC_TABLE){
+    CRC_TABLE = [];
+    for (var n = 0; n < 256; n++){
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[n] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files){
+  var enc = new TextEncoder();
+  var parts = [], central = [], offset = 0;
+  function u16(v){ return [v & 0xFF, (v >>> 8) & 0xFF]; }
+  function u32(v){ return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+  files.forEach(function(f){
+    var nameB = enc.encode(f.name);
+    var crc = crc32(f.bytes), size = f.bytes.length;
+    var local = new Uint8Array([].concat(
+      u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+      u32(crc), u32(size), u32(size), u16(nameB.length), u16(0)));
+    parts.push(local, nameB, f.bytes);
+    var cen = new Uint8Array([].concat(
+      u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+      u32(crc), u32(size), u32(size), u16(nameB.length), u16(0), u16(0),
+      u16(0), u16(0), u32(0), u32(offset)));
+    central.push(cen, nameB);
+    offset += local.length + nameB.length + size;
+  });
+  var cenSize = central.reduce(function(a, b){ return a + b.length; }, 0);
+  var end = new Uint8Array([].concat(
+    u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(cenSize), u32(offset), u16(0)));
+  return new Blob(parts.concat(central, [end]), {type: 'application/zip'});
+}
+function photoExt(name, type){
+  var m = String(name || '').match(/\.([A-Za-z0-9]{2,5})$/);
+  if (m) return '.' + m[1].toLowerCase();
+  if (type === 'image/png') return '.png';
+  if (type === 'image/webp') return '.webp';
+  if (type === 'image/gif') return '.gif';
+  return '.jpg';
+}
+async function buildOrderZip(order, photos){
+  var meta = {
+    num: order.num, ts: order.ts, custName: order.custName || '', custMail: order.custMail || '',
+    sample: order.sample || '', shop: order.shop || '', patternName: order.patternName || '',
+    frames: order.frames || [], summary: order.summary || [],
+    photos: photos.map(function(p, i){
+      return {file: 'photos/' + String(i + 1).padStart(2, '0') + photoExt(p.name, p.type),
+        slot: p.slot, name: p.name, type: p.type, size: p.blob.size};
+    })
+  };
+  var lines = ['アーチデザイン工房 ご注文内容', '受付番号：' + order.num,
+    'お名前：' + meta.custName, 'メールアドレス：' + meta.custMail, '', '入力内容'];
+  (order.summary || []).forEach(function(it){ lines.push('・' + it[0] + '：' + it[1]); });
+  lines.push('', '写真：' + photos.length + '枚（このファイルの photos フォルダに入っています。画質は登録した通りのままです）');
+  var files = [
+    {name: 'order.json', bytes: new TextEncoder().encode(JSON.stringify(meta, null, 2))},
+    {name: 'order.txt', bytes: new TextEncoder().encode(lines.join('\n'))}
+  ];
+  for (var i = 0; i < photos.length; i++){
+    files.push({name: meta.photos[i].file, bytes: await blobBytes(photos[i].blob)});
+  }
+  return zipStore(files);
+}
+/* ---------- 受け口への送信（大きい時は写真を分けて送る） ---------- */
+function postToReceiver(obj){
+  return fetch(RECEIVER_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(obj)
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok) throw new Error((j && j.error) || 'receiver error');
+    return j;
+  });
+}
+var CHUNK_BYTES = 4 * 1024 * 1024;
+async function sendToReceiver(order, photos){
+  if (!RECEIVER_URL){
+    /* 試作品モード：受け口のURLが未設定の間は、送信の流れだけを再現する */
+    await new Promise(function(res){ setTimeout(res, 1800); });
+    return {simulated: true};
+  }
+  var total = photos.reduce(function(a, p){ return a + p.blob.size; }, 0);
+  await postToReceiver({action: 'begin', num: order.num, custName: order.custName || '',
+    custMail: order.custMail || '', sample: order.sample || '', shop: order.shop || '',
+    patternName: order.patternName || '', frames: order.frames || [], summary: order.summary || [],
+    photoCount: photos.length, totalBytes: total});
+  var chunks = [], cur = [], curSize = 0;
+  photos.forEach(function(p){
+    if (cur.length && curSize + p.blob.size > CHUNK_BYTES){ chunks.push(cur); cur = []; curSize = 0; }
+    cur.push(p); curSize += p.blob.size;
+  });
+  if (cur.length) chunks.push(cur);
+  for (var seq = 0; seq < chunks.length; seq++){
+    var arr = [];
+    for (var i = 0; i < chunks[seq].length; i++){
+      var p = chunks[seq][i];
+      arr.push({slot: p.slot, name: p.name, type: p.type, data: b64FromBytes(await blobBytes(p.blob))});
+    }
+    await postToReceiver({action: 'chunk', num: order.num, seq: seq, photos: arr});
+  }
+  return postToReceiver({action: 'complete', num: order.num});
+}
+/* ---------- 画面の切り替えと自動送信の実行 ---------- */
+function showSendPanel(id){
+  ['sendView', 'doneView', 'sendErrView'].forEach(function(x){
+    var el = document.getElementById(x);
+    if (el) el.style.display = (x === id) ? 'block' : 'none';
+  });
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+async function runAutoSend(num){
+  var order = null;
+  try { var raw = localStorage.getItem('koboOrderV1'); if (raw) order = JSON.parse(raw); } catch(e){}
+  document.getElementById('sendNum').textContent = num;
+  document.getElementById('doneNum').textContent = num;
+  document.getElementById('errNum').textContent = num;
+  showSendPanel('sendView');
+  if (!order || order.num !== num){
+    document.getElementById('errLead').textContent = 'この端末・このブラウザに、ご入力いただいた内容が保存されていませんでした。入力した時と同じスマホ・同じブラウザで開き直してください。それでも送れない場合は、受付番号を公式LINEでお伝えください。工房で確認して、送信のご案内を送り直します。';
+    var dl = document.getElementById('dlZipBtn'); if (dl) dl.style.display = 'none';
+    var rt = document.getElementById('retrySendBtn'); if (rt) rt.style.display = 'none';
+    showSendPanel('sendErrView');
+    return;
+  }
+  sendState.order = order;
+  var all = await idbAllPhotos();
+  var photos = all.filter(function(r){ return r.num === num; });
+  photos.sort(function(a, b){ return a.key < b.key ? -1 : 1; });
+  sendState.photos = photos;
+  try { sendState.zipBlob = await buildOrderZip(order, photos); } catch(e){ sendState.zipBlob = null; }
+  sendState.zipName = '注文内容_' + num + '.zip';
+  try {
+    var res = await sendToReceiver(order, photos);
+    if (res && res.simulated){
+      document.getElementById('doneMailLine').style.display = 'none';
+      document.getElementById('doneSimNote').style.display = 'block';
+    }
+    showSendPanel('doneView');
+  } catch(e){
+    showSendPanel('sendErrView');
+  }
+}
 (function(){
   var paid = new URLSearchParams(location.search).get('paid');
   if (!paid) return;
-  document.getElementById('paidNum').textContent = paid;
-  var paidv = document.getElementById('paidView');
-  paidv.style.display = 'block';
-  paidv.scrollIntoView({behavior: 'smooth', block: 'start'});
+  runAutoSend(paid);
 })();
+document.getElementById('dlZipBtn').addEventListener('click', function(){
+  if (!sendState.zipBlob) return;
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(sendState.zipBlob);
+  a.download = sendState.zipName;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+document.getElementById('retrySendBtn').addEventListener('click', function(){
+  var num = (sendState.order && sendState.order.num) || new URLSearchParams(location.search).get('paid');
+  if (num) runAutoSend(num);
+});
 
 document.getElementById('orderForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -1804,6 +2311,9 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
+  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない']);
+  domainPairs().forEach(function(pr){ summaryPairs.push(pr); });
+  summaryPairs.push(['お支払いプラン', planText()]);
   if (!receiptNum) receiptNum = genReceiptNum();
   document.getElementById('receiptNum').textContent = receiptNum;
   document.getElementById('confirmSummary').innerHTML = summaryPairs.map(function(it){
@@ -1878,9 +2388,9 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   function applyExtras(){
     var d = previewDoc(); if (!d || !d.body) return;
     /* texts: re-find by current/previous value + occurrence */
-    var nodes = textNodes(d);
+    var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
-      if (ex.input.value === ex.init) return;
+      /* restore-to-init is written back as well (audit fix) */
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
       var target = cands[Math.min(ex.occ, cands.length - 1)];
       if (target){
@@ -1895,6 +2405,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     extraImgs.forEach(function(ei){
       var im = imgs[ei.idx];
       if (!im) return;
+      im.style.display = ei.deleted ? 'none' : ''; var fig = im.closest('figure.kobo-extra-photo'); if (fig) fig.style.display = ei.deleted ? 'none' : '';
       im.src = ei.url || ei.orig;
       if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
     });
@@ -1915,6 +2426,16 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       document.querySelectorAll('input[type=text], input:not([type]), textarea')
     ).map(function(e){ return e.value || ''; }).filter(function(v){ return v.trim(); });
     var nodes = textNodes(d);
+    var ownedEls = [];
+    (function(){
+      var sels = [CFG.nameSel, CFG.catchSel, CFG.leadSel, CFG.factsSel, CFG.infoTextSel, CFG.listNoteSel, CFG.subSel, 'footer'];
+      if (CFG.rowSel) sels.push(CFG.rowSel);
+      if (CFG.infoSecSel) sels.push(CFG.infoSecSel + ' table td');
+      sels.forEach(function(sel){
+        if (!sel) return;
+        try { d.querySelectorAll(sel).forEach(function(e){ ownedEls.push(e); }); } catch(e){}
+      });
+    })();
     var occCount = {};
     nodes.forEach(function(item){
       var t = item.t;
@@ -1923,11 +2444,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
       var idx = -1;
       for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
-      if (idx >= 0){ vals.splice(idx, 1); return; }
-      if (vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
-      if (vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
+      var owned = ownedEls.some(function(e){ return e === item.el || e.contains(item.el); });
+      if (idx >= 0 && owned){ vals.splice(idx, 1); return; }
+      if (owned && vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
+      if (owned && vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
       var parts = t.split(/[・／/｜|]/).map(function(p){ return p.trim(); }).filter(Boolean);
-      if (parts.length > 1 && parts.every(function(p){
+      if (owned && parts.length > 1 && parts.every(function(p){
         return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
       })) return;
 
@@ -1963,6 +2485,8 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         '<div style="display:flex;align-items:center;gap:10px">' +
         '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
         '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">ギャラリーから選ぶ</button>' +
+        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">この写真を削除する</button>' +
         '<input type="file" accept="image/*" style="display:none"></div>';
       fs.appendChild(div);
       var thumb = div.querySelector('img');
@@ -1970,7 +2494,10 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       var fileInp = div.querySelector('input[type=file]');
       var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
       extraImgs.push(ei);
-      div.querySelector('button').addEventListener('click', function(){ fileInp.click(); });
+      var btns = div.querySelectorAll('button');
+      btns[0].addEventListener('click', function(){ try{ var w=pv.contentWindow; w.scrollTo({top:Math.max(0,im.getBoundingClientRect().top+w.scrollY-8),behavior:'smooth'}); }catch(e){} fileInp.click(); });
+      if (btns[1]) btns[1].addEventListener('click', function(){ openGalleryPanel(null, function(item){ fetch(item.src).then(function(r){return r.blob();}).then(function(bl){ if(ei.url) URL.revokeObjectURL(ei.url); ei.file = new File([bl],'gallery.jpg',{type:bl.type||'image/jpeg'}); ei.url = URL.createObjectURL(bl); ei.deleted=false; thumb.src = ei.url; applyExtras(); }); }); });
+      if (btns[2]) btns[2].addEventListener('click', function(){ ei.deleted = !ei.deleted; btns[2].textContent = ei.deleted ? '戻す' : 'この写真を削除する'; div.style.opacity = ei.deleted ? '0.45' : ''; applyExtras(); });
       fileInp.addEventListener('change', function(){
         var f = fileInp.files && fileInp.files[0];
         if (!f) return;
@@ -2028,6 +2555,18 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   var d0 = previewDoc();
   if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
 })();
+</script>
+<script>
+/* koboLeftFocus: choosing a left item moves the preview to it */
+document.addEventListener('focusin', function(e){
+  var el = e.target; if (!el.closest || !el.closest('#orderForm')) return;
+  var unit = el.closest('.unit, .rowbox, fieldset'); if (!unit) return;
+  var fs = el.closest('fieldset'); if (!fs) return;
+  var pair = (typeof SECTION_MAP !== 'undefined') ? SECTION_MAP.filter(function(p){ return p[0] === fs.id; })[0] : null;
+  if (!pair) return;
+  try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
+    var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
+});
 </script>
 <!-- omakase-route (2026-12-19): ?mode=omakase の時だけ、冒頭の案内と進め方・ボタンをお任せ用に切り替える。通常表示は変更しない -->
 <style>

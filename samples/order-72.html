@@ -212,6 +212,89 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-hero">
     <legend>ページの最初</legend>
     <div class="unit">
+      <div class="unit-head"><span class="nm">キャッチコピー（改行できます）</span><label class="switch"><input type="checkbox" id="t-catch" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-catch"><textarea id="f-catch" rows="2">山歩きの会 てくてく</textarea></div>
+      <div class="shutter" id="s-catch">この項目は使いません</div>
+    </div>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">紹介文</span><label class="switch"><input type="checkbox" id="t-lead" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-lead"><textarea id="f-lead" rows="3">月いち、里山を歩く会です。</textarea></div>
+      <div class="shutter" id="s-lead">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-photo">
+    <legend>写真</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">写真</span><label class="switch"><input type="checkbox" id="t-photo" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-photo"><input type="file" id="f-photo" accept="image/*">
+        <p class="hint">選ぶと、プレビューの写真が差し替わります。未選択の場合は見本の写真のままです。</p>
+        <p class="hint">写真の切り取りや位置の調整は行いません。プレビューで表示された通りの形で公開します。写真は表示の枠に合うよう調整のうえ、ご登録をお願いいたします。</p></div>
+      <div class="shutter" id="s-photo">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-sub">
+    <legend>コースの見どころ</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">コースの見どころ</span><label class="switch"><input type="checkbox" id="t-sub" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-sub"><div id="subRows"></div><p class="hint">このコーナーの文字や数字は、ここで書き換えられます。コーナー自体を入れる／入れないは、上のスイッチで選べます。</p></div>
+      <div class="shutter" id="s-sub">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-list">
+    <legend>当日の流れ</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">品目</span><label class="switch"><input type="checkbox" id="t-items" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-items">
+        <div id="itemRows"></div>
+        <button type="button" class="addbtn" id="addItem">＋ 品目を追加する</button>
+        <p class="hint">品目は好きなだけ増やせます。長くなれば、ページもそのまま長くなります。</p>
+      </div>
+      <div class="shutter" id="s-items">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-news">
+    <legend>お知らせ</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">お知らせ</span><label class="switch"><input type="checkbox" id="t-news"><span class="track"></span></label></div>
+      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">詳しくはお電話でお問い合わせください。</textarea></div></div>
+      <div class="shutter" id="s-news">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-faq">
+    <legend>よくある質問</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">よくある質問</span><label class="switch"><input type="checkbox" id="t-faq"><span class="track"></span></label></div>
+      <div class="unit-body" id="w-faq">
+        <div id="faqRows"></div>
+        <button type="button" class="addbtn" id="addFaq">＋ 質問を追加する</button>
+      </div>
+      <div class="shutter" id="s-faq">この項目は使いません</div>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-link">
+    <legend>リンク</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">リンク</span><label class="switch"><input type="checkbox" id="t-link"><span class="track"></span></label></div>
+      <div class="unit-body" id="w-link"><div class="rowbox" style="margin-top:4px"><label>リンクの文字</label><input type="text" id="f-linkT" value="Instagramはこちら"><label>リンク先のアドレス</label><input type="text" id="f-linkU" value="https://www.instagram.com/"></div></div>
+      <div class="shutter" id="s-link">この項目は使いません</div>
+    </div>
+    <p class="hint">追加した項目は、この型のデザイン（字体や色）に合わせて表示されます。レイアウト自体を変更したい場合は、別途オプションで対応します（10,000円から）。</p>
+  </fieldset>
+
+  <fieldset id="fs-info">
+    <legend>開催概要</legend>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">電話番号 <span class="req">必須</span></span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-tel"><input type="text" id="f-tel" value="045-000-0000"></div>
+      <div class="shutter" id="s-tel">この項目は使いません</div>
+    </div>
+    <div class="unit">
       <div class="unit-head"><span class="nm">日時</span><label class="switch"><input type="checkbox" id="t-info0" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-info0"><input type="text" id="f-info0" value="2027年2月13日（土）9:00〜15:00"></div>
       <div class="shutter" id="s-info0">この項目は使いません</div>
@@ -225,6 +308,11 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
       <div class="unit-head"><span class="nm">費用</span><label class="switch"><input type="checkbox" id="t-info2" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-info2"><input type="text" id="f-info2" value="300円（保険料）。交通費は各自でお願いします"></div>
       <div class="shutter" id="s-info2">この項目は使いません</div>
+    </div>
+    <div class="unit">
+      <div class="unit-head"><span class="nm">持ち物</span><label class="switch"><input type="checkbox" id="t-info3" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-info3"><input type="text" id="f-info3" value="お弁当・飲み物・歩きやすい靴"></div>
+      <div class="shutter" id="s-info3">この項目は使いません</div>
     </div>
   </fieldset>
 
@@ -368,7 +456,8 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 </div>
 
 <script>
-var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "山歩きの会 てくてく", "initCatch": "山歩きの会 てくてく", "initLead": "月いち、里山を歩く会です。", "containerSel": "section.flow ol", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": ".t", "kind": "t"}, {"k": "d", "sel": ".d", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.course", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.course"], ["fs-list", "section.flow"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "当日の流れ", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["日時", "集合場所", "費用", "持ち物"], "sample": "72-yamaaruki-tekuteku.html", "subLabel": "コースの見どころ", "subTexts": [{"label": "見出し", "init": "コースの見どころ", "path": [1, 0], "pre": "", "post": ""}, {"label": "表の見出し1", "init": "登山口 〜 見晴らし台", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し2", "init": "杉林の中の、ゆるやかな登り道", "path": [3, 1, 0, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "約40分", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し3", "init": "見晴らし台 〜 山頂", "path": [3, 1, 2, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し4", "init": "谷と田んぼが見渡せる、開けた道", "path": [3, 1, 2, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "約30分", "path": [3, 1, 2, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し5", "init": "山頂 〜 ふもとの茶屋", "path": [3, 1, 4, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し6", "init": "下りは膝にやさしい、なだらかな道", "path": [3, 1, 4, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "約50分", "path": [3, 1, 4, 1, 0], "pre": "", "post": ""}]};
+var pvSnap = {};
+var CFG = {"nameSel": "footer p", "catchSel": ".hero h1", "leadSel": ".hero p", "factsSel": null, "initName": "山歩きの会 てくてく", "initCatch": "山歩きの会 てくてく", "initLead": "月いち、里山を歩く会です。", "containerSel": "section.flow ol", "containerIdx": 0, "rowSel": "li", "groupSel": null, "fields": [{"k": "n", "sel": ".t", "kind": "t"}, {"k": "d", "sel": ".d", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.course", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--acc"], "deep": ["--deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": ["p.note{color:{band} !important}", "span.n.num{color:{band} !important}", "span.n.num{color:{bg} !important}"], "accentVar": "--acc", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", ".hero"], ["fs-photo", "img"], ["fs-sub", "section.course"], ["fs-list", "section.flow"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"], ["fs-name", "footer"]], "listLegend": "当日の流れ", "heroSel": ".hero", "footerLines": [{"i": 0, "tpl": "{N}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": ".n.num", "absorbSel": null, "leadJoin": false, "infoLabels": ["日時", "集合場所", "費用", "持ち物"], "sample": "72-yamaaruki-tekuteku.html", "subLabel": "コースの見どころ", "subTexts": [{"label": "見出し", "init": "コースの見どころ", "path": [1, 0], "pre": "", "post": ""}, {"label": "表の見出し1", "init": "登山口 〜 見晴らし台", "path": [3, 1, 0, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し2", "init": "杉林の中の、ゆるやかな登り道", "path": [3, 1, 0, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安1", "init": "約40分", "path": [3, 1, 0, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し3", "init": "見晴らし台 〜 山頂", "path": [3, 1, 2, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し4", "init": "谷と田んぼが見渡せる、開けた道", "path": [3, 1, 2, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安2", "init": "約30分", "path": [3, 1, 2, 1, 0], "pre": "", "post": ""}, {"label": "表の見出し5", "init": "山頂 〜 ふもとの茶屋", "path": [3, 1, 4, 0, 0], "pre": "", "post": ""}, {"label": "表の見出し6", "init": "下りは膝にやさしい、なだらかな道", "path": [3, 1, 4, 0, 1, 0], "pre": "", "post": ""}, {"label": "目安3", "init": "約50分", "path": [3, 1, 4, 1, 0], "pre": "", "post": ""}]};
 var listData = [{"n": "集合・受付", "d": "駅前に集合します。初めての方には、会の進め方をご説明します。"}, {"n": "山歩き", "d": "ゆっくりしたペースで、休憩をはさみながら歩きます。"}, {"n": "山頂でお昼", "d": "お弁当は、各自でご用意ください。温かいお茶の用意があります。"}, {"n": "解散", "d": "駅まで戻って解散です。おつかれさまでした。"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -871,7 +960,7 @@ function renderListGrouped(d){
   var conts = d.querySelectorAll(CFG.containerSel);
   var cont = conts[CFG.containerIdx || 0]; if (!cont) return;
   var liveShells = [];
-  cont.querySelectorAll(CFG.rowSel).forEach(function(r){ if (!r.closest('thead')) liveShells.push(r); });
+  cont.querySelectorAll(CFG.rowSel).forEach(function(r){ if (!r.closest('thead') && !r.closest('#extraNews,#extraFaq,#extraLink,#extraSec')) liveShells.push(r); });
   if (!rowTpl && liveShells.length) rowTpl = liveShells[0].cloneNode(true);
   if (!groupState && liveShells.length){
     var defs = liveShells.map(function(sh){
@@ -925,7 +1014,7 @@ function renderList(d){
   var conts = d.querySelectorAll(CFG.containerSel);
   var cont = conts[CFG.containerIdx || 0]; if (!cont) return;
   var liveRows = [];
-  cont.querySelectorAll(CFG.rowSel).forEach(function(r){ if (!r.closest('thead')) liveRows.push(r); });
+  cont.querySelectorAll(CFG.rowSel).forEach(function(r){ if (!r.closest('thead') && !r.closest('#extraNews,#extraFaq,#extraLink,#extraSec')) liveRows.push(r); });
   if (!rowTpl && liveRows.length) rowTpl = liveRows[0].cloneNode(true);
   var rowParent = liveRows.length ? liveRows[0].parentNode : cont;
   var anchor = liveRows.length ? liveRows[liveRows.length - 1].nextSibling : null;
@@ -939,12 +1028,18 @@ function renderList(d){
          position (01, 02, ...) - they are not editable text */
       if (CFG.badgeSel){
         var b = el.querySelector(CFG.badgeSel);
-        if (b) b.textContent = String(ri + 1).padStart(2, '0');
+        if (b){
+          var tb0 = rowTpl.querySelector(CFG.badgeSel);
+          var pad = tb0 && /^0[0-9]/.test(tb0.textContent.trim());
+          b.textContent = pad ? String(ri + 1).padStart(2, '0') : String(ri + 1);
+        }
       }
       if (anchor) rowParent.insertBefore(el, anchor); else rowParent.appendChild(el);
     });
   }
 }
+function pvSnapEl(key, el){ if (el && !(key in pvSnap)) pvSnap[key] = el.innerHTML; }
+function pvSnapAll(key, els){ if (els && els.length && !(key in pvSnap)) pvSnap[key] = Array.prototype.map.call(els, function(e){ return e.innerHTML; }); }
 function apply(){
   var d = doc(); if (!d || !d.body) return;
   sizeSpacer(d);
@@ -975,14 +1070,14 @@ function apply(){
   var name = val('f-name');
   var nameEl = d.querySelector(CFG.nameSel);
   showEl(nameEl, on('t-name'));
-  if (nameEl && name && name !== CFG.initName) nameEl.textContent = name;
+  if (nameEl){ pvSnapEl('name', nameEl); if (name && name !== CFG.initName) nameEl.textContent = name; else if (name) nameEl.innerHTML = pvSnap.name; }
   var foot = d.querySelectorAll('footer p');
   if (foot[0]){ foot[0].style.display = on('t-name') ? '' : 'none'; if (name) foot[0].textContent = name; }
   /* catch copy */
   var catchEl = d.querySelector(CFG.catchSel);
   showEl(catchEl, on('t-catch'));
   var catchVal = val('f-catch');
-  if (catchEl && catchVal !== CFG.initCatch) catchEl.innerHTML = catchVal.split('\n').map(esc).join('<br>');
+  if (catchEl){ pvSnapEl('catch', catchEl); if (catchVal !== CFG.initCatch) catchEl.innerHTML = catchVal.split('\n').map(esc).join('<br>'); else catchEl.innerHTML = pvSnap.catch; }
   /* lead */
   if (CFG.leadSel){
     var leadEl = d.querySelector(CFG.leadSel);
@@ -992,11 +1087,16 @@ function apply(){
       /* the text was extracted from several paragraphs: put it back
          into the first one and hide the rest, so both stay editable */
       var leadEls = d.querySelectorAll(CFG.leadSel);
-      if (leadEls.length && leadVal !== CFG.initLead){
-        leadEls[0].innerHTML = leadVal.split('\n').map(esc).join('<br>');
-        for (var li2 = 1; li2 < leadEls.length; li2++) leadEls[li2].style.display = 'none';
+      if (leadEls.length){
+        pvSnapAll('lead', leadEls);
+        if (leadVal !== CFG.initLead){
+          leadEls[0].innerHTML = leadVal.split('\n').map(esc).join('<br>');
+          for (var li2 = 1; li2 < leadEls.length; li2++) leadEls[li2].style.display = 'none';
+        } else {
+          for (var li3 = 0; li3 < leadEls.length; li3++){ leadEls[li3].innerHTML = pvSnap.lead[li3]; leadEls[li3].style.display = ''; }
+        }
       }
-    } else if (leadEl && leadVal !== CFG.initLead) leadEl.textContent = leadVal;
+    } else if (leadEl){ pvSnapEl('lead', leadEl); if (leadVal !== CFG.initLead) leadEl.textContent = leadVal; else leadEl.innerHTML = pvSnap.lead; }
   }
   /* facts */
   if (CFG.factsSel){ show(d, CFG.factsSel, on('t-facts')); setText(d, CFG.factsSel, val('f-facts')); }
@@ -1005,9 +1105,45 @@ function apply(){
   var digits = tel.replace(/[^0-9]/g, '');
   d.querySelectorAll('a[href^="tel:"]').forEach(function(a){
     a.setAttribute('href', 'tel:' + digits);
-    if (/[0-9]/.test(a.textContent)) a.textContent = a.textContent.replace(/[0-9][0-9\-]+/, tel);
+    if (/[0-9]/.test(a.textContent)){
+      if (!a.hasAttribute('data-tel0')){
+        var m0 = a.textContent.match(/[0-9][0-9\-]+/);
+        a.setAttribute('data-tel0', a.textContent);
+        a.setAttribute('data-tel0num', m0 ? m0[0] : '');
+      }
+      var t0 = a.getAttribute('data-tel0'), n0 = a.getAttribute('data-tel0num');
+      if (n0) a.textContent = t0.split(n0).join(tel);
+    }
     a.style.display = on('t-tel') ? '' : 'none';
   });
+  /* text-style info samples: the phone number also sits as plain text
+     inside the info section -- keep it in sync with f-tel (audit fix) */
+  if (CFG.infoTextSel && CFG.infoSecSel){
+    if (!('tel0' in pvSnap)){ pvSnap.tel0 = tel; pvSnap.telCur = tel; }
+    if (pvSnap.telCur && pvSnap.telCur !== tel){
+      var isec = null;
+      var itel = d.querySelector(CFG.infoTextSel);
+      if (itel) isec = itel.closest('section') || itel.parentElement;
+      if (!isec || isec.textContent.indexOf(pvSnap.telCur) < 0){
+        isec = null;
+        d.querySelectorAll(CFG.infoSecSel).forEach(function(s){
+          if (!isec && s.textContent.indexOf(pvSnap.telCur) >= 0) isec = s;
+        });
+      }
+      if (isec){
+        var nrep = 0;
+        var twalker = d.createTreeWalker(isec, NodeFilter.SHOW_TEXT);
+        var tnode;
+        while (tnode = twalker.nextNode()){
+          if (tnode.nodeValue.indexOf(pvSnap.telCur) >= 0 && !(tnode.parentElement && tnode.parentElement.closest('a'))){
+            tnode.nodeValue = tnode.nodeValue.split(pvSnap.telCur).join(tel);
+            nrep++;
+          }
+        }
+        if (nrep) pvSnap.telCur = tel;
+      }
+    }
+  }
   /* section note */
   if (CFG.listNoteSel){ show(d, CFG.listNoteSel, on('t-listnote')); setText(d, CFG.listNoteSel, val('f-listnote')); }
   /* sub section (whole-section toggle) */
@@ -1016,7 +1152,7 @@ function apply(){
     showEl(subs[CFG.subIdx || 0], on('t-sub'));
     var subEl = subs[CFG.subIdx || 0];
     if (subEl && CFG.subTexts) CFG.subTexts.forEach(function(st){
-      if (st.value === undefined || st.value === st.init) return;
+      if (st.value === undefined) return;
       var node = subEl;
       for (var pi = 0; pi < st.path.length && node; pi++) node = node.childNodes[st.path[pi]];
       if (node && node.nodeType === 3) node.nodeValue = (st.pre || '') + st.value + (st.post || '');
@@ -1067,6 +1203,7 @@ function apply(){
     el.style.display = on('t-x' + j) ? '' : 'none';
     var v = val('f-x' + j);
     if (v !== CFG.extrasInit[j]) el.textContent = v;
+    else { pvSnapEl('x' + j, el); el.innerHTML = pvSnap['x' + j]; }
   });
   /* footer: rebuilt from the same inputs as the info table, so the
      address / phone / shop name never need to be typed twice */
@@ -1194,6 +1331,34 @@ function apply(){
           var bb = el.querySelector(CFG.badgeSel);
           if (bb) bb.remove();
         }
+        /* clone rows can carry leftover parts of the template row
+           (badges, prices, links) that no faq field writes; clear
+           them so the faq row shows only its own fields (audit fix) */
+        var writtenEls = [];
+        CFG.fields.forEach(function(f2){
+          if (!f2.sel || f2.kind === 'ownText') return;
+          try { var w = qf(el, f2); if (w) writtenEls.push(w); } catch(err){}
+        });
+        CFG.fields.forEach(function(f2){
+          if (!f2.sel) return;
+          if (f2.kind === 'mt' || f2.kind === 'liName'){
+            try {
+              var w2 = qf(el, f2); if (!w2) return;
+              Array.from(w2.children).forEach(function(ch){
+                if (!ch.querySelector('img, svg, input, textarea, select, iframe, video')) ch.remove();
+              });
+            } catch(err){}
+          }
+        });
+        el.querySelectorAll('*').forEach(function(node){
+          if (writtenEls.indexOf(node) >= 0) return;
+          var anc = node.parentElement, covered = false;
+          while (anc && anc !== el){ if (writtenEls.indexOf(anc) >= 0){ covered = true; break; } anc = anc.parentElement; }
+          if (covered) return;
+          if (writtenEls.some(function(w){ return node.contains(w); })) return;
+          if (node.querySelector('img, svg, input, textarea, select, iframe, video')) return;
+          if (node.textContent.trim()) node.textContent = '';
+        });
         if (el.textContent.indexOf(f.a) < 0){ var ap = d.createElement('p'); ap.textContent = f.a; el.appendChild(ap); }
         holder.appendChild(el);
       });
@@ -2280,7 +2445,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     /* texts: re-find by current/previous value + occurrence */
     var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
-      if (ex.input.value === ex.init) return;
+      /* restore-to-init is written back as well (audit fix) */
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
       var target = cands[Math.min(ex.occ, cands.length - 1)];
       if (target){
@@ -2316,6 +2481,68 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       document.querySelectorAll('input[type=text], input:not([type]), textarea')
     ).map(function(e){ return e.value || ''; }).filter(function(v){ return v.trim(); });
     var nodes = textNodes(d);
+    var ownedEls = [];
+    (function(){
+      var sels = ['footer'];
+      if (CFG.rowSel && !CFG.containerSel) sels.push(CFG.rowSel);
+      if (CFG.infoSecSel) sels.push(CFG.infoSecSel + ' table td');
+      sels.forEach(function(sel){
+        if (!sel) return;
+        try { d.querySelectorAll(sel).forEach(function(e){ ownedEls.push(e); }); } catch(e){}
+      });
+      /* single-target selectors: own only the element the field
+         actually writes (the first match; for leadSel all matches
+         only when leadJoin merged them into one field) (audit fix) */
+      [CFG.nameSel, CFG.catchSel, CFG.factsSel, CFG.infoTextSel, CFG.listNoteSel].forEach(function(sel){
+        if (!sel) return;
+        try { var e0 = d.querySelector(sel); if (e0) ownedEls.push(e0); } catch(e){}
+      });
+      if (CFG.leadSel){
+        try {
+          if (CFG.leadJoin) d.querySelectorAll(CFG.leadSel).forEach(function(e){ ownedEls.push(e); });
+          else { var l0 = d.querySelector(CFG.leadSel); if (l0) ownedEls.push(l0); }
+        } catch(e){}
+      }
+      /* only the sub section actually rendered from subTexts counts
+         as owned; repeated sub structures are static text (audit fix) */
+      if (CFG.subSel){
+        try { var subEls = d.querySelectorAll(CFG.subSel); var subEl0 = subEls[CFG.subIdx || 0]; if (subEl0) ownedEls.push(subEl0); } catch(e){}
+      }
+    })();
+    /* rows outside the rendered container are static text: only the
+       container's own rows are owned by the list renderer (audit fix) */
+    if (CFG.rowSel && CFG.containerSel){
+      var conts2 = [];
+      try { conts2 = d.querySelectorAll(CFG.containerSel); } catch(e){}
+      var cont2 = conts2[CFG.containerIdx || 0];
+      if (cont2){
+        try { cont2.querySelectorAll(CFG.rowSel).forEach(function(e){ if (ownedEls.indexOf(e) < 0) ownedEls.push(e); }); } catch(e){}
+      }
+    }
+    /* the info table's labels are not rendered by the row fields: a
+       broad rowSel (e.g. 'tr') must not mark th/tr inside the info
+       table as owned, or their fields are skipped as substrings of
+       unrelated values (audit fix) */
+    if (CFG.infoSecSel){
+      ownedEls = ownedEls.filter(function(e){
+        var sec = null, tbl = null, td = null;
+        try { sec = e.closest(CFG.infoSecSel); } catch(err){}
+        if (!sec) return true;
+        try { tbl = e.closest('table'); } catch(err){}
+        if (!tbl || !sec.contains(tbl)) return true;
+        try { td = e.closest('td'); } catch(err){}
+        return !!td;
+      });
+    }
+    /* column headers (thead) of any table are static labels, not
+       row data rendered by the row fields (audit fix) */
+    ownedEls = ownedEls.filter(function(e){
+      var thd = null, td2 = null;
+      try { thd = e.closest('thead'); } catch(err){}
+      if (!thd) return true;
+      try { td2 = e.closest('td'); } catch(err){}
+      return !!td2;
+    });
     var occCount = {};
     nodes.forEach(function(item){
       var t = item.t;
@@ -2324,11 +2551,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
       var idx = -1;
       for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
-      if (idx >= 0){ vals.splice(idx, 1); return; }
-      if (vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
-      if (vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
+      var owned = ownedEls.some(function(e){ return e === item.el || e.contains(item.el); });
+      if (idx >= 0 && owned){ vals.splice(idx, 1); return; }
+      if (owned && vals.some(function(v){ return v.indexOf(t) >= 0; })) return;
+      if (owned && vals.some(function(v){ return v.trim().length >= 3 && t.indexOf(v.trim()) >= 0; })) return;
       var parts = t.split(/[・／/｜|]/).map(function(p){ return p.trim(); }).filter(Boolean);
-      if (parts.length > 1 && parts.every(function(p){
+      if (owned && parts.length > 1 && parts.every(function(p){
         return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
       })) return;
 
@@ -2392,6 +2620,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       var origApply = apply;
       apply = function(){ origApply(); applyExtras(); };
     }
+    /* the standard text inputs hold a pre-wrap reference to apply;
+       give them applyExtras directly so builder content survives
+       their edits too (audit fix) */
+    document.querySelectorAll('#orderForm input[type=text], #orderForm textarea').forEach(function(el){
+      el.addEventListener('input', applyExtras);
+    });
     if (typeof buildSummary === 'function'){
       var origSummary = buildSummary;
       buildSummary = function(){
