@@ -193,9 +193,9 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     var f = document.createElement('figure'); f.className = 'kobo-extra-photo ' + cls;
     f.style.cssText = 'margin:28px auto;max-width:720px;padding:0 20px;box-sizing:border-box';
     var im = document.createElement('img'); im.src = src; im.alt = '';
-    im.style.cssText = cls==='kp-wide' ? 'width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px'
+    im.style.cssText = cls==='kp-wide' ? 'width:100%;aspect-ratio:16/9;object-fit:cover;object-position:66% 43.2%;display:block;border-radius:6px'
       : cls==='kp-round' ? 'width:min(320px,80%);aspect-ratio:1/1;object-fit:cover;display:block;margin:0 auto;border-radius:50%'
-      : 'width:min(420px,100%);aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px';
+      : 'width:min(420px,100%);aspect-ratio:4/3;object-fit:cover;object-position:66% 42.8%;display:block;border-radius:6px';
     var c = document.createElement('figcaption'); c.textContent = cap;
     c.style.cssText = 'font-size:13px;line-height:1.7;margin-top:10px;text-align:center;opacity:.85';
     f.appendChild(im); f.appendChild(c); return f;
