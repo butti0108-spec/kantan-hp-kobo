@@ -81,9 +81,12 @@ iframe{width:100%;height:640px;border:0;display:block;transform-origin:top left}
 .agree{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14.5px;font-weight:700}
 .agree input{width:20px;height:20px;flex:none}
 .photonote{margin-top:16px;border:1.5px solid #b3261e;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700}
-#payBtn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:10px}
-#payBtn:disabled{background:#9a917e;cursor:not-allowed}
-#payBtn:hover:not(:disabled){background:var(--blue-deep)}
+#consultBtn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:10px}
+#consultBtn:disabled{background:#9a917e;cursor:not-allowed}
+#consultBtn:hover:not(:disabled){background:var(--blue-deep)}
+.consultLinks a{display:block;text-align:center;border-radius:10px;padding:15px;font-size:16.5px;font-weight:900;text-decoration:none;margin-top:10px;font-family:inherit}
+.consultLinks a.zoom{background:var(--blue);color:#fff}
+.consultLinks a.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .backbtn{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px}
 .sendlink{display:inline-block;margin-top:12px;background:var(--blue);color:#fff;border-radius:10px;padding:13px 26px;font-weight:900;text-decoration:none}
 footer{margin:34px 0 30px;font-size:12.5px;color:var(--ink-dim);text-align:center}
@@ -99,7 +102,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
 <header>
   <p class="brand">アーチデザイン工房</p>
   <h1>この型で作る</h1>
-  <div class="steps"><span><b>1</b> 色と内容を入れる</span><span><b>2</b> プレビューで確認</span><span><b>3</b> 送信とお支払い</span></div>
+  <div class="steps"><span><b>1</b> 色と内容を入れる</span><span><b>2</b> プレビューで確認</span><span><b>3</b> 送信と相談</span></div>
   <div class="lead">
     <p class="l1">まず色を選んでください。<br>あとは、ページに出てくる順番のまま、上から順に入れていくだけです。</p>
     <p class="l2">入れた内容は、右（下）のプレビューにその場で出ます。項目ごとに、右のスイッチで『入れる／入れない』を選べます。品目は好きなだけ増やせます。</p>
@@ -312,7 +315,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <div class="send">
     <button type="submit">入力内容を確定する</button>
     <p class="err" id="err">『入れる』設定の名前と電話番号を入れてください。</p>
-    <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、お支払いに進みます。お支払いの後は、画面の案内に沿って入力内容をお送りください。</p>
+    <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、入力内容を工房へ送ってご相談ください。お支払いは、ご相談の後に工房からお送りするリンクからになります。</p>
   </div>
 
 
@@ -331,11 +334,11 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
 <div class="confirm" id="confirmView">
   <h2>内容の確認</h2>
-  <p>この内容で制作します。よくご確認ください。</p>
+  <p>この内容でご相談を受け付けます。よくご確認ください。</p>
   <div class="receipt">
-    <p>受付番号（決済の控え）</p>
+    <p>受付番号</p>
     <p class="rnum" id="receiptNum"></p>
-    <p class="hint">この番号をメモしてください。お支払いの確認や、内容を送る時に使います。</p>
+    <p class="hint">この番号をメモしてください。ご相談の時や、内容の確認の時に使います。</p>
   </div>
   <div class="custinfo">
     <p style="margin-top:14px"><b>お客様の情報</b></p>
@@ -364,7 +367,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 .domother{flex:0 1 130px}
 </style>
   <div class="planbox">
-    <p style="margin-top:14px"><b>お支払いのプラン</b></p>
+    <p style="margin-top:14px"><b>プラン（金額の目安）</b></p>
     <button type="button" class="planbtn on" data-plan="5000" aria-pressed="true">ホームページ作成のみ　5,000円<span class="plannote">通常、修正は1回につき3,000円（税込）がかかります</span></button>
     <button type="button" class="planbtn" data-plan="10000" aria-pressed="false">＋サポート　10,000円<span class="plannote">ビデオ通話1時間と、公開するまで何度でも修正できることが付きます</span></button>
     <button type="button" class="planbtn" data-plan="50000" aria-pressed="false">＋編集し放題　50,000円<span class="plannote">自分で何回でも直せます。Zoom面談サポート1回付きです</span></button>
@@ -372,7 +375,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   </div>
   <div class="wishbox">
     <p style="margin-top:14px"><b>独自ドメイン（任意）</b></p>
-    <p class="hint">ご希望の場合は、取得・設定の5,000円をお支払いに合わせてお支払いいただきます。使いたい文字列を、第三希望までお書きください。</p>
+    <p class="hint">ご希望の場合は、取得・設定の5,000円が合計（目安）に加わります。使いたい文字列を、第三希望までお書きください。</p>
     <div class="wishrow"><span>独自ドメイン（別途5,000円）</span><span class="wishbtns"><button type="button" class="wishbtn" data-wish="domain" data-val="1" aria-pressed="false">希望する</button><button type="button" class="wishbtn on" data-wish="domain" data-val="0" aria-pressed="true">希望しない</button></span></div>
     <div id="domainBox" style="display:none">
       <div class="domrow"><span class="domlab">第1希望</span><input type="text" class="domstr" data-slot="1" placeholder="example" autocomplete="off"><span class="domacc"><button type="button" class="domtld-bar" data-slot="1" data-val=".com">.com <span class="acc-arw">▾</span></button><span class="domtld-opts" data-slot="1" style="display:none"><button type="button" data-tld=".com" class="sel">.com</button><button type="button" data-tld=".jp">.jp</button><button type="button" data-tld=".co.jp">.co.jp</button><button type="button" data-tld=".net">.net</button><button type="button" data-tld=".shop">.shop</button><button type="button" data-tld="other">その他</button></span></span><input type="text" class="domother" data-slot="1" placeholder=".tokyo など" style="display:none" autocomplete="off"></div>
@@ -384,18 +387,25 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 <p style="margin-top:14px"><b>ご利用規約</b></p>
   <div class="terms" id="termsBox">ご利用規約
 1. 本サービスは、あらかじめ用意した型（デザイン）に、お客様の文章と写真を差し込んで作る、1ページのホームページ制作サービスです。レイアウト（ページの構成）を変更したい場合は、別途オプションで対応します（10,000円から）。
-2. 料金は、お支払いのプランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）です。独自ドメインをご希望の場合は、別途5,000円が加わります。お支払いの確認が取れてから、制作を開始します。
+2. 料金は、プランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）が目安です。独自ドメインをご希望の場合は、別途5,000円が加わります。ご相談の後に金額を確定し、お支払い用リンクをお送りします。お支払いの確認が取れてから、制作を開始します。
 3. 写真について：写真の切り取りや位置の調整は、工房では行いません。プレビューに表示された通りの形で公開いたします。表示の枠に合うよう整えた写真をご登録ください。
 4. 納品は、完成したページのURLをお知らせする形で行います。
 5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、公開するまでは、修正を回数の制限なく無料で承ります。編集し放題のプラン（50,000円）では、ご自身で何回でも直せます。
 6. 制作開始後のお客様都合による解約は、返金できません。
-7. サーバーや外部サービス（Google、Stripeなど）の障害や仕様変更によって生じた影響は、当工房の責任の範囲外です。
+7. サーバーや外部サービス（Googleなど）の障害や仕様変更によって生じた影響は、当工房の責任の範囲外です。
 8. ご入力いただいた文章・写真の権利は、お客様に帰属します。第三者の権利を侵害する内容や、法令に触れる内容はお受けできません。
-9. お支払いの後は、送信案内ページから入力内容をお送りください。送信をもって、制作の受け付けが完了します。</div>
+9. ご相談の際は、確認画面から入力内容を工房へお送りください。送信をもって、ご相談の受け付けが完了します。</div>
   <p class="hint">規約を一番下まで読むと、チェックできるようになります。</p>
   <label class="agree"><input type="checkbox" id="agreeCheck" disabled> 規約を読み、内容に同意します</label>
   <p class="photonote">工房では写真の切り取りや位置の調整をせず、プレビューで見た通りの形で公開します</p>
-  <button type="button" id="payBtn" disabled>お支払いへ進む（5,000円）</button>
+  <p style="margin-top:14px"><b>合計（目安）：<span id="totalAmt">5,000円</span></b></p>
+  <p class="hint">このページではお支払いはしません。「この内容で相談する」を押すと、入力内容が工房へ送られ、ご相談の受け付けになります。内容を確認して、工房から金額の確定とお支払い用リンクをご連絡します。</p>
+  <button type="button" id="consultBtn" disabled>この内容で相談する</button>
+  <p class="hint" style="margin-top:12px">内容を送らずに、まず相談だけしたい方はこちらからどうぞ。</p>
+  <div class="consultLinks">
+    <a class="zoom" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談を予約する</a>
+    <a class="line" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
+  </div>
   <button type="button" class="backbtn" id="backBtn">戻って直す</button>
 </div>
 
@@ -416,11 +426,16 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
 <div class="paid" id="doneView">
   <h2>送信が完了しました</h2>
-  <p style="margin-top:8px">ご注文を受け付けました。</p>
+  <p style="margin-top:8px">ご相談を受け付けました。</p>
   <p style="margin-top:8px" id="doneMailLine">受付内容を書いたメールを、ご入力のメールアドレスへお送りしました。</p>
   <p class="hint" id="doneSimNote" style="display:none">試作品のため、実際の送信とメール送信は行われていません。本番では、工房への送信が自動で行われ、受付メールが送られます。</p>
   <p style="margin-top:8px">受付番号：<b id="doneNum"></b></p>
-  <p style="margin-top:8px">これから制作を開始します。完成しましたら、ページのURLをお知らせします。</p>
+  <p style="margin-top:8px">内容を確認して、金額の確定とお支払い用リンクを、メールでお送りします。お支払いの確認が取れてから、制作を開始します。</p>
+  <p style="margin-top:8px">お急ぎの場合は、こちらからもご相談いただけます。</p>
+  <div class="consultLinks">
+    <a class="zoom" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談を予約する</a>
+    <a class="line" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
+  </div>
 </div>
 
 <div class="paid" id="sendErrView">
@@ -431,7 +446,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <button type="button" class="backbtn" id="dlZipBtn">ファイルをダウンロードする</button>
   <a class="sendlink" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEを開く</a>
   <button type="button" class="backbtn" id="retrySendBtn">もう一度送信する</button>
-  <p class="hint" style="margin-top:10px">「もう一度送信する」で送り直すこともできます。送信は何度でもやり直せます（受付番号が同じなら、工房では同じご注文として1件にまとめます）。</p>
+  <p class="hint" style="margin-top:10px">「もう一度送信する」で送り直すこともできます。送信は何度でもやり直せます（受付番号が同じなら、工房では同じご相談として1件にまとめます）。</p>
 </div>
 
 <footer>
@@ -1648,13 +1663,12 @@ if (photoInput){
   });
 }
 
-/* ---------- order flow: 確定 -> 確認画面 -> 保存 -> 決済 -> 自動送信 ----------
-   決済はモック決済ページ (mock-pay.html) へ進み、完了するとこのページへ戻る。
-   戻ったら、送信ボタンを別に押させることはせず、そのまま工房の受け口へ自動で送る。
+/* ---------- order flow: 確定 -> 確認画面 -> 保存 -> 相談として送信 ----------
+   このページでは決済しない。確認画面の「この内容で相談する」を押すと、
+   入力内容をそのまま工房の受け口へ送り、ご相談として受け付ける。
    受け口（Google Apps Script のWebアプリ）のURLは RECEIVER_URL に設定する。
    未設定の間は試作品モードとして、送信の流れだけを再現する（実際の送信は行われない）。 */
 var RECEIVER_URL = 'https://script.google.com/macros/s/AKfycbzCeYl3j5GW0G4q7Y_CbZFLvuBL0iSfO9PCq8eLKmyh1alb-pLTTMc0VP0GEBamyoqU/exec';
-var PAY_LINKS = { 5000: 'https://buy.stripe.com/dRm00j1ux0b6gf41Qs6EU01', 10000: 'https://buy.stripe.com/9B6fZhb577Dy8MCfHi6EU02', 15000: 'https://buy.stripe.com/14AbJ1ehj7Dye6Wbr26EU04', 50000: 'https://buy.stripe.com/00w6oH5KNf60aUKbr26EU03', 55000: 'https://buy.stripe.com/eVqcN56ORf609QGbr26EU05' };
 var receiptNum = null;
 var summaryPairs = [];
 function genReceiptNum(){
@@ -2004,11 +2018,11 @@ function wishRender(){
 function wishApply(){
   wishRender();
   for (var i = 0; i < summaryPairs.length; i++){
-    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない';
-    if (summaryPairs[i][0] === 'お支払いプラン') summaryPairs[i][1] = planText();
+    if (summaryPairs[i][0] === '独自ドメイン') summaryPairs[i][1] = wishDomain ? '希望する（別途5,000円）' : '希望しない';
+    if (summaryPairs[i][0] === 'プラン') summaryPairs[i][1] = planText();
   }
-  var pb = document.getElementById('payBtn');
-  if (pb) pb.textContent = 'お支払いへ進む（' + payTotal().toLocaleString('ja-JP') + '円）';
+  var ta = document.getElementById('totalAmt');
+  if (ta) ta.textContent = payTotal().toLocaleString('ja-JP') + '円';
   var db = document.getElementById('domainBox');
   if (db) db.style.display = wishDomain ? 'block' : 'none';
   var de = document.getElementById('domErr');
@@ -2095,7 +2109,7 @@ document.querySelectorAll('.domtld-opts').forEach(function(opts){
 });
 var termsBox = document.getElementById('termsBox');
 var agreeCheck = document.getElementById('agreeCheck');
-var payBtn = document.getElementById('payBtn');
+var consultBtn = document.getElementById('consultBtn');
 function termsCheck(){
   if (termsBox.scrollTop + termsBox.clientHeight >= termsBox.scrollHeight - 10) agreeCheck.disabled = false;
 }
@@ -2103,7 +2117,7 @@ termsBox.addEventListener('scroll', termsCheck);
 function payReady(){
   var mailOk = /.+@.+\..+/.test(val('f-custMail'));
   var ok = agreeCheck.checked && !!val('f-custName') && mailOk && domainFirstOk();
-  payBtn.disabled = !ok;
+  consultBtn.disabled = !ok;
   var ce = document.getElementById('custErr');
   if (ce) ce.style.display = (agreeCheck.checked && (!val('f-custName') || !mailOk)) ? 'block' : 'none';
 }
@@ -2114,21 +2128,15 @@ document.getElementById('backBtn').addEventListener('click', function(){
   document.getElementById('confirmView').style.display = 'none';
   document.getElementById('orderForm').scrollIntoView({behavior: 'smooth', block: 'start'});
 });
-payBtn.addEventListener('click', function(){
+consultBtn.addEventListener('click', function(){
   saveOrder().then(function(){
-    var link = PAY_LINKS[payTotal()];
-    if (link){
-      try { localStorage.setItem('koboReturn', JSON.stringify({ page: location.pathname.split('/').pop(), num: receiptNum })); } catch(e){}
-      location.href = link + '?client_reference_id=' + encodeURIComponent(receiptNum);
-    } else {
-      location.href = 'mock-pay.html?num=' + encodeURIComponent(receiptNum) + '&from=' + encodeURIComponent(location.pathname.split('/').pop()) + '&amt=' + payTotal();
-    }
+    runAutoSend(receiptNum);
   });
 });
 
-/* 決済（モック）から戻ってきたら、送信ボタンを押させず、そのまま工房へ自動送信する。
-   送信の前に注文ファイル（ZIP）を端末内に作っておき、失敗した時は
-   そのファイルをダウンロードして送ってもらえるようにする。 */
+/* 相談の送信の前に、注文ファイル（ZIP）を端末内に作っておき、失敗した時は
+   そのファイルをダウンロードして送ってもらえるようにする。
+   （旧フローで決済から戻ってきた時（?paid=）も、同じ自動送信が動く。） */
 var sendState = { order: null, photos: [], zipBlob: null, zipName: '' };
 
 function idbAllPhotos(){
@@ -2320,9 +2328,9 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
-  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円・お支払いに含む）' : '希望しない']);
+  summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
   domainPairs().forEach(function(pr){ summaryPairs.push(pr); });
-  summaryPairs.push(['お支払いプラン', planText()]);
+  summaryPairs.push(['プラン', planText()]);
   if (!receiptNum) receiptNum = genReceiptNum();
   document.getElementById('receiptNum').textContent = receiptNum;
   document.getElementById('confirmSummary').innerHTML = summaryPairs.map(function(it){
@@ -2330,7 +2338,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   }).join('');
   agreeCheck.checked = false;
   agreeCheck.disabled = true;
-  payBtn.disabled = true;
+  consultBtn.disabled = true;
   termsBox.scrollTop = 0;
   var cv = document.getElementById('confirmView');
   cv.style.display = 'block';
@@ -2675,7 +2683,7 @@ document.addEventListener('focusin', function(e){
   if (steps.length >= 3) {
     steps[0].innerHTML = '<b>1</b> ご希望の内容を伝える';
     steps[1].innerHTML = '<b>2</b> プレビューで確認';
-    steps[2].innerHTML = '<b>3</b> 送信とお支払い';
+    steps[2].innerHTML = '<b>3</b> 送信と相談';
   }
   var l1 = document.querySelector('.lead .l1');
   if (l1) l1.innerHTML = 'まず色を選んでください。<br>あとは、ページに出てくる順番のまま、上から順に、作ってほしい内容を入れていくだけです。入れた内容をもとに、工房が制作します。';
