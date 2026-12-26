@@ -55,6 +55,11 @@ select{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-si
 .frhead .t{font-weight:700;font-size:14px}
 .frtools{display:flex;gap:6px}
 .frtools button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.frstep{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+.frstep-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:22px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1;padding:0}
+.frstep-btn:disabled{opacity:.35;cursor:default}
+.frstep-n{font-size:16px;font-weight:700;min-width:3em;text-align:center}
+.frpdel{margin-left:6px;color:#b3261e}
 .patbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left}
 .patbtn .dots{display:flex;gap:4px}
 .patbtn .dot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
@@ -149,9 +154,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
 .photowidget{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
 .photothumb{width:96px;height:72px;flex:0 0 96px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f1ec;display:flex;align-items:center;justify-content:center;color:var(--ink-dim);font-size:11px;text-align:center}
 .photothumb img{width:100%;height:100%;object-fit:cover;display:block}
-.photochange{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.photochoices{display:none;flex-direction:column;gap:8px;align-items:flex-start}
-.photochoices.open{display:flex}
+.photochange{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-start}
 input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .frgrid{display:grid;gap:8px;margin-top:6px}
@@ -196,6 +199,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 .galwin-empty{font-size:14px;color:#666;margin-top:16px}
 .shadestick{position:sticky;top:75px;background:#fff;z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line)}
 .shadestick .cpart{margin-top:0}
+#photoTotal{position:sticky;top:75px;background:var(--card);z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line);box-shadow:0 12px 0 0 var(--card)}
 </style>
   <fieldset id="fs-colors">
     <legend>色の濃さ</legend>
@@ -859,9 +863,10 @@ function openGalleryPanel(panel, onPick){
 }
 
 /* photo widget: show the image currently in the preview as a small
-   thumbnail next to a 変更 button; pressing it offers 自分の画像を選ぶ /
-   ギャラリーから選ぶ, so it is clear which preview photo this replaces
-   (2026-12-09, user instruction). */
+   thumbnail next to ファイルから選ぶ / ギャラリーから選ぶ buttons, shown
+   from the start so it is clear which preview photo this replaces
+   (2026-12-09, user instruction; two buttons visible from the start
+   since 2026-12-26, user instruction). */
 function previewPhotoSrc(inp){
   var d = doc(); if (!d) return '';
   var sel = inp.id === 'f-photoA' ? 'img.dish' : (inp.id === 'f-photoB' ? '.band img' : null);
@@ -879,17 +884,15 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
   var wrap = document.createElement('div');
   wrap.className = 'photowidget';
   wrap.innerHTML = '<span class="photothumb"><img alt=""></span>' +
-    '<span class="photochange"><button type="button" class="galbtn" data-photo-change>変更</button>' +
-    '<span class="photochoices">' +
-    '<button type="button" class="galbtn" data-photo-own>自分の画像を選ぶ</button>' +
+    '<span class="photochange">' +
+    '<button type="button" class="galbtn" data-photo-own>ファイルから選ぶ</button>' +
     '<button type="button" class="galbtn" data-photo-gal>ギャラリーから選ぶ</button>' +
-    '</span></span>';
+    '</span>';
   inp.parentElement.insertBefore(wrap, inp);
   var panel = document.createElement('div');
   panel.className = 'galpanel'; panel.style.display = 'none';
   inp.parentElement.appendChild(panel);
   var thumb = wrap.querySelector('.photothumb img');
-  var choices = wrap.querySelector('.photochoices');
   var ownURL = null;
   function syncThumb(){
     if (ownURL){ thumb.src = ownURL; return; }
@@ -903,11 +906,7 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
     if (thumb.getAttribute('src') || ++tries > 25){ clearInterval(timer); return; }
     syncThumb();
   }, 200);
-  wrap.querySelector('[data-photo-change]').addEventListener('click', function(){
-    choices.classList.toggle('open');
-  });
   wrap.querySelector('[data-photo-own]').addEventListener('click', function(){
-    choices.classList.remove('open');
     inp.click();
   });
   inp.addEventListener('change', function(){
@@ -917,10 +916,8 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
       ownURL = URL.createObjectURL(f);
       thumb.src = ownURL;
     }
-    choices.classList.remove('open');
   });
   wrap.querySelector('[data-photo-gal]').addEventListener('click', function(){
-    choices.classList.remove('open');
     panel.style.display = 'flex';
     openGalleryPanel(panel, function(item){
       fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
@@ -1860,6 +1857,16 @@ function frameFallbackSrc(){
   }
   return '';
 }
+/* change a frame's photo count (1..4): growing pads the end with
+   empty slots, shrinking drops photos from the end and revokes
+   their object URLs */
+function setFrameCount(fr, n){
+  n = Math.max(1, Math.min(4, n));
+  while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
+  while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
+  fr.count = n;
+  buildFrames(); apply();
+}
 function buildFrames(){
   var box = document.getElementById('frameRows');
   if (!box) return;
@@ -1873,23 +1880,27 @@ function buildFrames(){
       '<button type="button" data-fr-up="' + fi + '">↑ 上へ</button>' +
       '<button type="button" data-fr-dn="' + fi + '">↓ 下へ</button>' +
       '<button type="button" data-fr-del="' + fi + '">削除</button></span></div>';
-    html += '<label>枠の形（写真の枚数）</label><div class="acc"><button type="button" class="acc-bar" data-fr-bar="' + fi + '">' + fr.count + '枚 <span class="acc-arw">▾</span></button>' +
-      '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
-      [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
+    /* photo count is a stepper, not a pull-down: one tap adds or
+       removes a photo at the end of the frame (2026-12-26) */
+    html += '<label>写真の枚数</label><div class="frstep">' +
+      '<button type="button" class="frstep-btn" data-fr-minus="' + fi + '"' + (fr.count <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<span class="frstep-n">' + fr.count + '枚</span>' +
+      '<button type="button" class="frstep-btn" data-fr-plus="' + fi + '"' + (fr.count >= 4 ? ' disabled' : '') + '>＋</button></div>';
     /* the form-side thumbnails use the same layout as the preview
        (1 = one large, 2 = two across, 3 = three across, 4 = 2x2),
        so the panel and the preview show the same shape (2026-12-26) */
     var cols = fr.count === 1 ? '1fr' : (fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr');
     html += '<div class="frgrid" style="grid-template-columns:' + cols + '">';
     for (var si = 0; si < fr.count; si++){
-      var frThumbSrc = fr.urls[si] || frameFallbackSrc();
+      /* urls[si] === '' means the slot was explicitly cleared by the
+         per-photo delete: show 写真なし, not the sample fallback */
+      var frThumbSrc = fr.urls[si] === '' ? '' : (fr.urls[si] || frameFallbackSrc());
       html += '<div class="frcell"><label>' + (si + 1) + '枚目</label>' +
         '<div class="photowidget"><span class="photothumb" data-fr-thumb="' + fi + '-' + si + '">' + (frThumbSrc ? '<img src="' + frThumbSrc + '" alt="">' : '写真なし') + '</span>' +
-        '<span class="photochange"><button type="button" class="galbtn" data-fr-change="' + fi + '-' + si + '">変更</button>' +
-        '<span class="photochoices" data-fr-choices="' + fi + '-' + si + '">' +
-        '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">自分の画像を選ぶ</button>' +
+        '<span class="photochange" data-fr-change="' + fi + '-' + si + '">' +
+        '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">ファイルから選ぶ</button>' +
         '<button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
-        '</span></span></div>' +
+        '<button type="button" class="galbtn frpdel" data-fr-pdel="' + fi + '-' + si + '">削除</button></span></div>' +
         '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '"></div>';
     }
     html += '</div>';
@@ -1900,33 +1911,41 @@ function buildFrames(){
     div.innerHTML = html;
     box.appendChild(div);
   });
-  box.querySelectorAll('[data-fr-bar]').forEach(function(bar){
-    bar.addEventListener('click', function(){
-      var opts = box.querySelector('[data-fr-opts="' + bar.getAttribute('data-fr-bar') + '"]');
-      if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+  box.querySelectorAll('[data-fr-minus]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fr = framesData[+btn.getAttribute('data-fr-minus')];
+      if (fr) setFrameCount(fr, fr.count - 1);
     });
   });
-  box.querySelectorAll('[data-fr-opt]').forEach(function(btn){
+  box.querySelectorAll('[data-fr-plus]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var parts = btn.getAttribute('data-fr-opt').split('-');
-      var fr = framesData[+parts[0]], n = +parts[1];
-      while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
-      while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
-      fr.count = n;
+      var fr = framesData[+btn.getAttribute('data-fr-plus')];
+      if (fr) setFrameCount(fr, fr.count + 1);
+    });
+  });
+  box.querySelectorAll('[data-fr-pdel]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-fr-pdel').split('-');
+      var fr = framesData[+parts[0]], si = +parts[1];
+      if (!fr) return;
+      if (fr.urls[si]) URL.revokeObjectURL(fr.urls[si]);
+      if (fr.count > 1){
+        /* remove just this photo; the ones behind it shift forward */
+        fr.files.splice(si, 1);
+        fr.urls.splice(si, 1);
+        fr.count -= 1;
+      } else {
+        /* last photo in the frame: clear the photo, keep the frame.
+           '' marks the slot as explicitly cleared (not the fallback) */
+        fr.files[si] = null;
+        fr.urls[si] = '';
+      }
       buildFrames(); apply();
-    });
-  });
-  box.querySelectorAll('[data-fr-change]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var ch = box.querySelector('[data-fr-choices="' + btn.getAttribute('data-fr-change') + '"]');
-      if (ch) ch.classList.toggle('open');
     });
   });
   box.querySelectorAll('[data-fr-own]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-fr-own');
-      var ch = box.querySelector('[data-fr-choices="' + key + '"]');
-      if (ch) ch.classList.remove('open');
       var inp = box.querySelector('[data-fr-file="' + key + '"]');
       if (inp) inp.click();
     });
@@ -1950,8 +1969,6 @@ function buildFrames(){
           if (inp){ try { var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch(e){} }
           var th = box.querySelector('[data-fr-thumb="' + key + '"]');
           if (th) th.innerHTML = '<img src="' + fr.urls[si] + '" alt="">';
-          var ch2 = box.querySelector('[data-fr-choices="' + key + '"]');
-          if (ch2) ch2.classList.remove('open');
           panel.style.display = 'none';
           apply();
         });
@@ -2060,13 +2077,22 @@ function renderBuiltinIntoHero(slot, fr){
       wrap.removeAttribute('data-kobo-grid');
     }
     var im = wrap.querySelector('img');
-    if (im) im.src = fr.urls[0] || slot.src;
+    if (im){
+      if (fr.urls[0] === ''){ /* photo explicitly cleared: show nothing
+         (keep the src attribute: other code reads the first preview
+         image's src as the fallback for fresh frames) */
+        im.style.display = 'none';
+      } else {
+        im.style.display = ''; im.src = fr.urls[0] || slot.src;
+      }
+    }
     return;
   }
   var cols = fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
   var html = '<div style="display:grid;grid-template-columns:' + cols + ';grid-auto-rows:1fr;gap:6px;height:100%">';
   for (var si = 0; si < fr.count; si++){
-    html += '<img src="' + (fr.urls[si] || slot.src) + '" style="width:100%;height:100%;object-fit:cover;display:block;min-height:0" alt="">';
+    if (fr.urls[si] === '') html += '<div style="width:100%;height:100%;min-height:0;background:#e9e6df"></div>';
+    else html += '<img src="' + (fr.urls[si] || slot.src) + '" style="width:100%;height:100%;object-fit:cover;display:block;min-height:0" alt="">';
   }
   wrap.innerHTML = html + '</div>';
   wrap.setAttribute('data-kobo-grid', '1');
@@ -2092,7 +2118,7 @@ function renderFrames(d){
     extra: d.getElementById('extraNews') || d.getElementById('extraFaq') || d.getElementById('extraLink') || d.getElementById('extraSec')
   };
   var firstImg = d.querySelector('img');
-  var fallbackSrc = firstImg ? firstImg.getAttribute('src') : '';
+  var fallbackSrc = firstImg ? (firstImg.getAttribute('src') || '') : '';
   var listSec = anchors.list;
   blockOrder.forEach(function(tok){
     if (typeof tok === 'string') return;
@@ -2108,7 +2134,8 @@ function renderFrames(d){
     var cols = fr.count === 1 ? '1fr' : (fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr');
     var html = '<div style="display:grid;grid-template-columns:' + cols + ';gap:10px">';
     for (var si = 0; si < fr.count; si++){
-      html += '<img data-koboframe="1" src="' + (fr.urls[si] || fallbackSrc) + '" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block" alt="">';
+      if (fr.urls[si] === '') html += '<div style="width:100%;aspect-ratio:3/2;background:#e9e6df"></div>';
+      else html += '<img data-koboframe="1" src="' + (fr.urls[si] || fallbackSrc) + '" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block" alt="">';
     }
     sec.innerHTML = html + '</div>';
     /* small persistent number tag matching the form-side frame number,
@@ -2563,7 +2590,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
   var pv = document.getElementById('pv');
   if (!pv) return;
   var extraTexts = [];   /* {init, prev, occ, label, input} */
-  var extraImgs = [];    /* {idx, orig, url, file, thumb} */
+  var extraImgs = [];    /* {idx, orig, url, file, deleted, thumbEl} */
   var built = false;
 
   function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -2611,6 +2638,22 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     return fs;
   }
 
+  /* form-side thumbnail of an extra photo, rendered from its state:
+     the chosen photo, the sample photo, or 写真なし when deleted.
+     Same rule as the photo-frame cells (2026-12-26). */
+  function renderExThumb(ei){
+    if (!ei.thumbEl) return;
+    var key = ei.deleted ? '' : (ei.url || ei.orig || '');
+    if (ei._thumbKey === key) return;
+    ei._thumbKey = key;
+    if (!key){ ei.thumbEl.textContent = '写真なし'; return; }
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = key;
+    ei.thumbEl.innerHTML = '';
+    ei.thumbEl.appendChild(img);
+  }
+
   function applyExtras(){
     var d = previewDoc(); if (!d || !d.body) return;
     /* texts: re-find by current/previous value + occurrence */
@@ -2633,7 +2676,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (!im) return;
       im.style.display = ei.deleted ? 'none' : ''; var fig = im.closest('figure.kobo-extra-photo'); if (fig) fig.style.display = ei.deleted ? 'none' : '';
       im.src = ei.url || ei.orig;
-      if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
+      renderExThumb(ei);
     });
   }
 
@@ -2759,29 +2802,66 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (!fs) return;
       var div = document.createElement('div');
       div.className = 'rowbox';
+      /* same widget as the photo-frame cells (2026-12-26): thumbnail +
+         ファイルから選ぶ／ギャラリーから選ぶ shown from the start, plus a
+         削除 that empties the photo (the row stays and shows 写真なし)
+         instead of the old dim-the-row 削除する／戻す toggle */
       div.innerHTML = '<label>写真' + (i + 1) + '</label>' +
-        '<div style="display:flex;align-items:center;gap:10px">' +
-        '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">ギャラリーから選ぶ</button>' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">この写真を削除する</button>' +
-        '<input type="file" accept="image/*" style="display:none"></div>';
+        '<div class="photowidget"><span class="photothumb" data-ex-thumb="' + i + '"></span>' +
+        '<span class="photochange">' +
+        '<button type="button" class="galbtn" data-ex-own="' + i + '">ファイルから選ぶ</button>' +
+        '<button type="button" class="galbtn" data-ex-gal="' + i + '">ギャラリーから選ぶ</button>' +
+        '<button type="button" class="galbtn frpdel" data-ex-pdel="' + i + '">削除</button></span></div>' +
+        '<input type="file" class="photofile-hidden" accept="image/*" data-ex-file="' + i + '">' +
+        '<div class="galpanel" data-ex-galpanel="' + i + '" style="display:none"></div>';
       fs.appendChild(div);
-      var thumb = div.querySelector('img');
-      thumb.src = im.src;
-      var fileInp = div.querySelector('input[type=file]');
-      var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
+      var ei = {idx: i, orig: im.src, url: null, file: null, deleted: false,
+                thumbEl: div.querySelector('[data-ex-thumb]'), _thumbKey: null};
       extraImgs.push(ei);
-      var btns = div.querySelectorAll('button');
-      btns[0].addEventListener('click', function(){ try{ var w=pv.contentWindow; w.scrollTo({top:Math.max(0,im.getBoundingClientRect().top+w.scrollY-8),behavior:'smooth'}); }catch(e){} fileInp.click(); });
-      if (btns[1]) btns[1].addEventListener('click', function(){ openGalleryPanel(null, function(item){ fetch(item.src).then(function(r){return r.blob();}).then(function(bl){ if(ei.url) URL.revokeObjectURL(ei.url); ei.file = new File([bl],'gallery.jpg',{type:bl.type||'image/jpeg'}); ei.url = URL.createObjectURL(bl); ei.deleted=false; thumb.src = ei.url; applyExtras(); }); }); });
-      if (btns[2]) btns[2].addEventListener('click', function(){ ei.deleted = !ei.deleted; btns[2].textContent = ei.deleted ? '戻す' : 'この写真を削除する'; div.style.opacity = ei.deleted ? '0.45' : ''; applyExtras(); });
+      renderExThumb(ei);
+      var fileInp = div.querySelector('[data-ex-file]');
+      div.querySelector('[data-ex-own]').addEventListener('click', function(){
+        fileInp.click();
+      });
+      div.querySelector('[data-ex-gal]').addEventListener('click', function(){
+        var panel = div.querySelector('[data-ex-galpanel]');
+        if (!panel) return;
+        if (panel.style.display !== 'none'){ panel.style.display = 'none'; return; }
+        panel.style.display = 'flex';
+        openGalleryPanel(panel, function(item){
+          fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
+            var f = new File([blob], 'gallery.jpg', { type: blob.type || 'image/jpeg' });
+            if (ei.url) URL.revokeObjectURL(ei.url);
+            ei.file = f;
+            ei.url = URL.createObjectURL(f);
+            ei.deleted = false;
+            try { var dt = new DataTransfer(); dt.items.add(f); fileInp.files = dt.files; } catch(e){}
+            renderExThumb(ei);
+            panel.style.display = 'none';
+            applyExtras();
+          });
+        });
+      });
+      div.querySelector('[data-ex-pdel]').addEventListener('click', function(){
+        /* same as clearing the only photo of a frame: the photo is
+           emptied (not shown in the preview, not sent) and the row
+           shows 写真なし; choosing a photo again restores it */
+        if (ei.url) URL.revokeObjectURL(ei.url);
+        ei.file = null;
+        ei.url = null;
+        ei.deleted = true;
+        fileInp.value = '';
+        renderExThumb(ei);
+        applyExtras();
+      });
       fileInp.addEventListener('change', function(){
         var f = fileInp.files && fileInp.files[0];
         if (!f) return;
+        if (ei.url) URL.revokeObjectURL(ei.url);
         ei.file = f;
         ei.url = URL.createObjectURL(f);
-        thumb.src = ei.url;
+        ei.deleted = false;
+        renderExThumb(ei);
         applyExtras();
       });
     });
