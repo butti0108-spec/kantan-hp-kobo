@@ -118,12 +118,8 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
     <button type="button" class="patbtn" data-pat="ai"><span class="dots"><span class="dot" style="background:#1c2b4d"></span><span class="dot" style="background:#bfc9d8"></span><span class="dot" style="background:#e9ecf2"></span></span>ネイビー</button>
     <button type="button" class="patbtn" data-pat="midori"><span class="dots"><span class="dot" style="background:#1d4030"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ecf0e2"></span></span>グリーン</button>
     <button type="button" class="patbtn" data-pat="enji"><span class="dots"><span class="dot" style="background:#472228"></span><span class="dot" style="background:#d9a45c"></span><span class="dot" style="background:#f2e7dd"></span></span>バーガンディ</button>
-    <button type="button" class="patbtn" data-pat="sumi"><span class="dots"><span class="dot" style="background:#26241f"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ece7db"></span></span>チャコール</button>
     <button type="button" class="patbtn" data-pat="shiro"><span class="dots"><span class="dot" style="background:#f8f6f1"></span><span class="dot" style="background:#0052B5"></span><span class="dot" style="background:#26241f"></span></span>ホワイト</button>
     <button type="button" class="patbtn" data-pat="amber"><span class="dots"><span class="dot" style="background:#3a2a12"></span><span class="dot" style="background:#e0a83c"></span><span class="dot" style="background:#f5ead2"></span></span>アンバー</button>
-    <button type="button" class="patbtn" data-pat="gray"><span class="dots"><span class="dot" style="background:#2e3236"></span><span class="dot" style="background:#b8c4cc"></span><span class="dot" style="background:#eceff1"></span></span>グレー</button>
-    <button type="button" class="patbtn" data-pat="teal"><span class="dots"><span class="dot" style="background:#0f3538"></span><span class="dot" style="background:#7fc8bc"></span><span class="dot" style="background:#e2f0ee"></span></span>ティール</button>
-    <button type="button" class="patbtn" data-pat="purple"><span class="dots"><span class="dot" style="background:#2e2140"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ede7f5"></span></span>パープル</button>
     <p class="hint">色パターンは、すべての型で共通です。業種や写真に関係なく、お好きなものを選べます。</p>
   </fieldset>
 
@@ -158,6 +154,11 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
 .photochoices.open{display:flex}
 input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.frgrid{display:grid;gap:8px;margin-top:6px}
+.frcell{min-width:0}
+.frcell .photowidget{display:block;margin:0}
+.frcell .photothumb{width:100%;height:auto;aspect-ratio:3/2;flex:none}
+.frcell .photochange{display:block;margin-top:6px}
 .galitem{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
 .galitem img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}
 .shadebtns{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
@@ -203,9 +204,41 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
     <p class="hint" id="shadeState">今は標準の濃さです</p>
   </fieldset>
 
+  <style>
+.indiv-name{font-weight:700;font-size:15px;margin:14px 0 0}
+.indiv-row:first-of-type .indiv-name{margin-top:2px}
+.indiv-btns{margin-top:8px}
+.indiv-btns button{flex:1 1 90px}
+.indiv-btns button[data-ireset]{flex:0 1 auto;font-weight:400}
+.indiv-btns button:disabled{opacity:.45;cursor:default}
+  </style>
+  <fieldset id="fs-indiv">
+    <legend>個別調整</legend>
+    <p class="hint">色パターンで決めた色のうち、背景・文字・アクセントだけを個別に変えられます。変えていない所は、パターンのままです。薄い文字や線などの色は、選んだ色に合わせて自動で変わります。</p>
+    <div class="indiv-row">
+      <p class="indiv-name">背景</p>
+      <div class="ctiles" data-tiles="bg"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="bg">うすくする</button><button type="button" data-idark="bg">濃くする</button><button type="button" data-ireset="bg">パターンに戻す</button></div>
+      <p class="hint" data-istate="bg">パターンのままです</p>
+    </div>
+    <div class="indiv-row">
+      <p class="indiv-name">文字</p>
+      <div class="ctiles" data-tiles="ink"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="ink">うすくする</button><button type="button" data-idark="ink">濃くする</button><button type="button" data-ireset="ink">パターンに戻す</button></div>
+      <p class="hint" data-istate="ink">パターンのままです</p>
+    </div>
+    <div class="indiv-row">
+      <p class="indiv-name">アクセント</p>
+      <div class="ctiles" data-tiles="accent"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="accent">うすくする</button><button type="button" data-idark="accent">濃くする</button><button type="button" data-ireset="accent">パターンに戻す</button></div>
+      <p class="hint" data-istate="accent">パターンのままです</p>
+    </div>
+  </fieldset>
+
   <fieldset id="fs-frames">
-    <legend>追加の写真枠</legend>
-    <p class="hint">写真だけの枠を、好きな場所に追加できます（1つの枠に写真は1〜4枚、追加できる写真枠は7個まで）。枠を足しても、今ある文章の順番はそのまま変わりません。追加した枠は、上下のボタンで好きな位置へ動かせます。</p>
+    <legend>写真枠</legend>
+    <p class="hint">写真は、最初からある写真も含めて、全部が写真枠です（1つの枠に写真は1〜4枚、追加できる写真枠は7個まで）。下の追加ボタンで枠を足し、写真を選んで、上下のボタンで好きな位置へ動かせます。枠を足しても、今ある文章の順番はそのまま変わりません。</p>
+    <p class="hint">写真を選ばない枠は、見本の写真のままです。写真の切り取りや位置の調整は、工房では行いません。プレビューで見えている通りの形で、そのまま公開されます。枠からはみ出したり切れたりしていないかプレビューで確かめて、枠にきれいに収まるよう整えた写真をお選びください。</p>
     <div id="frameRows"></div>
     <button type="button" class="addbtn" id="addFrame">＋ 写真の枠を追加する</button>
     <p class="err" id="frameLimit" style="display:none">写真枠は7個までなので、これ以上は追加できません。</p>
@@ -234,13 +267,6 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
       <div class="unit-head"><span class="nm">電話番号 <span class="req">必須</span></span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-tel"><input type="text" id="f-tel" value="03-0000-0000"></div>
       <div class="shutter" id="s-tel">この項目は使いません</div>
-    </div>
-    <div class="unit">
-      <div class="unit-head"><span class="nm">写真</span><label class="switch"><input type="checkbox" id="t-photo" checked><span class="track"></span></label></div>
-      <div class="unit-body" id="w-photo"><input type="file" id="f-photo" accept="image/*">
-        <p class="hint">写真を選ぶと、プレビューの写真が差し替わります。選ばない場合は、見本の写真のままです。</p>
-        <p class="hint">写真の切り取りや位置の調整は、工房では行いません。プレビューで見えている通りの形で、そのまま公開されます。枠からはみ出したり切れたりしていないかプレビューで確かめて、枠にきれいに収まるよう整えた写真をお選びください。</p></div>
-      <div class="shutter" id="s-photo">この項目は使いません</div>
     </div>
   </fieldset>
 
@@ -457,13 +483,22 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
 <script>
 var pvSnap = {};
-var CFG = {"nameSel": ".hero .name", "catchSel": "h1", "leadSel": null, "factsSel": ".facts", "initName": "LUEUR", "initCatch": "一人ずつ、静かな席で\n切る美容室です。", "initLead": "", "containerSel": "section.menu", "containerIdx": 0, "rowSel": ".menu-row", "groupSel": null, "fields": [{"k": "n", "sel": "h3", "kind": "t"}, {"k": "d", "sel": "p", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": ".menu .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--sage-deep"], "deep": ["--sage"], "bg2": ["--paper-2"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [], "accentVar": "--sage-deep", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-list", "section.menu"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "メニュー", "heroSel": "header.hero", "footerLines": [{"i": 1, "tpl": "{A0}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "営業", "席"], "sample": "02-salon-lueur.html", "subLabel": ""};
+var CFG = {"nameSel": ".hero .name", "catchSel": "h1", "leadSel": null, "factsSel": ".facts", "initName": "LUEUR", "initCatch": "一人ずつ、静かな席で\n切る美容室です。", "initLead": "", "containerSel": "section.menu", "containerIdx": 0, "rowSel": ".menu-row", "groupSel": null, "fields": [{"k": "n", "sel": "h3", "kind": "t"}, {"k": "d", "sel": "p", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": ".menu .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--sage-deep"], "deep": ["--sage"], "bg2": ["--paper-2"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "shiro": "ホワイト", "amber": "アンバー"}, "fixes": [], "accentVar": "--sage-deep", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-list", "section.menu"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "メニュー", "heroSel": "header.hero", "footerLines": [{"i": 1, "tpl": "{A0}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "営業", "席"], "sample": "02-salon-lueur.html", "subLabel": ""};
 var listData = [{"n": "カット", "d": "シャンプーと、家での乾かし方の相談まで。", "p": "6,600円"}, {"n": "カラー", "d": "白髪を隠すのではなく、生かす色も提案します。", "p": "9,900円"}, {"n": "ヘッドスパ", "d": "40分、頭皮からほぐします。カットと一緒でも、単独でも。", "p": "5,500円"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
 var FRAME_MAX = 7; /* added photo frames are capped at 7 (2026-11-22, user instruction; previously unlimited) */
 var blockOrder = ['hero', 'list'].concat(CFG.subSel ? ['sub'] : []).concat(['info', 'extra']);
 var BLOCK_LABELS = {hero: 'ページの最初', list: CFG.listLegend, sub: CFG.subLabel || 'サブセクション', info: '店の案内', extra: '追加した項目'};
+/* the sample's own photo is a photo frame too (2026-12-26 trial):
+   it starts at the very top of blockOrder, uses the same frame UI
+   (count / change / up / down / delete) as the added frames, and is
+   rendered into the sample's hero-photo slot while it sits in front
+   of the 'hero' block; moved past it, it renders as a normal frame
+   section and the hero slot is hidden. */
+var builtinFrame = {count: 1, files: [null], urls: [null], builtin: true};
+framesData.push(builtinFrame);
+blockOrder.unshift(builtinFrame);
 var faqData = [{"q": "予約は必要ですか", "a": "お電話でお気軽にどうぞ。"}];
 var FIELD_KEYS = ["n", "d", "p"];
 var FIELD_LABELS = {"n": "品目の名前", "d": "説明", "p": "料金"};
@@ -562,6 +597,63 @@ function shadeRender(){
   if (rb) rb.addEventListener('click', function(){ shadeDelta = 0; shadeRender(); apply(); });
   shadeRender();
 })();
+/* ---------- 個別調整: 背景・文字・アクセントだけを、パターンの上から上書きする ----------
+   付随の色（薄文字・線・第2背景・濃いアクセント）は対象にせず、主役割から自動で作り直す */
+var INDIV_ROLES = ['bg', 'ink', 'accent'];
+var INDIV_LABELS = { bg: '背景', ink: '文字', accent: 'アクセント' };
+var INDIV_PALETTE = ['#ffffff', '#f3ead9', '#2b2b28', '#8b9096', '#1c2b4d', '#2f6db3', '#8fc1e3', '#1e5c3f', '#7fc8bc', '#e0a83c', '#d96c2c', '#b03a2e', '#7a2e3f', '#5b3a8e'];
+var indivColor = { bg: null, ink: null, accent: null };
+var indivShade = { bg: 0, ink: 0, accent: 0 };
+function hexRgb(hex){ return [parseInt(hex.substr(1,2),16), parseInt(hex.substr(3,2),16), parseInt(hex.substr(5,2),16)]; }
+function rgbHex(r, g, b){
+  function h(v){ var s = Math.round(Math.max(0, Math.min(255, v))).toString(16); return s.length < 2 ? '0' + s : s; }
+  return '#' + h(r) + h(g) + h(b);
+}
+function mixHex(a, b, t){
+  var ca = hexRgb(a), cb = hexRgb(b);
+  return rgbHex(ca[0] + (cb[0] - ca[0]) * t, ca[1] + (cb[1] - ca[1]) * t, ca[2] + (cb[2] - ca[2]) * t);
+}
+function indivActive(){ return INDIV_ROLES.some(function(r){ return !!indivColor[r] || indivShade[r] !== 0; }); }
+var indivBaseCache = { bg: '', ink: '', accent: '' };
+function indivRender(){
+  INDIV_ROLES.forEach(function(role){
+    document.querySelectorAll('[data-tiles="' + role + '"] .ctile').forEach(function(t){
+      t.classList.toggle('sel', indivColor[role] === t.getAttribute('data-color'));
+    });
+    var st = document.querySelector('[data-istate="' + role + '"]');
+    if (st){
+      var steps = Math.round(Math.abs(indivShade[role]) / 8);
+      var shadeNote = indivShade[role] === 0 ? '' : (indivShade[role] > 0 ? '（うすく ' + steps + ' 段階）' : '（濃く ' + steps + ' 段階）');
+      if (indivColor[role]) st.textContent = '個別の色 ' + indivColor[role] + shadeNote;
+      else if (indivShade[role] !== 0) st.textContent = 'パターンの色を調整しています' + shadeNote;
+      else st.textContent = 'パターンのままです';
+    }
+    var lb = document.querySelector('[data-ilight="' + role + '"]'), db = document.querySelector('[data-idark="' + role + '"]');
+    if (lb) lb.disabled = indivShade[role] >= 64;
+    if (db) db.disabled = indivShade[role] <= -64;
+  });
+}
+(function(){
+  INDIV_ROLES.forEach(function(role){
+    var box = document.querySelector('[data-tiles="' + role + '"]');
+    if (box){
+      INDIV_PALETTE.forEach(function(c){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ctile'; b.style.background = c; b.setAttribute('data-color', c); b.title = c;
+        b.addEventListener('click', function(){
+          indivColor[role] = (indivColor[role] === c) ? null : c;
+          indivRender(); apply();
+        });
+        box.appendChild(b);
+      });
+    }
+    var lb = document.querySelector('[data-ilight="' + role + '"]'), db = document.querySelector('[data-idark="' + role + '"]'), rb = document.querySelector('[data-ireset="' + role + '"]');
+    if (lb) lb.addEventListener('click', function(){ indivShade[role] = Math.min(64, indivShade[role] + 8); indivRender(); apply(); });
+    if (db) db.addEventListener('click', function(){ indivShade[role] = Math.max(-64, indivShade[role] - 8); indivRender(); apply(); });
+    if (rb) rb.addEventListener('click', function(){ indivColor[role] = null; indivShade[role] = 0; indivRender(); apply(); });
+  });
+  indivRender();
+})();
 /* 色の細かい調整は、色タブの中にそのまま並べる（アコーディオンにはしない） */
 /* 入力欄のタブ: 色 / 画像 / 文章 — switch the editing panel per tab */
 (function(){
@@ -586,6 +678,8 @@ function shadeRender(){
   panels.color.appendChild(firstFs);
   var fc = document.getElementById('fs-colors');
   if (fc) panels.color.appendChild(fc);
+  var fi = document.getElementById('fs-indiv');
+  if (fi) panels.color.appendChild(fi);
   var photoFs = document.createElement('fieldset');
   photoFs.id = 'fs-photos';
   photoFs.innerHTML = '<legend>写真</legend>';
@@ -599,6 +693,13 @@ function shadeRender(){
   if (fb) panels.photo.appendChild(fb);
   var ff = document.getElementById('fs-frames');
   if (ff) panels.photo.appendChild(ff);
+  /* the 100MB total note sits at the very top of the image tab
+     (2026-12-26, user instruction) */
+  var pt = document.getElementById('photoTotal');
+  if (pt){
+    pt.style.margin = '0 0 10px';
+    panels.photo.insertBefore(pt, panels.photo.firstChild);
+  }
   Array.from(form.querySelectorAll('fieldset')).forEach(function(fs){
     if (fs.parentNode === form) panels.text.appendChild(fs);
   });
@@ -928,7 +1029,7 @@ function setRowField(rowEl, f, row){
   }
 }
 var rowTpl = null;
-var photoURL = null;
+/* (the single shared photoURL is gone with the f-photo input) */
 /* grouped rows (CFG.groupSel): a row element ("shell") may hold several
    independent text groups (e.g. 28: one row with two .tx panels). Items
    are the groups; shells keep their non-group children (photos etc.)
@@ -1035,6 +1136,40 @@ function apply(){
     var vs = CFG.roles[role]; if (!vs || !vs.length) return;
     vs.forEach(function(v){ rootEl.style.setProperty(v, pat ? shadeHex(pat[role] || '') : ''); });
   });
+  /* 個別調整: 主役割に上書きがある時だけ、その色で変数を上書きし、
+     付随の色（薄文字・線・第2背景・濃いアクセント）を実効色から作り直す */
+  if (typeof indivColor !== 'undefined' && indivActive()){
+    var cs = d.defaultView.getComputedStyle(rootEl);
+    function baseCol(role){
+      if (pat && pat[role]) return shadeHex(pat[role]);
+      var vs = CFG.roles[role] || [];
+      for (var i = 0; i < vs.length; i++){
+        var v = cs.getPropertyValue(vs[i]).trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
+      }
+      return '';
+    }
+    function effCol(role){
+      if (indivColor[role]) return indivShade[role] === 0 ? indivColor[role] : shadeAdj(indivColor[role], indivShade[role]);
+      var b = baseCol(role);
+      indivBaseCache[role] = b;
+      return (b && indivShade[role] !== 0) ? shadeAdj(b, indivShade[role]) : b;
+    }
+    var effBg = effCol('bg'), effInk = effCol('ink'), effAccent = effCol('accent');
+    function setRole(role, value){
+      var vs = CFG.roles[role]; if (!vs || !value) return;
+      vs.forEach(function(v){ rootEl.style.setProperty(v, value); });
+    }
+    if (indivColor.bg || indivShade.bg !== 0) setRole('bg', effBg);
+    if (indivColor.ink || indivShade.ink !== 0) setRole('ink', effInk);
+    if (indivColor.accent || indivShade.accent !== 0) setRole('accent', effAccent);
+    if (effBg && effInk){
+      setRole('dim', mixHex(effInk, effBg, 0.38));
+      setRole('line', mixHex(effBg, effInk, 0.22));
+      setRole('bg2', mixHex(effBg, effInk, 0.07));
+    }
+    if (effAccent) setRole('deep', shadeAdj(effAccent, -10));
+  }
   /* per-sample pattern fixes: dual-use bands / fixed-color elements whose
      colors cannot follow the pattern through vars alone (non-orig only) */
   var fixEl = d.getElementById('pvFix');
@@ -1132,16 +1267,9 @@ function apply(){
   }
   /* list */
   renderList(d);
-  /* photo: applied AFTER renderList, to every img in the preview.
-     A photo that lives inside a repeatable row is duplicated by row
-     cloning, so all copies follow the one photo toggle / replacement
-     (the form has a single photo field). */
-  d.querySelectorAll('img').forEach(function(im){
-    if (im.hasAttribute('data-koboframe')) return; /* added photo frames are independent */
-    var wrap = im.closest('.photo') || im.closest('.ph') || im.closest('.hero-photo') || im;
-    showEl(wrap, on('t-photo'));
-    if (photoURL) im.src = photoURL;
-  });
+  /* photo: the sample's own photo is the builtin photo frame now;
+     renderFrames() (called at the end of apply) draws it into the
+     hero slot or as a frame section, like every other frame. */
   /* info */
   if (CFG.infoTextSel){
     var it = qHost(d, CFG.infoTextSel);
@@ -1350,8 +1478,6 @@ function updatePhotoTotal(){
   var el = document.getElementById('photoTotal');
   if (!el) return;
   var n = 0, bytes = 0;
-  var pin = document.getElementById('f-photo');
-  if (pin && pin.files && pin.files[0]){ n++; bytes += pin.files[0].size; }
   framesData.forEach(function(fr){
     fr.files.forEach(function(f){ if (f){ n++; bytes += f.size; } });
   });
@@ -1477,6 +1603,13 @@ function koboWidgetTarget(wrap){
   var fr = wrap.querySelector('[data-fr-change]');
   if (fr){
     var parts = fr.getAttribute('data-fr-change').split('-');
+    var frObj = framesData[+parts[0]];
+    if (frObj && frObj.builtin){
+      var slot = heroSlot(d);
+      if (slot && slot.wrap.style.display !== 'none'){
+        return slot.wrap.querySelectorAll('img')[+parts[1]] || slot.wrap;
+      }
+    }
     var sec = d.querySelector('.kobo-frames[data-fr-idx="' + parts[0] + '"]');
     if (!sec) return null;
     return sec.querySelectorAll('img')[+parts[1]] || sec;
@@ -1653,16 +1786,8 @@ pv.addEventListener('load', function(){ setTimeout(koboAlignOrder, 0); });
 document.querySelectorAll('#orderForm input[type=text], #orderForm textarea').forEach(function(el){
   el.addEventListener('input', apply);
 });
-var photoInput = document.getElementById('f-photo');
-if (photoInput){
-  photoInput.addEventListener('change', function(){
-    var f = this.files && this.files[0]; if (!f) return;
-    photoURL = URL.createObjectURL(f);
-    updatePhotoTotal();
-    var d = doc(); if (!d) return;
-    d.querySelectorAll('img').forEach(function(im){ if (!im.hasAttribute('data-koboframe')) im.src = photoURL; });
-  });
-}
+/* the old single-photo input (f-photo) is gone: the sample's photo
+   is edited through the builtin photo frame's own file inputs */
 
 /* ---------- order flow: 確定 -> 確認画面 -> 保存 -> 相談として送信 ----------
    このページでは決済しない。確認画面の「この内容で相談する」を押すと、
@@ -1701,12 +1826,29 @@ function idbPut(rec){
    blockOrder mixes section keys (strings) and frame objects.
    (framesData / blockOrder / BLOCK_LABELS are declared at the top of
    this script, before the first apply() call.) */
+/* display number of an added frame, counting added frames only
+   (the builtin photo frame is not an 「追加の写真枠」) */
+function frameAddedNum(fr){
+  var n = 0;
+  for (var i = 0; i < framesData.length; i++){
+    if (framesData[i].builtin) continue;
+    n++;
+    if (framesData[i] === fr) return n;
+  }
+  return n;
+}
+function frameTitle(fr){
+  return fr.builtin ? '写真' : '追加の写真枠 ' + frameAddedNum(fr);
+}
+function addedFrameCount(){
+  return framesData.filter(function(f){ return !f.builtin; }).length;
+}
 function framePosLabel(fr){
   var i = blockOrder.indexOf(fr);
   if (i <= 0) return 'ページの先頭';
   var prev = blockOrder[i - 1];
   if (typeof prev === 'string') return (BLOCK_LABELS[prev] || '') + 'の後';
-  return '追加の写真枠 ' + (framesData.indexOf(prev) + 1) + 'の後';
+  return frameTitle(prev) + 'の後';
 }
 /* image a fresh added frame shows in the preview (first sample photo),
    so the form-side thumbnail can show the same picture */
@@ -1722,29 +1864,37 @@ function buildFrames(){
   var box = document.getElementById('frameRows');
   if (!box) return;
   var lm = document.getElementById('frameLimit');
-  if (lm) lm.style.display = framesData.length >= FRAME_MAX ? 'block' : 'none';
+  if (lm) lm.style.display = addedFrameCount() >= FRAME_MAX ? 'block' : 'none';
   box.innerHTML = '';
   framesData.forEach(function(fr, fi){
     var div = document.createElement('div');
     div.className = 'rowbox';
-    var html = '<div class="frhead"><span class="t">追加の写真枠 ' + (fi + 1) + '</span><span class="frtools">' +
+    var html = '<div class="frhead"><span class="t">' + frameTitle(fr) + '</span><span class="frtools">' +
       '<button type="button" data-fr-up="' + fi + '">↑ 上へ</button>' +
       '<button type="button" data-fr-dn="' + fi + '">↓ 下へ</button>' +
       '<button type="button" data-fr-del="' + fi + '">削除</button></span></div>';
     html += '<label>枠の形（写真の枚数）</label><div class="acc"><button type="button" class="acc-bar" data-fr-bar="' + fi + '">' + fr.count + '枚 <span class="acc-arw">▾</span></button>' +
       '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
       [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
+    /* the form-side thumbnails use the same layout as the preview
+       (1 = one large, 2 = two across, 3 = three across, 4 = 2x2),
+       so the panel and the preview show the same shape (2026-12-26) */
+    var cols = fr.count === 1 ? '1fr' : (fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr');
+    html += '<div class="frgrid" style="grid-template-columns:' + cols + '">';
     for (var si = 0; si < fr.count; si++){
       var frThumbSrc = fr.urls[si] || frameFallbackSrc();
-      html += '<label>' + (si + 1) + '枚目</label>' +
+      html += '<div class="frcell"><label>' + (si + 1) + '枚目</label>' +
         '<div class="photowidget"><span class="photothumb" data-fr-thumb="' + fi + '-' + si + '">' + (frThumbSrc ? '<img src="' + frThumbSrc + '" alt="">' : '写真なし') + '</span>' +
         '<span class="photochange"><button type="button" class="galbtn" data-fr-change="' + fi + '-' + si + '">変更</button>' +
         '<span class="photochoices" data-fr-choices="' + fi + '-' + si + '">' +
         '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">自分の画像を選ぶ</button>' +
         '<button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
         '</span></span></div>' +
-        '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '">' +
-        '<div class="galpanel" data-fr-galpanel="' + fi + '-' + si + '" style="display:none"></div>';
+        '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '"></div>';
+    }
+    html += '</div>';
+    for (var sj = 0; sj < fr.count; sj++){
+      html += '<div class="galpanel" data-fr-galpanel="' + fi + '-' + sj + '" style="display:none"></div>';
     }
     html += '<p class="hint">置く場所：' + framePosLabel(fr) + '（上下のボタンで動かせます）</p>';
     div.innerHTML = html;
@@ -1856,6 +2006,10 @@ var focusGuardUntil = 0;
 function focusFrameInPreview(fr){
   var d = doc(); if (!d) return;
   var sec = d.querySelector('.kobo-frames[data-fr-idx="' + framesData.indexOf(fr) + '"]');
+  if (!sec && fr.builtin){
+    var slot = heroSlot(d);
+    if (slot && slot.wrap.style.display !== 'none') sec = slot.wrap;
+  }
   if (!sec) return;
   focusGuardUntil = Date.now() + 1000;
   var w = pv.contentWindow;
@@ -1883,8 +2037,51 @@ function revealExtraSection(u){
   w.scrollTo({top: Math.max(0, y - 8), behavior: 'smooth'});
   setTimeout(function(){ sec.style.visibility = ''; }, 480);
 }
+/* the sample's own photo slot (the hero photo wrapper): captured
+   once, so the builtin frame can render into it and be restored */
+var heroSlotCache = null;
+function heroSlot(d){
+  if (heroSlotCache && heroSlotCache.wrap.isConnected) return heroSlotCache;
+  var imgs = d.querySelectorAll('img');
+  for (var i = 0; i < imgs.length; i++){
+    if (imgs[i].hasAttribute('data-koboframe')) continue;
+    var wrap = imgs[i].closest('.photo') || imgs[i].closest('.ph') || imgs[i].closest('.hero-photo') || imgs[i];
+    heroSlotCache = {wrap: wrap, html: wrap.innerHTML, src: imgs[i].getAttribute('src') || ''};
+    return heroSlotCache;
+  }
+  return null;
+}
+function renderBuiltinIntoHero(slot, fr){
+  var wrap = slot.wrap;
+  wrap.style.display = '';
+  if (fr.count === 1){
+    if (wrap.hasAttribute('data-kobo-grid')){
+      wrap.innerHTML = slot.html;
+      wrap.removeAttribute('data-kobo-grid');
+    }
+    var im = wrap.querySelector('img');
+    if (im) im.src = fr.urls[0] || slot.src;
+    return;
+  }
+  var cols = fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+  var html = '<div style="display:grid;grid-template-columns:' + cols + ';grid-auto-rows:1fr;gap:6px;height:100%">';
+  for (var si = 0; si < fr.count; si++){
+    html += '<img src="' + (fr.urls[si] || slot.src) + '" style="width:100%;height:100%;object-fit:cover;display:block;min-height:0" alt="">';
+  }
+  wrap.innerHTML = html + '</div>';
+  wrap.setAttribute('data-kobo-grid', '1');
+}
 function renderFrames(d){
   d.querySelectorAll('.kobo-frames').forEach(function(e){ e.remove(); });
+  var slot = heroSlot(d);
+  var bi = framesData.indexOf(builtinFrame);
+  var heroPos = blockOrder.indexOf('hero');
+  var builtinHome = bi >= 0 && (heroPos < 0 || blockOrder.indexOf(builtinFrame) < heroPos);
+  if (slot && (bi < 0 || !builtinHome)){
+    /* builtin frame deleted, or moved past the hero block: the
+       sample's own photo slot stays hidden (no shutter state) */
+    slot.wrap.style.display = 'none';
+  }
   if (!framesData.length) return;
   var listPair = CFG.follow.filter(function(p){ return p[0] === 'fs-list'; })[0];
   var anchors = {
@@ -1900,6 +2097,10 @@ function renderFrames(d){
   blockOrder.forEach(function(tok){
     if (typeof tok === 'string') return;
     var fr = tok;
+    if (fr.builtin && builtinHome && slot){
+      renderBuiltinIntoHero(slot, fr);
+      return;
+    }
     var sec = d.createElement('section');
     sec.className = (listSec ? listSec.className : '') + ' kobo-frames';
     sec.setAttribute('data-fr-idx', framesData.indexOf(fr));
@@ -1915,7 +2116,7 @@ function renderFrames(d){
        still be identified after it is moved (2026-11-22). */
     var tag = d.createElement('span');
     tag.className = 'kobo-fr-tag';
-    tag.textContent = '写真枠' + (framesData.indexOf(fr) + 1);
+    tag.textContent = fr.builtin ? '写真' : '写真枠' + frameAddedNum(fr);
     tag.style.cssText = 'position:absolute;top:8px;left:8px;z-index:6;background:rgba(20,18,14,.72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 9px;border-radius:999px;pointer-events:none';
     sec.appendChild(tag);
     var ti = blockOrder.indexOf(fr), anchor = null;
@@ -1933,7 +2134,7 @@ function renderFrames(d){
 }
 var addFrameBtn = document.getElementById('addFrame');
 if (addFrameBtn) addFrameBtn.addEventListener('click', function(){
-  if (framesData.length >= FRAME_MAX){
+  if (addedFrameCount() >= FRAME_MAX){
     var lm = document.getElementById('frameLimit');
     if (lm) lm.style.display = 'block';
     return;
@@ -1950,6 +2151,15 @@ function buildSummary(){
   var items = [];
   items.push(['色パターン', CFG.patNames[curPattern]]);
   if (shadeDelta !== 0) items.push(['色の濃さ', shadeDelta > 0 ? ('うすく ' + (shadeDelta / 8) + '段階') : ('濃く ' + (-shadeDelta / 8) + '段階')]);
+  INDIV_ROLES.forEach(function(role){
+    if (!indivColor[role] && indivShade[role] === 0) return;
+    var steps = Math.round(Math.abs(indivShade[role]) / 8);
+    var base = indivColor[role] || indivBaseCache[role] || '';
+    var v = base.toUpperCase();
+    if (indivShade[role] > 0) v += '（うすく ' + steps + ' 段階）';
+    else if (indivShade[role] < 0) v += '（濃く ' + steps + ' 段階）';
+    items.push([INDIV_LABELS[role] + '（個別調整）', v]);
+  });
   if (on('t-name')) items.push(['お店の名前', val('f-name')]);
   if (on('t-catch')) items.push(['キャッチコピー', val('f-catch')]);
   if (CFG.leadSel && on('t-lead')) items.push(['紹介文', val('f-lead')]);
@@ -1969,25 +2179,23 @@ function buildSummary(){
   if (on('t-link')) items.push(['リンク', val('f-linkT') + '（' + val('f-linkU') + '）']);
   framesData.forEach(function(fr, fi){
     var sel = fr.files.filter(function(f){ return f; }).length;
-    items.push(['追加の写真枠 ' + (fi + 1), fr.count + '枚の枠（' + framePosLabel(fr) + '）／写真 ' + sel + '枚選択']);
+    items.push([frameTitle(fr), fr.count + '枚の枠（' + framePosLabel(fr) + '）／写真 ' + sel + '枚選択']);
   });
   (CFG.extras || []).forEach(function(ex, j){
     if (on('t-x' + j)) items.push([CFG.extrasLabels[j], val('f-x' + j)]);
   });
-  items.push(['写真', on('t-photo') ? (photoInput && photoInput.files[0] ? '選択済み' : '見本のまま') : '入れない']);
   return items;
 }
 function collectPhotoRecs(){
   var recs = [];
-  if (on('t-photo') && photoInput && photoInput.files && photoInput.files[0]){
-    var f = photoInput.files[0];
-    recs.push({key: receiptNum + '|0', num: receiptNum, slot: '写真', name: f.name, type: f.type, blob: f});
-  }
   framesData.forEach(function(fr, fi){
     fr.files.forEach(function(f, si){
       if (!f) return;
+      var slot = fr.builtin
+        ? (fr.count > 1 ? '写真（' + (si + 1) + '枚目）' : '写真')
+        : '追加の写真枠' + frameAddedNum(fr) + '（' + (si + 1) + '枚目）';
       recs.push({key: receiptNum + '|f' + fi + '-' + si, num: receiptNum,
-        slot: '追加の写真枠' + (fi + 1) + '（' + (si + 1) + '枚目）', name: f.name, type: f.type, blob: f});
+        slot: slot, name: f.name, type: f.type, blob: f});
     });
   });
   return recs;
