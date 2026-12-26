@@ -64,7 +64,7 @@ select{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-si
 .pvtab{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .pvtab.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 .pvframe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-iframe{width:100%;height:640px;border:0;display:block;transform-origin:top left}
+iframe{width:100%;height:640px;border:0;display:block;transform-origin:top left;overscroll-behavior:contain}
 .send{margin-top:6px}
 .send button{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
 .send button:hover{background:var(--blue-deep)}
@@ -91,6 +91,12 @@ iframe{width:100%;height:640px;border:0;display:block;transform-origin:top left}
 .sendlink{display:inline-block;margin-top:12px;background:var(--blue);color:#fff;border-radius:10px;padding:13px 26px;font-weight:900;text-decoration:none}
 footer{margin:34px 0 30px;font-size:12.5px;color:var(--ink-dim);text-align:center}
 footer a{color:var(--blue-deep)}
+ul.hint{margin:6px 0 10px;padding-left:1.3em;line-height:1.8}
+.frstep{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+.frstep-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:22px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1;padding:0}
+.frstep-btn:disabled{opacity:.35;cursor:default}
+.frstep-n{font-size:16px;font-weight:700;min-width:3em;text-align:center}
+.frpdel{margin-left:6px;color:#b3261e}
 </style>
 <style data-phrase-break="2026-12-09">
 h1,h2,h3,h4,button,.btn,[class*="catch"],[class*="lead"],legend{word-break:auto-phrase;text-wrap:balance}
@@ -118,12 +124,8 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
     <button type="button" class="patbtn" data-pat="ai"><span class="dots"><span class="dot" style="background:#1c2b4d"></span><span class="dot" style="background:#bfc9d8"></span><span class="dot" style="background:#e9ecf2"></span></span>ネイビー</button>
     <button type="button" class="patbtn" data-pat="midori"><span class="dots"><span class="dot" style="background:#1d4030"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ecf0e2"></span></span>グリーン</button>
     <button type="button" class="patbtn" data-pat="enji"><span class="dots"><span class="dot" style="background:#472228"></span><span class="dot" style="background:#d9a45c"></span><span class="dot" style="background:#f2e7dd"></span></span>バーガンディ</button>
-    <button type="button" class="patbtn" data-pat="sumi"><span class="dots"><span class="dot" style="background:#26241f"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ece7db"></span></span>チャコール</button>
     <button type="button" class="patbtn" data-pat="shiro"><span class="dots"><span class="dot" style="background:#f8f6f1"></span><span class="dot" style="background:#0052B5"></span><span class="dot" style="background:#26241f"></span></span>ホワイト</button>
     <button type="button" class="patbtn" data-pat="amber"><span class="dots"><span class="dot" style="background:#3a2a12"></span><span class="dot" style="background:#e0a83c"></span><span class="dot" style="background:#f5ead2"></span></span>アンバー</button>
-    <button type="button" class="patbtn" data-pat="gray"><span class="dots"><span class="dot" style="background:#2e3236"></span><span class="dot" style="background:#b8c4cc"></span><span class="dot" style="background:#eceff1"></span></span>グレー</button>
-    <button type="button" class="patbtn" data-pat="teal"><span class="dots"><span class="dot" style="background:#0f3538"></span><span class="dot" style="background:#7fc8bc"></span><span class="dot" style="background:#e2f0ee"></span></span>ティール</button>
-    <button type="button" class="patbtn" data-pat="purple"><span class="dots"><span class="dot" style="background:#2e2140"></span><span class="dot" style="background:#c8a45c"></span><span class="dot" style="background:#ede7f5"></span></span>パープル</button>
     <p class="hint">色パターンは、すべての型で共通です。業種や写真に関係なく、お好きなものを選べます。</p>
   </fieldset>
 
@@ -153,9 +155,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
 .photowidget{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
 .photothumb{width:96px;height:72px;flex:0 0 96px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f1ec;display:flex;align-items:center;justify-content:center;color:var(--ink-dim);font-size:11px;text-align:center}
 .photothumb img{width:100%;height:100%;object-fit:cover;display:block}
-.photochange{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.photochoices{display:none;flex-direction:column;gap:8px;align-items:flex-start}
-.photochoices.open{display:flex}
+.photochange{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-start}
 input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .galpanel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .galitem{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
@@ -193,6 +193,13 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 .gitem img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block}
 .gitem span{display:block;font-size:12px;margin-top:5px;text-align:left}
 .galwin-empty{font-size:14px;color:#666;margin-top:16px}
+.frgrid{display:grid;gap:8px;margin-top:6px}
+.frcell{min-width:0}
+.frcell .photowidget{display:block;margin:0}
+.frcell .photothumb{width:100%;height:auto;aspect-ratio:3/2;flex:none}
+.frcell .photochange{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.frcell .photochange .galbtn{width:100%;box-sizing:border-box;text-align:center}
+#photoTotal{position:sticky;top:75px;background:var(--card);z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line);box-shadow:0 12px 0 0 var(--card)}
 .shadestick{position:sticky;top:75px;background:#fff;z-index:6;padding:8px 0 6px;border-bottom:1px solid var(--line)}
 .shadestick .cpart{margin-top:0}
 </style>
@@ -203,9 +210,45 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
     <p class="hint" id="shadeState">今は標準の濃さです</p>
   </fieldset>
 
+    <style>
+.indiv-name{font-weight:700;font-size:15px;margin:14px 0 0}
+.indiv-row:first-of-type .indiv-name{margin-top:2px}
+.indiv-btns{margin-top:8px}
+.indiv-btns button{flex:1 1 90px}
+.indiv-btns button[data-ireset]{flex:0 1 auto;font-weight:400}
+.indiv-btns button:disabled{opacity:.45;cursor:default}
+  </style>
+  <fieldset id="fs-indiv">
+    <legend>個別調整</legend>
+    <p class="hint">色パターンで決めた色のうち、背景・文字・アクセントだけを個別に変えられます。変えていない所は、パターンのままです。薄い文字や線などの色は、選んだ色に合わせて自動で変わります。</p>
+    <div class="indiv-row">
+      <p class="indiv-name">背景</p>
+      <div class="ctiles" data-tiles="bg"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="bg">うすくする</button><button type="button" data-idark="bg">濃くする</button><button type="button" data-ireset="bg">パターンに戻す</button></div>
+      <p class="hint" data-istate="bg">パターンのままです</p>
+    </div>
+    <div class="indiv-row">
+      <p class="indiv-name">文字</p>
+      <div class="ctiles" data-tiles="ink"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="ink">うすくする</button><button type="button" data-idark="ink">濃くする</button><button type="button" data-ireset="ink">パターンに戻す</button></div>
+      <p class="hint" data-istate="ink">パターンのままです</p>
+    </div>
+    <div class="indiv-row">
+      <p class="indiv-name">アクセント</p>
+      <div class="ctiles" data-tiles="accent"></div>
+      <div class="shadebtns indiv-btns"><button type="button" data-ilight="accent">うすくする</button><button type="button" data-idark="accent">濃くする</button><button type="button" data-ireset="accent">パターンに戻す</button></div>
+      <p class="hint" data-istate="accent">パターンのままです</p>
+    </div>
+  </fieldset>
+
   <fieldset id="fs-frames">
-    <legend>追加の写真枠</legend>
-    <p class="hint">写真だけの枠を、好きな場所に追加できます（1つの枠に写真は1〜4枚、追加できる写真枠は7個まで）。枠を足しても、今ある文章の順番はそのまま変わりません。追加した枠は、上下のボタンで好きな位置へ動かせます。</p>
+    <legend>写真枠</legend>
+    <ul class="hint">
+      <li>写真の枠は7個まで足せます（1つの枠に写真は1〜4枚）</li>
+      <li>上下のボタンで位置を動かせます</li>
+      <li>写真を選ばない枠は、見本の写真のままです</li>
+      <li>切り取りや位置の調整はしません。枠にきれいに収まる写真を選んでください</li>
+    </ul>
     <div id="frameRows"></div>
     <button type="button" class="addbtn" id="addFrame">＋ 写真の枠を追加する</button>
     <p class="err" id="frameLimit" style="display:none">写真枠は7個までなので、これ以上は追加できません。</p>
@@ -220,7 +263,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
       <div class="shutter" id="s-name">この項目は使いません</div>
     </div>
     <div class="unit">
-      <div class="unit-head"><span class="nm">電話番号 <span class="req">必須</span></span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
+      <div class="unit-head"><span class="nm">電話番号</span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-tel"><input type="text" id="f-tel" value="0261-00-0000"></div>
       <div class="shutter" id="s-tel">この項目は使いません</div>
     </div>
@@ -273,8 +316,8 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-news">
     <legend>お知らせ</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">お知らせ</span><label class="switch"><input type="checkbox" id="t-news"><span class="track"></span></label></div>
-      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">詳しくはお電話でお問い合わせください。</textarea></div></div>
+      <div class="unit-head" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="t-news" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">季節の料理を楽しめる時期になりました。空き状況は、お電話でご確認ください。</textarea></div></div>
       <div class="shutter" id="s-news">この項目は使いません</div>
     </div>
   </fieldset>
@@ -327,7 +370,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
   <div class="send">
     <button type="submit">入力内容を確定する</button>
-    <p class="err" id="err">『入れる』設定の名前と電話番号を入れてください。</p>
+    <p class="err" id="err">『入れる』設定のお店の名前を入れてください。</p>
     <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、入力内容を工房へ送ってご相談ください。お支払いは、ご相談の後に工房からお送りするリンクからになります。</p>
   </div>
 
@@ -470,7 +513,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
 <script>
 var pvSnap = {};
-var CFG = {"nameSel": ".logo", "catchSel": "h1", "leadSel": ".hero-main p", "factsSel": null, "initName": "ふもとの家", "initCatch": "山のふもとの、\n静かな夜を。", "initLead": "部屋は四つだけ。囲炉裏のある広間で家の料理を食べて、早く寝る。それだけの宿です。", "containerSel": "section.rooms", "containerIdx": 0, "rowSel": ".room", "groupSel": null, "fields": [{"k": "n", "sel": ".rname", "kind": "ns"}, {"k": "d", "sel": ".rdesc", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": null, "subSel": "section.band", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--tea"], "deep": ["--tea-deep"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "sumi": {"bg": "#26241f", "ink": "#ece7db", "dim": "#a49c8a", "line": "#454035", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#322f28", "band": "#12100c", "accentbg": "#8a6a2f"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}, "gray": {"bg": "#2e3236", "ink": "#eceff1", "dim": "#aeb6bc", "line": "#454c52", "accent": "#b8c4cc", "deep": "#93a3ad", "bg2": "#3a4046", "band": "#1e2225", "accentbg": "#5d6b74"}, "teal": {"bg": "#0f3538", "ink": "#e2f0ee", "dim": "#9fc0bb", "line": "#1f4c4f", "accent": "#7fc8bc", "deep": "#5da99c", "bg2": "#174548", "band": "#0a2729", "accentbg": "#2a6b63"}, "purple": {"bg": "#2e2140", "ink": "#ede7f5", "dim": "#b3a6c9", "line": "#45365e", "accent": "#c8a45c", "deep": "#a58748", "bg2": "#3a2c50", "band": "#1f1730", "accentbg": "#8a6a2f"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"}, "fixes": [".hero-main .cta{color:#f6f1e6 !important}", "a.tel.num{color:{ink} !important}", "div.hero-main > p{color:{ink} !important}", "h1{color:{ink} !important}", "p.logo{color:{ink} !important}", "a.tel.num{color:{band} !important}", "div.hero-main p{color:{band} !important}", "h1{color:{band} !important}", "p.logo{color:{band} !important}"], "accentVar": "--tea", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-photo", "img"], ["fs-list", "section.rooms"], ["fs-sub", "section.band"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "部屋と料金", "heroSel": "header.hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A0} ・ {T}"}], "extras": [{"sel": "section.info .lead", "idx": 0}], "extrasInit": ["夫婦と、時々手伝いに来る娘の、家族で回す宿です。到着が遅れそうな時は電話をください。温かいご飯の用意の都合があります。"], "extrasLabels": ["案内の紹介文"], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "チェックイン", "支払い"], "sample": "09-minshuku-fumoto.html", "subLabel": "夕食・風呂・広間", "subTexts": [{"label": "見出し1", "init": "夕食", "path": [1, 0, 0], "pre": "", "post": ""}, {"label": "説明文1", "init": "家の畑の野菜と、川魚と、信州の味噌。量は多めです。アレルギーは予約の時に教えてください。", "path": [1, 1, 0], "pre": "", "post": ""}, {"label": "見出し2", "init": "風呂", "path": [3, 0, 0], "pre": "", "post": ""}, {"label": "説明文2", "init": "内風呂が一つ、家族風呂として貸し切りで使えます。山の水を沸かした、よく温まる湯です。22時まで。", "path": [3, 1, 0], "pre": "", "post": ""}, {"label": "見出し3", "init": "広間", "path": [5, 0, 0], "pre": "", "post": ""}, {"label": "説明文3", "init": "囲炉裏のある広間は宿の真ん中。お茶と季節の漬物がいつも置いてあります。本と地図もどうぞ。", "path": [5, 1, 0], "pre": "", "post": ""}]};
+var CFG = {"nameSel": ".logo", "catchSel": "h1", "leadSel": ".hero-main p", "factsSel": null, "initName": "ふもとの家", "initCatch": "山のふもとの、\n静かな夜を。", "initLead": "部屋は四つだけ。囲炉裏のある広間で家の料理を食べて、早く寝る。それだけの宿です。", "containerSel": "section.rooms", "containerIdx": 0, "rowSel": ".room", "groupSel": null, "fields": [{"k": "n", "sel": ".rname", "kind": "ns"}, {"k": "d", "sel": ".rdesc", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "newsSel": "section.notice", "infoTextSel": null, "listNoteSel": null, "subSel": "section.band", "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--tea"], "deep": ["--tea-deep"], "bg2": ["--paper-2"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "shiro": "ホワイト", "amber": "アンバー"}, "fixes": [".hero-main .cta{color:#f6f1e6 !important}", "a.tel.num{color:{ink} !important}", "div.hero-main > p{color:{ink} !important}", "h1{color:{ink} !important}", "p.logo{color:{ink} !important}", "a.tel.num{color:{band} !important}", "div.hero-main p{color:{band} !important}", "h1{color:{band} !important}", "p.logo{color:{band} !important}"], "accentVar": "--tea", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-photo", "img"], ["fs-list", "section.rooms"], ["fs-sub", "section.band"], ["fs-news", "section.notice"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "部屋と料金", "heroSel": "header.hero", "footerLines": [{"i": 0, "tpl": "{N}"}, {"i": 1, "tpl": "{A0} ・ {T}"}], "extras": [{"sel": "section.info .lead", "idx": 0}], "extrasInit": ["夫婦と、時々手伝いに来る娘の、家族で回す宿です。到着が遅れそうな時は電話をください。温かいご飯の用意の都合があります。"], "extrasLabels": ["案内の紹介文"], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "チェックイン", "支払い"], "sample": "09-minshuku-fumoto.html", "subLabel": "夕食・風呂・広間", "subTexts": [{"label": "見出し1", "init": "夕食", "path": [1, 0, 0], "pre": "", "post": ""}, {"label": "説明文1", "init": "家の畑の野菜と、川魚と、信州の味噌。量は多めです。アレルギーは予約の時に教えてください。", "path": [1, 1, 0], "pre": "", "post": ""}, {"label": "見出し2", "init": "風呂", "path": [3, 0, 0], "pre": "", "post": ""}, {"label": "説明文2", "init": "内風呂が一つ、家族風呂として貸し切りで使えます。山の水を沸かした、よく温まる湯です。22時まで。", "path": [3, 1, 0], "pre": "", "post": ""}, {"label": "見出し3", "init": "広間", "path": [5, 0, 0], "pre": "", "post": ""}, {"label": "説明文3", "init": "囲炉裏のある広間は宿の真ん中。お茶と季節の漬物がいつも置いてあります。本と地図もどうぞ。", "path": [5, 1, 0], "pre": "", "post": ""}]};
 var listData = [{"n": "山側の間", "d": "窓から山が見える一番人気の部屋。朝は鳥の声で目が覚めます。", "p": "1泊2食 ・ 1名11,000円"}, {"n": "川側の間", "d": "川の音が聞こえる部屋。お子さん連れはこちらをどうぞ。", "p": "1泊2食 ・ 1名10,500円"}, {"n": "離れ", "d": "母屋から少し離れた一棟貸し。静かさは一番です。", "p": "1泊2食 ・ 1名12,000円"}, {"n": "素泊まり", "d": "食事なしの泊まりだけもできます。近くの食堂の地図をお渡しします。", "p": "1泊 ・ 1名6,000円"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -599,6 +642,8 @@ function shadeRender(){
   panels.color.appendChild(firstFs);
   var fc = document.getElementById('fs-colors');
   if (fc) panels.color.appendChild(fc);
+  var fi = document.getElementById('fs-indiv');
+  if (fi) panels.color.appendChild(fi);
   var photoFs = document.createElement('fieldset');
   photoFs.id = 'fs-photos';
   photoFs.innerHTML = '<legend>写真</legend>';
@@ -612,6 +657,13 @@ function shadeRender(){
   if (fb) panels.photo.appendChild(fb);
   var ff = document.getElementById('fs-frames');
   if (ff) panels.photo.appendChild(ff);
+  /* the 100MB total note sits at the very top of the image tab
+     (2026-12-26, user instruction) */
+  var pt = document.getElementById('photoTotal');
+  if (pt){
+    pt.style.margin = '0 0 10px';
+    panels.photo.insertBefore(pt, panels.photo.firstChild);
+  }
   Array.from(form.querySelectorAll('fieldset')).forEach(function(fs){
     if (fs.parentNode === form) panels.text.appendChild(fs);
   });
@@ -791,17 +843,15 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
   var wrap = document.createElement('div');
   wrap.className = 'photowidget';
   wrap.innerHTML = '<span class="photothumb"><img alt=""></span>' +
-    '<span class="photochange"><button type="button" class="galbtn" data-photo-change>変更</button>' +
-    '<span class="photochoices">' +
-    '<button type="button" class="galbtn" data-photo-own>自分の画像を選ぶ</button>' +
+    '<span class="photochange">' +
+    '<button type="button" class="galbtn" data-photo-own>ファイルから選ぶ</button>' +
     '<button type="button" class="galbtn" data-photo-gal>ギャラリーから選ぶ</button>' +
-    '</span></span>';
+    '</span>';
   inp.parentElement.insertBefore(wrap, inp);
   var panel = document.createElement('div');
   panel.className = 'galpanel'; panel.style.display = 'none';
   inp.parentElement.appendChild(panel);
   var thumb = wrap.querySelector('.photothumb img');
-  var choices = wrap.querySelector('.photochoices');
   var ownURL = null;
   function syncThumb(){
     if (ownURL){ thumb.src = ownURL; return; }
@@ -815,11 +865,7 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
     if (thumb.getAttribute('src') || ++tries > 25){ clearInterval(timer); return; }
     syncThumb();
   }, 200);
-  wrap.querySelector('[data-photo-change]').addEventListener('click', function(){
-    choices.classList.toggle('open');
-  });
   wrap.querySelector('[data-photo-own]').addEventListener('click', function(){
-    choices.classList.remove('open');
     inp.click();
   });
   inp.addEventListener('change', function(){
@@ -829,10 +875,8 @@ document.querySelectorAll('input[type="file"]:not([data-fr-file])').forEach(func
       ownURL = URL.createObjectURL(f);
       thumb.src = ownURL;
     }
-    choices.classList.remove('open');
   });
   wrap.querySelector('[data-photo-gal]').addEventListener('click', function(){
-    choices.classList.remove('open');
     panel.style.display = 'flex';
     openGalleryPanel(panel, function(item){
       fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
@@ -1051,8 +1095,149 @@ function renderList(d){
     });
   }
 }
-function pvSnapEl(key, el){ if (el && !(key in pvSnap)) pvSnap[key] = el.innerHTML; }
-function pvSnapAll(key, els){ if (els && els.length && !(key in pvSnap)) pvSnap[key] = Array.prototype.map.call(els, function(e){ return e.innerHTML; }); }
+function pvSnapEl(key, el){ if (typeof pvSnap === 'undefined') pvSnap = {}; if (el && !(key in pvSnap)) pvSnap[key] = el.innerHTML; }
+function pvSnapAll(key, els){ if (typeof pvSnap === 'undefined') pvSnap = {}; if (els && els.length && !(key in pvSnap)) pvSnap[key] = Array.prototype.map.call(els, function(e){ return e.innerHTML; }); }
+/* --- unified with order-02 (2026-12-26): helpers for the
+   stepper frames / individual colour adjustment. builtinFrame
+   stays null on generation-A pages: the sample's own photos
+   keep their fs-photo/fs-hero widgets. --- */
+var heroSlotCache = null;
+var builtinFrame = null;
+function addedFrameCount(){
+  return framesData.filter(function(f){ return !f.builtin; }).length;
+}
+function frameAddedNum(fr){
+  var n = 0;
+  for (var i = 0; i < framesData.length; i++){
+    if (framesData[i].builtin) continue;
+    n++;
+    if (framesData[i] === fr) return n;
+  }
+  return n;
+}
+function frameTitle(fr){
+  return fr.builtin ? '写真' : '追加の写真枠 ' + frameAddedNum(fr);
+}
+function heroSlot(d){
+  if (heroSlotCache && heroSlotCache.wrap.isConnected) return heroSlotCache;
+  var imgs = d.querySelectorAll('img');
+  for (var i = 0; i < imgs.length; i++){
+    if (imgs[i].hasAttribute('data-koboframe')) continue;
+    var wrap = imgs[i].closest('.photo') || imgs[i].closest('.ph') || imgs[i].closest('.hero-photo') || imgs[i];
+    heroSlotCache = {wrap: wrap, html: wrap.innerHTML, src: imgs[i].getAttribute('src') || ''};
+    return heroSlotCache;
+  }
+  return null;
+}
+function renderBuiltinIntoHero(slot, fr){
+  var wrap = slot.wrap;
+  wrap.style.display = '';
+  if (fr.count === 1){
+    if (wrap.hasAttribute('data-kobo-grid')){
+      wrap.innerHTML = slot.html;
+      wrap.removeAttribute('data-kobo-grid');
+    }
+    var im = wrap.querySelector('img');
+    if (im){
+      if (fr.urls[0] === ''){ /* photo explicitly cleared: show nothing
+         (keep the src attribute: other code reads the first preview
+         image's src as the fallback for fresh frames) */
+        im.style.display = 'none';
+      } else {
+        im.style.display = ''; im.src = fr.urls[0] || slot.src;
+      }
+    }
+    return;
+  }
+  var cols = fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+  var html = '<div style="display:grid;grid-template-columns:' + cols + ';grid-auto-rows:1fr;gap:6px;height:100%">';
+  for (var si = 0; si < fr.count; si++){
+    if (fr.urls[si] === '') html += '<div style="width:100%;height:100%;min-height:0;background:#e9e6df"></div>';
+    else html += '<img src="' + (fr.urls[si] || slot.src) + '" style="width:100%;height:100%;object-fit:cover;display:block;min-height:0" alt="">';
+  }
+  wrap.innerHTML = html + '</div>';
+  wrap.setAttribute('data-kobo-grid', '1');
+}
+function hexRgb(hex){ return [parseInt(hex.substr(1,2),16), parseInt(hex.substr(3,2),16), parseInt(hex.substr(5,2),16)]; }
+function rgbHex(r, g, b){
+  function h(v){ var s = Math.round(Math.max(0, Math.min(255, v))).toString(16); return s.length < 2 ? '0' + s : s; }
+  return '#' + h(r) + h(g) + h(b);
+}
+function mixHex(a, b, t){
+  var ca = hexRgb(a), cb = hexRgb(b);
+  return rgbHex(ca[0] + (cb[0] - ca[0]) * t, ca[1] + (cb[1] - ca[1]) * t, ca[2] + (cb[2] - ca[2]) * t);
+}
+function h(v){ var s = Math.round(Math.max(0, Math.min(255, v))).toString(16); return s.length < 2 ? '0' + s : s; }
+function previewScrollToEl(el){
+  if (!el || !pv.contentWindow) return;
+  var w = pv.contentWindow;
+  var y = el.getBoundingClientRect().top + w.scrollY;
+  w.scrollTo({top: Math.max(0, y - 2), behavior: 'smooth'});
+}
+function setFrameCount(fr, n){
+  n = Math.max(1, Math.min(4, n));
+  while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
+  while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
+  fr.count = n;
+  buildFrames(); apply();
+}
+/* ---------- 個別調整: 背景・文字・アクセントだけを、パターンの上から上書きする ----------
+   付随の色（薄文字・線・第2背景・濃いアクセント）は対象にせず、主役割から自動で作り直す */
+var INDIV_ROLES = ['bg', 'ink', 'accent'];
+var INDIV_LABELS = { bg: '背景', ink: '文字', accent: 'アクセント' };
+var INDIV_PALETTE = ['#ffffff', '#f3ead9', '#2b2b28', '#8b9096', '#1c2b4d', '#2f6db3', '#8fc1e3', '#1e5c3f', '#7fc8bc', '#e0a83c', '#d96c2c', '#b03a2e', '#7a2e3f', '#5b3a8e'];
+var indivColor = { bg: null, ink: null, accent: null };
+var indivShade = { bg: 0, ink: 0, accent: 0 };
+function hexRgb(hex){ return [parseInt(hex.substr(1,2),16), parseInt(hex.substr(3,2),16), parseInt(hex.substr(5,2),16)]; }
+function rgbHex(r, g, b){
+  function h(v){ var s = Math.round(Math.max(0, Math.min(255, v))).toString(16); return s.length < 2 ? '0' + s : s; }
+  return '#' + h(r) + h(g) + h(b);
+}
+function mixHex(a, b, t){
+  var ca = hexRgb(a), cb = hexRgb(b);
+  return rgbHex(ca[0] + (cb[0] - ca[0]) * t, ca[1] + (cb[1] - ca[1]) * t, ca[2] + (cb[2] - ca[2]) * t);
+}
+function indivActive(){ return INDIV_ROLES.some(function(r){ return !!indivColor[r] || indivShade[r] !== 0; }); }
+var indivBaseCache = { bg: '', ink: '', accent: '' };
+function indivRender(){
+  INDIV_ROLES.forEach(function(role){
+    document.querySelectorAll('[data-tiles="' + role + '"] .ctile').forEach(function(t){
+      t.classList.toggle('sel', indivColor[role] === t.getAttribute('data-color'));
+    });
+    var st = document.querySelector('[data-istate="' + role + '"]');
+    if (st){
+      var steps = Math.round(Math.abs(indivShade[role]) / 8);
+      var shadeNote = indivShade[role] === 0 ? '' : (indivShade[role] > 0 ? '（うすく ' + steps + ' 段階）' : '（濃く ' + steps + ' 段階）');
+      if (indivColor[role]) st.textContent = '個別の色 ' + indivColor[role] + shadeNote;
+      else if (indivShade[role] !== 0) st.textContent = 'パターンの色を調整しています' + shadeNote;
+      else st.textContent = 'パターンのままです';
+    }
+    var lb = document.querySelector('[data-ilight="' + role + '"]'), db = document.querySelector('[data-idark="' + role + '"]');
+    if (lb) lb.disabled = indivShade[role] >= 64;
+    if (db) db.disabled = indivShade[role] <= -64;
+  });
+}
+(function(){
+  INDIV_ROLES.forEach(function(role){
+    var box = document.querySelector('[data-tiles="' + role + '"]');
+    if (box){
+      INDIV_PALETTE.forEach(function(c){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ctile'; b.style.background = c; b.setAttribute('data-color', c); b.title = c;
+        b.addEventListener('click', function(){
+          indivColor[role] = (indivColor[role] === c) ? null : c;
+          indivRender(); apply();
+        });
+        box.appendChild(b);
+      });
+    }
+    var lb = document.querySelector('[data-ilight="' + role + '"]'), db = document.querySelector('[data-idark="' + role + '"]'), rb = document.querySelector('[data-ireset="' + role + '"]');
+    if (lb) lb.addEventListener('click', function(){ indivShade[role] = Math.min(64, indivShade[role] + 8); indivRender(); apply(); });
+    if (db) db.addEventListener('click', function(){ indivShade[role] = Math.max(-64, indivShade[role] - 8); indivRender(); apply(); });
+    if (rb) rb.addEventListener('click', function(){ indivColor[role] = null; indivShade[role] = 0; indivRender(); apply(); });
+  });
+  indivRender();
+})();
 function apply(){
   var d = doc(); if (!d || !d.body || !d.querySelector('h1')) return;
   sizeSpacer(d);
@@ -1069,6 +1254,40 @@ function apply(){
     var vs = CFG.roles[role]; if (!vs || !vs.length) return;
     vs.forEach(function(v){ rootEl.style.setProperty(v, pat ? shadeHex(pat[role] || '') : ''); });
   });
+  /* 個別調整: 主役割に上書きがある時だけ、その色で変数を上書きし、
+     付随の色（薄文字・線・第2背景・濃いアクセント）を実効色から作り直す */
+  if (typeof indivColor !== 'undefined' && indivActive()){
+    var cs = d.defaultView.getComputedStyle(rootEl);
+    function baseCol(role){
+      if (pat && pat[role]) return shadeHex(pat[role]);
+      var vs = CFG.roles[role] || [];
+      for (var i = 0; i < vs.length; i++){
+        var v = cs.getPropertyValue(vs[i]).trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
+      }
+      return '';
+    }
+    function effCol(role){
+      if (indivColor[role]) return indivShade[role] === 0 ? indivColor[role] : shadeAdj(indivColor[role], indivShade[role]);
+      var b = baseCol(role);
+      indivBaseCache[role] = b;
+      return (b && indivShade[role] !== 0) ? shadeAdj(b, indivShade[role]) : b;
+    }
+    var effBg = effCol('bg'), effInk = effCol('ink'), effAccent = effCol('accent');
+    function setRole(role, value){
+      var vs = CFG.roles[role]; if (!vs || !value) return;
+      vs.forEach(function(v){ rootEl.style.setProperty(v, value); });
+    }
+    if (indivColor.bg || indivShade.bg !== 0) setRole('bg', effBg);
+    if (indivColor.ink || indivShade.ink !== 0) setRole('ink', effInk);
+    if (indivColor.accent || indivShade.accent !== 0) setRole('accent', effAccent);
+    if (effBg && effInk){
+      setRole('dim', mixHex(effInk, effBg, 0.38));
+      setRole('line', mixHex(effBg, effInk, 0.22));
+      setRole('bg2', mixHex(effBg, effInk, 0.07));
+    }
+    if (effAccent) setRole('deep', shadeAdj(effAccent, -10));
+  }
   /* per-sample pattern fixes: dual-use bands / fixed-color elements whose
      colors cannot follow the pattern through vars alone (non-orig only) */
   var fixEl = d.getElementById('pvFix');
@@ -1127,7 +1346,7 @@ function apply(){
       var t0 = a.getAttribute('data-tel0'), n0 = a.getAttribute('data-tel0num');
       if (n0) a.textContent = t0.split(n0).join(tel);
     }
-    a.style.display = on('t-tel') ? '' : 'none';
+    a.style.display = (on('t-tel') && digits) ? '' : 'none';
   });
   /* text-style info samples: the phone number also sits as plain text
      inside the info section -- keep it in sync with f-tel (audit fix) */
@@ -1197,7 +1416,7 @@ function apply(){
         if (!th || !td) return;
         var label = th.textContent.trim();
         if (label === '電話'){
-          tr.style.display = on('t-tel') ? '' : 'none';
+          tr.style.display = (on('t-tel') && digits) ? '' : 'none';
           td.textContent = tel;
           return;
         }
@@ -1316,7 +1535,22 @@ function apply(){
     if (xInfoSec && xInfoSec.parentNode) xInfoSec.parentNode.insertBefore(s, xInfoSec);
     return s;
   }
-  if (on('t-news')){
+  /* news: when the sample carries its own news section (CFG.newsSel),
+     the unit edits that section in place - its heading, its body and
+     the show/hide toggle all act on the sample's own section, which
+     keeps its place right after the hero, and no #extraNews is
+     injected. Only a sample without a native section falls back to
+     the injected one (2026-12-26, user instruction). */
+  var nativeNews = CFG.newsSel ? qHost(d, CFG.newsSel) : null;
+  if (nativeNews){
+    nativeNews.style.display = on('t-news') ? '' : 'none';
+    if (on('t-news')){
+      var nHead = nativeNews.querySelector('h1, h2, h3, h4');
+      if (nHead) nHead.textContent = val('f-newsT');
+      var nBody = nativeNews.querySelector('p');
+      if (nBody) nBody.textContent = val('f-newsB');
+    }
+  } else if (on('t-news')){
     addExtraSec('extraNews', proseCls,
       extraHead(xInfoSec, xListSec, val('f-newsT')) + '<p>' + esc(val('f-newsB')) + '</p>');
   }
@@ -1392,8 +1626,6 @@ function updatePhotoTotal(){
   var el = document.getElementById('photoTotal');
   if (!el) return;
   var n = 0, bytes = 0;
-  var pin = document.getElementById('f-photo');
-  if (pin && pin.files && pin.files[0]){ n++; bytes += pin.files[0].size; }
   framesData.forEach(function(fr){
     fr.files.forEach(function(f){ if (f){ n++; bytes += f.size; } });
   });
@@ -1440,19 +1672,28 @@ function sizeSpacer(d){
   var sp = d.getElementById('pvSpacer');
   if (!sp){
     sp = d.createElement('div'); sp.id = 'pvSpacer';
-    sp.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;padding-top:34px;box-sizing:border-box';
-    var btn = d.createElement('button');
-    btn.id = 'pvTopBtn'; btn.type = 'button'; btn.textContent = '↑ 一番上に戻る';
-    btn.style.cssText = 'font-family:inherit;font-size:14px;letter-spacing:.18em;color:var(' + CFG.accentVar + ');background:transparent;border:1px solid var(' + CFG.accentVar + ');border-radius:999px;padding:11px 26px;cursor:pointer';
-    btn.addEventListener('click', function(){
-      pv.contentWindow.scrollTo({top: 0, behavior: 'smooth'});
-      window.scrollTo({top: 0, behavior: 'smooth'});
-      followCurrent = null;
-    });
-    sp.appendChild(btn);
+    sp.style.cssText = 'box-sizing:border-box';
     d.body.appendChild(sp);
   }
-  sp.style.height = Math.round(pv.clientHeight * 0.62) + 'px';
+  var oldBtn = sp.querySelector('#pvTopBtn');
+  if (oldBtn) oldBtn.remove();
+  var h = 0;
+  if (typeof SECTION_MAP !== 'undefined' && pv.contentWindow){
+    var lastTop = null;
+    SECTION_MAP.forEach(function(pair){
+      var el = null;
+      try { el = pair[1].indexOf('#extra') === 0 ? d.querySelector(pair[1]) : (qHost(d, pair[1]) || d.querySelector(pair[1])); } catch(e){}
+      if (el){
+        var t = el.getBoundingClientRect().top + pv.contentWindow.scrollY;
+        if (lastTop === null || t > lastTop) lastTop = t;
+      }
+    });
+    if (lastTop !== null){
+      var contentBottom = sp.getBoundingClientRect().top + pv.contentWindow.scrollY;
+      h = Math.max(0, Math.round(pv.clientHeight - (contentBottom - lastTop) - 2));
+    }
+  }
+  sp.style.height = h + 'px';
 }
 
 /* ---------- section follow: left scroll -> preview aligns its section to the top ---------- */
@@ -1461,9 +1702,11 @@ var followCurrent = null, followTimer = null;
 function previewScrollTo(sel){
   var d = pv.contentDocument; if (!d) return;
   var el = sel.indexOf('#extra') === 0 ? d.querySelector(sel) : qHost(d, sel); if (!el) return;
-  var w = pv.contentWindow;
-  var y = el.getBoundingClientRect().top + w.scrollY;
-  w.scrollTo({top: Math.max(0, y - 2), behavior: 'smooth'});
+  /* a switched-off native section (e.g. the sample's own news
+     section while its toggle is off) has no box to align to:
+     stay put instead of jumping to the top of the preview */
+  if (!el.getClientRects().length) return;
+  previewScrollToEl(el);
 }
 function followCheck(){
   if (Date.now() < focusGuardUntil) return;
@@ -1479,10 +1722,9 @@ function followCheck(){
     }
   }
 }
-window.addEventListener('scroll', function(){
-  if (followTimer) return;
-  followTimer = setTimeout(function(){ followTimer = null; followCheck(); }, 120);
-}, {passive: true});
+/* scroll-linked section follow removed 2026-12-26 (order-02 parity):
+   the preview no longer chases the panel scroll; it moves only when a
+   field is tapped, via koboFollowFocus at the end of this page. */
 
 pv.addEventListener('load', function(){ buildItems(); buildSub(); buildFaqs(); buildFrames(); apply(); layoutPreview(); });
 
@@ -1507,18 +1749,33 @@ function koboPhotoEl(inputId){
   }
   return im;
 }
-function koboScrollPreviewTo(el){
+function koboScrollPreviewTo(el, srcEl, instant){
   if (!el || !pv.contentWindow) return;
   focusGuardUntil = Date.now() + 1200;
   var w = pv.contentWindow;
   var y = el.getBoundingClientRect().top + w.scrollY;
-  w.scrollTo({top: Math.max(0, y - 8), behavior: 'smooth'});
+  var off = 8;
+  if (srcEl && srcEl.getBoundingClientRect){
+    /* align the preview element with the height of the field being
+       edited, so the field and its preview sit side by side at the
+       same height instead of the preview jumping to the very top
+       (2026-12-26) */
+    off = Math.max(0, Math.round(srcEl.getBoundingClientRect().top - pv.getBoundingClientRect().top));
+  }
+  w.scrollTo({top: Math.max(0, y - off), behavior: instant ? 'auto' : 'smooth'});
 }
 function koboWidgetTarget(wrap){
   var d = doc(); if (!d || !wrap) return null;
   var fr = wrap.querySelector('[data-fr-change]');
   if (fr){
     var parts = fr.getAttribute('data-fr-change').split('-');
+    var frObj = framesData[+parts[0]];
+    if (frObj && frObj.builtin){
+      var slot = heroSlot(d);
+      if (slot && slot.wrap.style.display !== 'none'){
+        return slot.wrap.querySelectorAll('img')[+parts[1]] || slot.wrap;
+      }
+    }
     var sec = d.querySelector('.kobo-frames[data-fr-idx="' + parts[0] + '"]');
     if (!sec) return null;
     return sec.querySelectorAll('img')[+parts[1]] || sec;
@@ -1617,6 +1874,12 @@ function koboUnitTarget(unit){
     return {el: els[ex.idx || 0] || null};
   }
   if (key === 'news' || key === 'faq' || key === 'link'){
+    /* news with a native section: the unit's target is the sample's
+       own section, never the injected one */
+    if (key === 'news' && cfg && cfg.newsSel){
+      var nsec2 = q(cfg.newsSel);
+      if (nsec2) return {el: nsec2};
+    }
     var id = key === 'news' ? 'extraNews' : (key === 'faq' ? 'extraFaq' : 'extraLink');
     var sec2 = d.getElementById(id);
     if (sec2) return {el: sec2};
@@ -1748,7 +2011,7 @@ function framePosLabel(fr){
   if (i <= 0) return 'ページの先頭';
   var prev = blockOrder[i - 1];
   if (typeof prev === 'string') return (BLOCK_LABELS[prev] || '') + 'の後';
-  return '追加の写真枠 ' + (framesData.indexOf(prev) + 1) + 'の後';
+  return frameTitle(prev) + 'の後';
 }
 /* image a fresh added frame shows in the preview (first sample photo),
    so the form-side thumbnail can show the same picture */
@@ -1764,61 +2027,81 @@ function buildFrames(){
   var box = document.getElementById('frameRows');
   if (!box) return;
   var lm = document.getElementById('frameLimit');
-  if (lm) lm.style.display = framesData.length >= FRAME_MAX ? 'block' : 'none';
+  if (lm) lm.style.display = addedFrameCount() >= FRAME_MAX ? 'block' : 'none';
   box.innerHTML = '';
   framesData.forEach(function(fr, fi){
     var div = document.createElement('div');
     div.className = 'rowbox';
-    var html = '<div class="frhead"><span class="t">追加の写真枠 ' + (fi + 1) + '</span><span class="frtools">' +
+    var html = '<div class="frhead"><span class="t">' + frameTitle(fr) + '</span><span class="frtools">' +
       '<button type="button" data-fr-up="' + fi + '">↑ 上へ</button>' +
       '<button type="button" data-fr-dn="' + fi + '">↓ 下へ</button>' +
       '<button type="button" data-fr-del="' + fi + '">削除</button></span></div>';
-    html += '<label>枠の形（写真の枚数）</label><div class="acc"><button type="button" class="acc-bar" data-fr-bar="' + fi + '">' + fr.count + '枚 <span class="acc-arw">▾</span></button>' +
-      '<div class="acc-opts" data-fr-opts="' + fi + '" style="display:none">' +
-      [1, 2, 3, 4].map(function(n){ return '<button type="button" data-fr-opt="' + fi + '-' + n + '"' + (fr.count === n ? ' class="sel"' : '') + '>' + n + '枚</button>'; }).join('') + '</div></div>';
+    /* photo count is a stepper, not a pull-down: one tap adds or
+       removes a photo at the end of the frame (2026-12-26) */
+    html += '<label>写真の枚数</label><div class="frstep">' +
+      '<button type="button" class="frstep-btn" data-fr-minus="' + fi + '"' + (fr.count <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<span class="frstep-n">' + fr.count + '枚</span>' +
+      '<button type="button" class="frstep-btn" data-fr-plus="' + fi + '"' + (fr.count >= 4 ? ' disabled' : '') + '>＋</button></div>';
+    /* the form-side thumbnails use the same layout as the preview
+       (1 = one large, 2 = two across, 3 = three across, 4 = 2x2),
+       so the panel and the preview show the same shape (2026-12-26) */
+    var cols = fr.count === 1 ? '1fr' : (fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr');
+    html += '<div class="frgrid" style="grid-template-columns:' + cols + '">';
     for (var si = 0; si < fr.count; si++){
-      var frThumbSrc = fr.urls[si] || frameFallbackSrc();
-      html += '<label>' + (si + 1) + '枚目</label>' +
+      /* urls[si] === '' means the slot was explicitly cleared by the
+         per-photo delete: show 写真なし, not the sample fallback */
+      var frThumbSrc = fr.urls[si] === '' ? '' : (fr.urls[si] || frameFallbackSrc());
+      html += '<div class="frcell"><label>' + (si + 1) + '枚目</label>' +
         '<div class="photowidget"><span class="photothumb" data-fr-thumb="' + fi + '-' + si + '">' + (frThumbSrc ? '<img src="' + frThumbSrc + '" alt="">' : '写真なし') + '</span>' +
-        '<span class="photochange"><button type="button" class="galbtn" data-fr-change="' + fi + '-' + si + '">変更</button>' +
-        '<span class="photochoices" data-fr-choices="' + fi + '-' + si + '">' +
-        '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">自分の画像を選ぶ</button>' +
+        '<span class="photochange" data-fr-change="' + fi + '-' + si + '">' +
+        '<button type="button" class="galbtn" data-fr-own="' + fi + '-' + si + '">ファイルから選ぶ</button>' +
         '<button type="button" class="galbtn" data-fr-gal="' + fi + '-' + si + '">ギャラリーから選ぶ</button>' +
-        '</span></span></div>' +
-        '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '">' +
-        '<div class="galpanel" data-fr-galpanel="' + fi + '-' + si + '" style="display:none"></div>';
+        '<button type="button" class="galbtn frpdel" data-fr-pdel="' + fi + '-' + si + '">削除</button></span></div>' +
+        '<input type="file" class="photofile-hidden" accept="image/*" data-fr-file="' + fi + '-' + si + '"></div>';
+    }
+    html += '</div>';
+    for (var sj = 0; sj < fr.count; sj++){
+      html += '<div class="galpanel" data-fr-galpanel="' + fi + '-' + sj + '" style="display:none"></div>';
     }
     html += '<p class="hint">置く場所：' + framePosLabel(fr) + '（上下のボタンで動かせます）</p>';
     div.innerHTML = html;
     box.appendChild(div);
   });
-  box.querySelectorAll('[data-fr-bar]').forEach(function(bar){
-    bar.addEventListener('click', function(){
-      var opts = box.querySelector('[data-fr-opts="' + bar.getAttribute('data-fr-bar') + '"]');
-      if (opts) opts.style.display = opts.style.display === 'none' ? 'block' : 'none';
+  box.querySelectorAll('[data-fr-minus]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fr = framesData[+btn.getAttribute('data-fr-minus')];
+      if (fr) setFrameCount(fr, fr.count - 1);
     });
   });
-  box.querySelectorAll('[data-fr-opt]').forEach(function(btn){
+  box.querySelectorAll('[data-fr-plus]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var parts = btn.getAttribute('data-fr-opt').split('-');
-      var fr = framesData[+parts[0]], n = +parts[1];
-      while (fr.files.length > n){ var u = fr.urls.pop(); if (u) URL.revokeObjectURL(u); fr.files.pop(); }
-      while (fr.files.length < n){ fr.files.push(null); fr.urls.push(null); }
-      fr.count = n;
+      var fr = framesData[+btn.getAttribute('data-fr-plus')];
+      if (fr) setFrameCount(fr, fr.count + 1);
+    });
+  });
+  box.querySelectorAll('[data-fr-pdel]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-fr-pdel').split('-');
+      var fr = framesData[+parts[0]], si = +parts[1];
+      if (!fr) return;
+      if (fr.urls[si]) URL.revokeObjectURL(fr.urls[si]);
+      if (fr.count > 1){
+        /* remove just this photo; the ones behind it shift forward */
+        fr.files.splice(si, 1);
+        fr.urls.splice(si, 1);
+        fr.count -= 1;
+      } else {
+        /* last photo in the frame: clear the photo, keep the frame.
+           '' marks the slot as explicitly cleared (not the fallback) */
+        fr.files[si] = null;
+        fr.urls[si] = '';
+      }
       buildFrames(); apply();
-    });
-  });
-  box.querySelectorAll('[data-fr-change]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var ch = box.querySelector('[data-fr-choices="' + btn.getAttribute('data-fr-change') + '"]');
-      if (ch) ch.classList.toggle('open');
     });
   });
   box.querySelectorAll('[data-fr-own]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-fr-own');
-      var ch = box.querySelector('[data-fr-choices="' + key + '"]');
-      if (ch) ch.classList.remove('open');
       var inp = box.querySelector('[data-fr-file="' + key + '"]');
       if (inp) inp.click();
     });
@@ -1842,8 +2125,6 @@ function buildFrames(){
           if (inp){ try { var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch(e){} }
           var th = box.querySelector('[data-fr-thumb="' + key + '"]');
           if (th) th.innerHTML = '<img src="' + fr.urls[si] + '" alt="">';
-          var ch2 = box.querySelector('[data-fr-choices="' + key + '"]');
-          if (ch2) ch2.classList.remove('open');
           panel.style.display = 'none';
           apply();
         });
@@ -1898,6 +2179,10 @@ var focusGuardUntil = 0;
 function focusFrameInPreview(fr){
   var d = doc(); if (!d) return;
   var sec = d.querySelector('.kobo-frames[data-fr-idx="' + framesData.indexOf(fr) + '"]');
+  if (!sec && fr.builtin){
+    var slot = heroSlot(d);
+    if (slot && slot.wrap.style.display !== 'none') sec = slot.wrap;
+  }
   if (!sec) return;
   focusGuardUntil = Date.now() + 1000;
   var w = pv.contentWindow;
@@ -1914,6 +2199,10 @@ function revealExtraSection(u){
   var d = doc(); if (!d) return;
   var id = u === 'news' ? 'extraNews' : (u === 'faq' ? 'extraFaq' : (u === 'link' ? 'extraLink' : null));
   var sec = id ? d.getElementById(id) : null;
+  /* news with a native section is revealed in its own place */
+  if (!sec && u === 'news' && typeof CFG !== 'undefined' && CFG.newsSel){
+    try { sec = qHost(d, CFG.newsSel) || d.querySelector(CFG.newsSel); } catch(e){}
+  }
   if (!sec) sec = d.getElementById('extraNews') || d.getElementById('extraFaq') || d.getElementById('extraLink');
   if (!sec) return;
   var w = pv.contentWindow;
@@ -1927,6 +2216,17 @@ function revealExtraSection(u){
 }
 function renderFrames(d){
   d.querySelectorAll('.kobo-frames').forEach(function(e){ e.remove(); });
+  var slot = heroSlot(d);
+  var bi = framesData.indexOf(builtinFrame);
+  var heroPos = blockOrder.indexOf('hero');
+  var builtinHome = bi >= 0 && (heroPos < 0 || blockOrder.indexOf(builtinFrame) < heroPos);
+  if (slot && bi >= 0 && !builtinHome){ /* unified gen-A: no builtin frame
+       (builtinFrame is null), so the sample photo slot is left to
+       the fs-photo/fs-hero widgets, as before */
+    /* builtin frame deleted, or moved past the hero block: the
+       sample's own photo slot stays hidden (no shutter state) */
+    slot.wrap.style.display = 'none';
+  }
   if (!framesData.length) return;
   var listPair = CFG.follow.filter(function(p){ return p[0] === 'fs-list'; })[0];
   var anchors = {
@@ -1937,11 +2237,15 @@ function renderFrames(d){
     extra: d.getElementById('extraNews') || d.getElementById('extraFaq') || d.getElementById('extraLink') || d.getElementById('extraSec')
   };
   var firstImg = d.querySelector('img');
-  var fallbackSrc = firstImg ? firstImg.getAttribute('src') : '';
+  var fallbackSrc = firstImg ? (firstImg.getAttribute('src') || '') : '';
   var listSec = anchors.list;
   blockOrder.forEach(function(tok){
     if (typeof tok === 'string') return;
     var fr = tok;
+    if (fr.builtin && builtinHome && slot){
+      renderBuiltinIntoHero(slot, fr);
+      return;
+    }
     var sec = d.createElement('section');
     sec.className = (listSec ? listSec.className : '') + ' kobo-frames';
     sec.setAttribute('data-fr-idx', framesData.indexOf(fr));
@@ -1949,7 +2253,8 @@ function renderFrames(d){
     var cols = fr.count === 1 ? '1fr' : (fr.count === 3 ? '1fr 1fr 1fr' : '1fr 1fr');
     var html = '<div style="display:grid;grid-template-columns:' + cols + ';gap:10px">';
     for (var si = 0; si < fr.count; si++){
-      html += '<img data-koboframe="1" src="' + (fr.urls[si] || fallbackSrc) + '" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block" alt="">';
+      if (fr.urls[si] === '') html += '<div style="width:100%;aspect-ratio:3/2;background:#e9e6df"></div>';
+      else html += '<img data-koboframe="1" src="' + (fr.urls[si] || fallbackSrc) + '" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block" alt="">';
     }
     sec.innerHTML = html + '</div>';
     /* small persistent number tag matching the form-side frame number,
@@ -1957,7 +2262,7 @@ function renderFrames(d){
        still be identified after it is moved (2026-11-22). */
     var tag = d.createElement('span');
     tag.className = 'kobo-fr-tag';
-    tag.textContent = '写真枠' + (framesData.indexOf(fr) + 1);
+    tag.textContent = fr.builtin ? '写真' : '写真枠' + frameAddedNum(fr);
     tag.style.cssText = 'position:absolute;top:8px;left:8px;z-index:6;background:rgba(20,18,14,.72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 9px;border-radius:999px;pointer-events:none';
     sec.appendChild(tag);
     var ti = blockOrder.indexOf(fr), anchor = null;
@@ -1992,17 +2297,25 @@ function buildSummary(){
   var items = [];
   items.push(['色パターン', CFG.patNames[curPattern]]);
   if (shadeDelta !== 0) items.push(['色の濃さ', shadeDelta > 0 ? ('うすく ' + (shadeDelta / 8) + '段階') : ('濃く ' + (-shadeDelta / 8) + '段階')]);
+  INDIV_ROLES.forEach(function(role){
+    if (!indivColor[role] && indivShade[role] === 0) return;
+    var steps = Math.round(Math.abs(indivShade[role]) / 8);
+    var base = indivColor[role] || indivBaseCache[role] || '';
+    var v = base.toUpperCase();
+    if (indivShade[role] > 0) v += '（うすく ' + steps + ' 段階）';
+    else if (indivShade[role] < 0) v += '（濃く ' + steps + ' 段階）';
+    items.push([INDIV_LABELS[role] + '（個別調整）', v]);
+  });
   if (on('t-name')) items.push(['お店の名前', val('f-name')]);
   if (on('t-catch')) items.push(['キャッチコピー', val('f-catch')]);
   if (CFG.leadSel && on('t-lead')) items.push(['紹介文', val('f-lead')]);
   if (CFG.factsSel && on('t-facts')) items.push(['特徴の一行', val('f-facts')]);
-  if (on('t-tel')) items.push(['電話番号', val('f-tel')]);
+  if (on('t-tel') && val('f-tel')) items.push(['電話番号', val('f-tel')]);
   if (CFG.listNoteSel && on('t-listnote')) items.push([CFG.listLegend + 'の説明', val('f-listnote')]);
   if (on('t-items')) listData.forEach(function(r, i){
     items.push([CFG.listLegend + ' ' + (i + 1), FIELD_KEYS.map(function(k){ return r[k]; }).filter(function(x){ return x; }).join('／')]);
   });
   if (CFG.subSel) items.push([CFG.subLabel, on('t-sub') ? '入れる' : '入れない']);
-  if (CFG.subSel && on('t-sub') && CFG.subTexts) CFG.subTexts.forEach(function(st){ items.push([CFG.subLabel + '／' + st.label, st.value === undefined ? st.init : st.value]); });
   if (CFG.infoTextSel){ if (on('t-infotext')) items.push(['案内', val('f-infotext')]); }
   else CFG.infoLabels.forEach(function(lb, i){
     if (on('t-info' + i)) items.push([lb, val('f-info' + i)]);
@@ -2012,25 +2325,23 @@ function buildSummary(){
   if (on('t-link')) items.push(['リンク', val('f-linkT') + '（' + val('f-linkU') + '）']);
   framesData.forEach(function(fr, fi){
     var sel = fr.files.filter(function(f){ return f; }).length;
-    items.push(['追加の写真枠 ' + (fi + 1), fr.count + '枚の枠（' + framePosLabel(fr) + '）／写真 ' + sel + '枚選択']);
+    items.push([frameTitle(fr), fr.count + '枚の枠（' + framePosLabel(fr) + '）／写真 ' + sel + '枚選択']);
   });
   (CFG.extras || []).forEach(function(ex, j){
     if (on('t-x' + j)) items.push([CFG.extrasLabels[j], val('f-x' + j)]);
   });
-  items.push(['写真', on('t-photo') ? (photoInput && photoInput.files[0] ? '選択済み' : '見本のまま') : '入れない']);
   return items;
 }
 function collectPhotoRecs(){
   var recs = [];
-  if (on('t-photo') && photoInput && photoInput.files && photoInput.files[0]){
-    var f = photoInput.files[0];
-    recs.push({key: receiptNum + '|0', num: receiptNum, slot: '写真', name: f.name, type: f.type, blob: f});
-  }
   framesData.forEach(function(fr, fi){
     fr.files.forEach(function(f, si){
       if (!f) return;
+      var slot = fr.builtin
+        ? (fr.count > 1 ? '写真（' + (si + 1) + '枚目）' : '写真')
+        : '追加の写真枠' + frameAddedNum(fr) + '（' + (si + 1) + '枚目）';
       recs.push({key: receiptNum + '|f' + fi + '-' + si, num: receiptNum,
-        slot: '追加の写真枠' + (fi + 1) + '（' + (si + 1) + '枚目）', name: f.name, type: f.type, blob: f});
+        slot: slot, name: f.name, type: f.type, blob: f});
     });
   });
   return recs;
@@ -2160,10 +2471,10 @@ function termsCheck(){
 termsBox.addEventListener('scroll', termsCheck);
 function payReady(){
   var mailOk = /.+@.+\..+/.test(val('f-custMail'));
-  var ok = agreeCheck.checked && !!val('f-custName') && mailOk && domainFirstOk();
+  var ok = agreeCheck.checked && mailOk && domainFirstOk();
   consultBtn.disabled = !ok;
   var ce = document.getElementById('custErr');
-  if (ce) ce.style.display = (agreeCheck.checked && (!val('f-custName') || !mailOk)) ? 'block' : 'none';
+  if (ce) ce.style.display = (agreeCheck.checked && !mailOk) ? 'block' : 'none';
 }
 agreeCheck.addEventListener('change', payReady);
 document.getElementById('f-custName').addEventListener('input', payReady);
@@ -2369,7 +2680,7 @@ document.getElementById('retrySendBtn').addEventListener('click', function(){
 document.getElementById('orderForm').addEventListener('submit', function(e){
   e.preventDefault();
   var err = document.getElementById('err');
-  if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
+  if (on('t-name') && !val('f-name')){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
   summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
@@ -2407,11 +2718,19 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
 
   function textNodes(d){
     var out = [], walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), node;
+    /* workshop-injected UI is not shop text and is never collected:
+       the injected bars/spacer themselves, and the colour bar's
+       guidance line, which sits as the element right before
+       #koboColorBar (outside the bar) but is part of the same
+       injected UI block (2026-12-26) */
+    var bar = d.getElementById('koboColorBar');
+    var barGuide = bar ? bar.previousElementSibling : null;
     while (node = walker.nextNode()){
       var t = node.textContent.trim();
       if (!t) continue;
       var el = node.parentElement;
-      if (!el || el.closest('#koboColorBar,#koboDecide,script,style')) continue;
+      if (!el || el.closest('#koboColorBar,#koboDecide,#pvSpacer,script,style')) continue;
+      if (barGuide && (el === barGuide || barGuide.contains(el))) continue;
       out.push({node: node, t: t, el: el});
     }
     return out;
@@ -2451,6 +2770,24 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     /* texts: re-find by current/previous value + occurrence */
     var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
+      /* tel: button: the field holds only the words; the number is
+         composed from the 電話番号 field every time (2026-12-26) */
+      if (ex.telBtn){
+        var telInp = document.getElementById('f-tel');
+        /* the number is optional now: an emptied field stays empty
+           instead of falling back to the sample's number (2026-12-26) */
+        var numNow = telInp ? telInp.value.trim() : ex.telNum;
+        var wv = ex.input.value.replace(/\s+/g, ' ').trim();
+        var composed = (wv && numNow) ? wv + ' ' + numNow : (numNow || wv);
+        var aEl = (ex.telEl && ex.telEl.isConnected) ? ex.telEl : null;
+        if (!aEl && ex.telOcc >= 0){
+          var tas = d.querySelectorAll('a[href^="tel:"]');
+          aEl = tas[Math.min(ex.telOcc, tas.length - 1)] || null;
+          if (aEl) ex.telEl = aEl;
+        }
+        if (aEl){ aEl.textContent = composed; ex.prev = composed; }
+        return;
+      }
       /* restore-to-init is written back as well (audit fix) */
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
       var target = cands[Math.min(ex.occ, cands.length - 1)];
@@ -2468,7 +2805,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (!im) return;
       im.style.display = ei.deleted ? 'none' : ''; var fig = im.closest('figure.kobo-extra-photo'); if (fig) fig.style.display = ei.deleted ? 'none' : '';
       im.src = ei.url || ei.orig;
-      if (ei.thumb && !ei.url) ei.thumb.src = ei.orig;
+      renderExThumb(ei);
     });
   }
 
@@ -2514,6 +2851,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (CFG.subSel){
         try { var subEls = d.querySelectorAll(CFG.subSel); var subEl0 = subEls[CFG.subIdx || 0]; if (subEl0) ownedEls.push(subEl0); } catch(e){}
       }
+      /* the sample's own news section is owned by the fs-news
+         fields: its heading and body are edited there, so they
+         are not collected as free-floating texts (2026-12-26) */
+      if (CFG.newsSel){
+        try { var newsEl0 = d.querySelector(CFG.newsSel); if (newsEl0) ownedEls.push(newsEl0); } catch(e){}
+      }
     })();
     /* rows outside the rendered container are static text: only the
        container's own rows are owned by the list renderer (audit fix) */
@@ -2555,6 +2898,18 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       occCount[t] = (occCount[t] || 0) + 1;
       var occ = occCount[t] - 1;
       if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
+      /* the info table's row labels (th) are fixed labels, not
+         editable text: no rename field is created for them, so
+         店の案内 offers only its heading and its values (2026-12-26) */
+      if (CFG.infoSecSel){
+        var thHit = null;
+        try { thHit = item.el.closest('th'); } catch(e){}
+        if (thHit){
+          var thInInfo = false;
+          try { thInInfo = !!thHit.closest(CFG.infoSecSel); } catch(e){}
+          if (thInInfo) return;
+        }
+      }
       var idx = -1;
       for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
       var owned = ownedEls.some(function(e){ return e === item.el || e.contains(item.el); });
@@ -2566,20 +2921,60 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
       })) return;
 
+      /* a tel: button carries the shop's number, which the 電話番号
+         field owns: its field edits only the words, and the number
+         shown always follows 電話番号 (unified field, 2026-12-26) */
+      var fieldText = t, telBtnNum = null, telEl = null, telOcc = -1;
+      if (item.el.tagName === 'A' && (item.el.getAttribute('href') || '').indexOf('tel:') === 0){
+        var mNum = t.match(/[0-9][0-9\-]{5,}/);
+        if (mNum){
+          var wp = (t.slice(0, mNum.index) + t.slice(mNum.index + mNum[0].length)).replace(/\s+/g, ' ').trim();
+          if (!wp) return; /* number-only button: follows 電話番号 alone */
+          fieldText = wp; telBtnNum = mNum[0]; telEl = item.el;
+          var telAnchors = d.querySelectorAll('a[href^="tel:"]');
+          for (var tai = 0; tai < telAnchors.length; tai++){ if (telAnchors[tai] === item.el){ telOcc = tai; break; } }
+        }
+      }
       var tag = item.el.tagName;
       var kind = /^H[1-4]$/.test(tag) ? '見出し' : (tag === 'TH' ? '項目名' : (tag === 'A' ? 'ボタンの文字' : '文字'));
-      var label = kind + '「' + (t.length > 14 ? t.slice(0, 14) + '…' : t) + '」';
-      var fs = fieldsetFor(item.el) || otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
+      var label = kind + '「' + (fieldText.length > 14 ? fieldText.slice(0, 14) + '…' : fieldText) + '」';
+      var fs = fieldsetFor(item.el), placeTop = false;
+      if (!fs){
+        var place = precedingFieldset(d, item.el);
+        if (place){ fs = place.fs; placeTop = place.atTop; }
+      }
+      if (!fs) fs = otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
       if (!fs) return;
       var div = document.createElement('div');
       div.className = 'rowbox';
-      var long = t.length > 28;
+      var long = fieldText.length > 28;
       div.innerHTML = '<label>' + escHtml(label) + '</label>' + (long
-        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(t) + '</textarea>'
-        : '<input type="text" data-kobo-extra-text value="' + escHtml(t) + '">');
-      fs.appendChild(div);
+        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(fieldText) + '</textarea>'
+        : '<input type="text" data-kobo-extra-text value="' + escHtml(fieldText) + '">');
+      if (telBtnNum){
+        var tnote = document.createElement('p');
+        tnote.style.cssText = 'margin:6px 0 0;font-size:12px;color:#666;line-height:1.5';
+        tnote.textContent = 'タップすると電話がかけられます。番号は「電話番号」の欄と共通で、ここでは言葉だけ変えます';
+        div.appendChild(tnote);
+      }
+      if (placeTop){
+        /* the text sits above the first section in the preview:
+           its field leads that section's fieldset */
+        var firstAny = fs.querySelector('.unit, .rowbox');
+        if (firstAny) fs.insertBefore(div, firstAny);
+        else fs.appendChild(div);
+      } else if (fs.id === 'fs-info' && kind === '見出し'){
+        /* the info section's heading leads its fieldset, matching
+           the preview's order: heading first, then the values */
+        var firstUnit = fs.querySelector('.unit');
+        if (firstUnit) fs.insertBefore(div, firstUnit);
+        else fs.appendChild(div);
+      } else {
+        fs.appendChild(div);
+      }
       var input = div.querySelector('[data-kobo-extra-text]');
       var ex = {init: t, prev: t, occ: occ, label: label, input: input};
+      if (telBtnNum){ ex.telBtn = true; ex.telNum = telBtnNum; ex.telEl = telEl; ex.telOcc = telOcc; }
       extraTexts.push(ex);
       input.addEventListener('input', applyExtras);
     });
@@ -2594,29 +2989,66 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (!fs) return;
       var div = document.createElement('div');
       div.className = 'rowbox';
+      /* same widget as the photo-frame cells (2026-12-26): thumbnail +
+         ファイルから選ぶ／ギャラリーから選ぶ shown from the start, plus a
+         削除 that empties the photo (the row stays and shows 写真なし)
+         instead of the old dim-the-row 削除する／戻す toggle */
       div.innerHTML = '<label>写真' + (i + 1) + '</label>' +
-        '<div style="display:flex;align-items:center;gap:10px">' +
-        '<img alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">変更</button>' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">ギャラリーから選ぶ</button>' +
-        '<button type="button" class="addbtn" style="width:auto;padding:8px 18px">この写真を削除する</button>' +
-        '<input type="file" accept="image/*" style="display:none"></div>';
+        '<div class="photowidget"><span class="photothumb" data-ex-thumb="' + i + '"></span>' +
+        '<span class="photochange">' +
+        '<button type="button" class="galbtn" data-ex-own="' + i + '">ファイルから選ぶ</button>' +
+        '<button type="button" class="galbtn" data-ex-gal="' + i + '">ギャラリーから選ぶ</button>' +
+        '<button type="button" class="galbtn frpdel" data-ex-pdel="' + i + '">削除</button></span></div>' +
+        '<input type="file" class="photofile-hidden" accept="image/*" data-ex-file="' + i + '">' +
+        '<div class="galpanel" data-ex-galpanel="' + i + '" style="display:none"></div>';
       fs.appendChild(div);
-      var thumb = div.querySelector('img');
-      thumb.src = im.src;
-      var fileInp = div.querySelector('input[type=file]');
-      var ei = {idx: i, orig: im.src, url: null, file: null, thumb: thumb};
+      var ei = {idx: i, orig: im.src, url: null, file: null, deleted: false,
+                thumbEl: div.querySelector('[data-ex-thumb]'), _thumbKey: null};
       extraImgs.push(ei);
-      var btns = div.querySelectorAll('button');
-      btns[0].addEventListener('click', function(){ try{ var w=pv.contentWindow; w.scrollTo({top:Math.max(0,im.getBoundingClientRect().top+w.scrollY-8),behavior:'smooth'}); }catch(e){} fileInp.click(); });
-      if (btns[1]) btns[1].addEventListener('click', function(){ openGalleryPanel(null, function(item){ fetch(item.src).then(function(r){return r.blob();}).then(function(bl){ if(ei.url) URL.revokeObjectURL(ei.url); ei.file = new File([bl],'gallery.jpg',{type:bl.type||'image/jpeg'}); ei.url = URL.createObjectURL(bl); ei.deleted=false; thumb.src = ei.url; applyExtras(); }); }); });
-      if (btns[2]) btns[2].addEventListener('click', function(){ ei.deleted = !ei.deleted; btns[2].textContent = ei.deleted ? '戻す' : 'この写真を削除する'; div.style.opacity = ei.deleted ? '0.45' : ''; applyExtras(); });
+      renderExThumb(ei);
+      var fileInp = div.querySelector('[data-ex-file]');
+      div.querySelector('[data-ex-own]').addEventListener('click', function(){
+        fileInp.click();
+      });
+      div.querySelector('[data-ex-gal]').addEventListener('click', function(){
+        var panel = div.querySelector('[data-ex-galpanel]');
+        if (!panel) return;
+        if (panel.style.display !== 'none'){ panel.style.display = 'none'; return; }
+        panel.style.display = 'flex';
+        openGalleryPanel(panel, function(item){
+          fetch(item.src).then(function(r){ return r.blob(); }).then(function(blob){
+            var f = new File([blob], 'gallery.jpg', { type: blob.type || 'image/jpeg' });
+            if (ei.url) URL.revokeObjectURL(ei.url);
+            ei.file = f;
+            ei.url = URL.createObjectURL(f);
+            ei.deleted = false;
+            try { var dt = new DataTransfer(); dt.items.add(f); fileInp.files = dt.files; } catch(e){}
+            renderExThumb(ei);
+            panel.style.display = 'none';
+            applyExtras();
+          });
+        });
+      });
+      div.querySelector('[data-ex-pdel]').addEventListener('click', function(){
+        /* same as clearing the only photo of a frame: the photo is
+           emptied (not shown in the preview, not sent) and the row
+           shows 写真なし; choosing a photo again restores it */
+        if (ei.url) URL.revokeObjectURL(ei.url);
+        ei.file = null;
+        ei.url = null;
+        ei.deleted = true;
+        fileInp.value = '';
+        renderExThumb(ei);
+        applyExtras();
+      });
       fileInp.addEventListener('change', function(){
         var f = fileInp.files && fileInp.files[0];
         if (!f) return;
+        if (ei.url) URL.revokeObjectURL(ei.url);
         ei.file = f;
         ei.url = URL.createObjectURL(f);
-        thumb.src = ei.url;
+        ei.deleted = false;
+        renderExThumb(ei);
         applyExtras();
       });
     });
@@ -2667,25 +3099,256 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         return recs;
       };
     }
+    sortTextPanelByPreview();
     applyExtras();
   }
 
   pv.addEventListener('load', function(){ setTimeout(build, 0); });
   var d0 = previewDoc();
   if (d0 && d0.readyState === 'complete' && d0.body && d0.body.children.length) setTimeout(build, 0);
+var anchorCache = null;
+function precedingFieldset(d, el){
+    var anchors = sectionAnchors(d);
+    if (!anchors.length) return null;
+    var chosen = null;
+    anchors.forEach(function(a){
+      if (a.el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) chosen = a;
+    });
+    if (chosen) return {fs: chosen.fs, atTop: false};
+    return {fs: anchors[0].fs, atTop: true};
+  }
+function sectionAnchors(d){
+    if (anchorCache) return anchorCache;
+    var follow = (typeof CFG !== 'undefined' && CFG.follow) || [];
+    var list = [];
+    follow.forEach(function(pair){
+      var fsId = pair[0], sel = pair[1];
+      if (fsId === 'fs-frames' || fsId === 'fs-photo' || fsId === 'fs-news' || fsId === 'fs-faq' || fsId === 'fs-link') return;
+      var fs = document.getElementById(fsId);
+      if (!fs) return;
+      var el = null;
+      try { el = sel.indexOf('#extra') === 0 ? d.querySelector(sel) : (typeof qHost === 'function' ? (qHost(d, sel) || d.querySelector(sel)) : d.querySelector(sel)); } catch(e){}
+      if (el) list.push({fs: fs, el: el});
+    });
+    list.sort(function(a, b){
+      var pos = a.el.compareDocumentPosition(b.el);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+    anchorCache = list;
+    return list;
+  }
+function sortTextPanelByPreview(){
+    if (typeof koboUnitTarget !== 'function' || typeof koboPosKey !== 'function' ||
+        typeof koboSortByPreview !== 'function') return;
+    var panel = document.querySelector('[data-panel="text"]');
+    if (!panel) return;
+    panel.querySelectorAll(':scope > fieldset').forEach(function(fs){
+      var kids = Array.prototype.slice.call(fs.children).filter(function(c){
+        return c.classList && (c.classList.contains('unit') || c.classList.contains('rowbox'));
+      });
+      if (kids.length < 2) return;
+      var sorted = koboSortByPreview(kids, function(k){
+        if (k.classList.contains('rowbox')){
+          var inp = k.querySelector('[data-kobo-extra-text]');
+          if (!inp || typeof window.__koboExtraTarget !== 'function') return null;
+          var el = window.__koboExtraTarget(inp);
+          if (!el) return null;
+          var r = el.getBoundingClientRect();
+          if (!r.width && !r.height) return null;
+          var w = pv.contentWindow; if (!w) return null;
+          return {top: r.top + w.scrollY, left: r.left};
+        }
+        return koboPosKey(koboUnitTarget(k));
+      });
+      var phs = kids.map(function(k){
+        var ph = document.createComment('kobo-slot');
+        fs.replaceChild(ph, k);
+        return ph;
+      });
+      sorted.forEach(function(k, i){ fs.replaceChild(k, phs[i]); });
+    });
+  }
+function renderExThumb(ei){
+    if (!ei.thumbEl) return;
+    var key = ei.deleted ? '' : (ei.url || ei.orig || '');
+    if (ei._thumbKey === key) return;
+    ei._thumbKey = key;
+    if (!key){ ei.thumbEl.textContent = '写真なし'; return; }
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = key;
+    ei.thumbEl.innerHTML = '';
+    ei.thumbEl.appendChild(img);
+  }
+window.__koboExtraTarget = function(input){
+    var ex = null;
+    for (var i = 0; i < extraTexts.length; i++){
+      if (extraTexts[i].input === input){ ex = extraTexts[i]; break; }
+    }
+    if (!ex) return null;
+    var d = previewDoc(); if (!d || !d.body) return null;
+    var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
+    var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
+    var target = cands[Math.min(ex.occ, cands.length - 1)];
+    if (!target) return null;
+    /* the caption element itself is the target: promoting to the whole
+       figure put the preview one photo-height above the field being
+       edited, which reads as a misalignment (user report 2026-12-26) */
+    return target.node.parentElement;
+  };
 })();
 </script>
 <script>
-/* koboLeftFocus: choosing a left item moves the preview to it */
-document.addEventListener('focusin', function(e){
-  var el = e.target; if (!el.closest || !el.closest('#orderForm')) return;
-  var unit = el.closest('.unit, .rowbox, fieldset'); if (!unit) return;
-  var fs = el.closest('fieldset'); if (!fs) return;
-  var pair = (typeof SECTION_MAP !== 'undefined') ? SECTION_MAP.filter(function(p){ return p[0] === fs.id; })[0] : null;
-  if (!pair) return;
-  try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
-    var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
-});
+/* koboLeftFocus (the older section-level focus scroll) removed
+   2026-12-26: it fired on the same tap as the field-level alignment
+   below, so the preview first jumped to the section top and then
+   dropped to the field — the momentary shift the user felt. Only
+   the field-level alignment (koboFollowFocus) stays. */
+</script>
+<script>
+/* koboFollowFocus (2026-12-26 trial): focusing a form field scrolls
+   the preview to the very element that field writes and flashes it
+   for a moment, so the left field and the right preview stay in
+   step. Resolution order: auto-collected text fields (same matching
+   as applyExtras), repeatable list/faq rows (same index as the
+   rendered row), well-known single fields (CFG selectors), then the
+   unit mapping koboUnitTarget. Fields with no identifiable target
+   are left to the section follow above; only the preview iframe
+   scrolls, never the page or the form panel. */
+(function(){
+  var hlEl = null, hlTimer = null;
+  function highlight(d, el){
+    if (!d.getElementById('koboFollowStyle')){
+      var st = d.createElement('style');
+      st.id = 'koboFollowStyle';
+      st.textContent = '.kobo-follow-hl{outline:3px solid #ff8c1a !important;outline-offset:2px !important;}';
+      (d.head || d.documentElement).appendChild(st);
+    }
+    if (hlEl && hlEl !== el) hlEl.classList.remove('kobo-follow-hl');
+    if (hlTimer) clearTimeout(hlTimer);
+    el.classList.add('kobo-follow-hl');
+    hlEl = el;
+    hlTimer = setTimeout(function(){
+      if (hlEl) hlEl.classList.remove('kobo-follow-hl');
+      hlEl = null; hlTimer = null;
+    }, 1400);
+  }
+  function q(d, sel){
+    if (!sel) return null;
+    try { return (typeof qHost === 'function' ? qHost(d, sel) : null) || d.querySelector(sel); } catch(e){ return null; }
+  }
+  function listTarget(input){
+    var d = doc(); if (!d || !d.body) return null;
+    var box = input.closest ? input.closest('#itemRows, #faqRows') : null;
+    if (!box) return null;
+    var i = +(input.getAttribute('data-i') || 0);
+    if (box.id === 'itemRows'){
+      var conts = [];
+      try { conts = d.querySelectorAll(CFG.containerSel); } catch(e){}
+      var cont = conts[CFG.containerIdx || 0]; if (!cont) return null;
+      var rows = Array.prototype.slice.call(cont.querySelectorAll(CFG.rowSel)).filter(function(r){
+        return !r.closest('thead') && !r.closest('#extraNews,#extraFaq,#extraLink,#extraSec');
+      });
+      var row = rows[i]; if (!row) return null;
+      var fd = null;
+      (CFG.fields || []).forEach(function(f){ if (f.k === input.getAttribute('data-k')) fd = f; });
+      if (fd && fd.sel){ var fe = row.querySelector(fd.sel); if (fe) return fe; }
+      return row;
+    }
+    var holder = d.getElementById('extraFaqRows');
+    if (!holder) return null;
+    return holder.children[i] || null;
+  }
+  var ID_SEL = { 'f-name': 'nameSel', 'f-catch': 'catchSel', 'f-lead': 'leadSel',
+                 'f-facts': 'factsSel', 'f-listnote': 'listNoteSel', 'f-infotext': 'infoTextSel' };
+  function resolveTarget(el){
+    var target = null;
+    if (typeof window.__koboExtraTarget === 'function') target = window.__koboExtraTarget(el);
+    if (!target) target = listTarget(el);
+    if (!target && el.id && ID_SEL[el.id]){
+      var d0 = doc();
+      if (d0) target = q(d0, CFG[ID_SEL[el.id]]);
+    }
+    if (!target && (el.id === 'f-newsT' || el.id === 'f-newsB')){
+      /* line-level follow for the news unit: the heading field goes to
+         the section's heading, the body field to its paragraph, not to
+         the whole section top (user instruction 2026-12-26: check line
+         by line, not section by section — on a phone the body line sat
+         84px below the section top and could hide under the keyboard) */
+      var d2 = doc();
+      var nsec = d2 && CFG.newsSel ? q(d2, CFG.newsSel) : null;
+      if (nsec){
+        target = el.id === 'f-newsT'
+          ? nsec.querySelector('h1,h2,h3,h4')
+          : nsec.querySelector('p');
+      }
+    }
+    if (!target){
+      var unit = el.closest('.unit');
+      if (unit && typeof koboUnitTarget === 'function'){
+        var t = koboUnitTarget(unit);
+        if (t && t.el) target = t.el;
+      }
+    }
+    return target;
+  }
+  /* the section follow uses the same resolver, so while a field is
+     being edited the preview can stay on that field's own element
+     instead of being pulled back to the section top (2026-12-26) */
+  window.__koboFocusTarget = resolveTarget;
+  /* settle correction (2026-12-26): on a phone, tapping a field
+     opens the keyboard a moment later and the browser scrolls the
+     page to keep the field visible. The preview column is sticky,
+     so it stays pinned while the field moves up — the preview then
+     looks as if it dropped for a moment, and it stays off by that
+     amount. Once the view has settled (timer, or the visual
+     viewport resize the keyboard causes), re-align once, instantly,
+     if the pair has drifted. No drift, no movement. If the user
+     scrolls the preview by hand in the meantime, leave it alone. */
+  var settleTimer = null, settleVvTimer = null, settleEl = null, pvTouched = false;
+  try {
+    pv.addEventListener('touchstart', function(){ pvTouched = true; }, {passive: true});
+    pv.addEventListener('wheel', function(){ pvTouched = true; }, {passive: true});
+  } catch (e) {}
+  function settleCheck(){
+    settleTimer = null;
+    var el = settleEl;
+    if (!el || pvTouched || document.activeElement !== el) return;
+    var t = resolveTarget(el);
+    if (!t || typeof koboScrollPreviewTo !== 'function') return;
+    var drift = Math.round(pv.getBoundingClientRect().top + t.getBoundingClientRect().top - el.getBoundingClientRect().top);
+    if (Math.abs(drift) > 6) koboScrollPreviewTo(t, el, true);
+  }
+  document.addEventListener('focusin', function(e){
+    var el = e.target;
+    if (!el || !el.closest || !el.closest('#orderForm')) return;
+    if (el.tagName !== 'TEXTAREA' &&
+        !(el.tagName === 'INPUT' && /^(text|email|tel|url|number|search|)$/.test(el.type || ''))) return;
+    var target = resolveTarget(el);
+    if (!target) return;
+    if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target, el);
+    var d = doc();
+    if (d) highlight(d, target);
+    settleEl = el; pvTouched = false;
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleCheck, 700);
+    if (window.visualViewport){
+      if (settleVvTimer) clearTimeout(settleVvTimer);
+      var onVv = function(){
+        if (settleEl !== el) { window.visualViewport.removeEventListener('resize', onVv); return; }
+        if (settleVvTimer) clearTimeout(settleVvTimer);
+        settleVvTimer = setTimeout(function(){
+          window.visualViewport.removeEventListener('resize', onVv);
+          settleCheck();
+        }, 250);
+      };
+      window.visualViewport.addEventListener('resize', onVv);
+      setTimeout(function(){ window.visualViewport.removeEventListener('resize', onVv); }, 3000);
+    }
+  });
+})();
 </script>
 <!-- omakase-route (2026-12-19): ?mode=omakase の時だけ、冒頭の案内と進め方・ボタンをお任せ用に切り替える。通常表示は変更しない -->
 <style>
