@@ -1639,10 +1639,12 @@ function followCheck(){
     else if (bestSel) previewScrollTo(bestSel);
   }
 }
-window.addEventListener('scroll', function(){
-  if (followTimer) return;
-  followTimer = setTimeout(function(){ followTimer = null; followCheck(); }, 120);
-}, {passive: true});
+/* continuous scroll follow removed (user decision 2026-12-26):
+   scrolling the left panel no longer moves the preview at all.
+   Only the tap/focus alignment stays — when a field is tapped, its
+   own preview element comes beside it once. The scroll-linked
+   follow kept fighting the tap alignment and made the preview
+   shift a second time, which felt wrong. */
 
 pv.addEventListener('load', function(){
   /* the preview scrolls freely on its own: keep its scroll gestures
@@ -3216,16 +3218,11 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
 })();
 </script>
 <script>
-/* koboLeftFocus: choosing a left item moves the preview to it */
-document.addEventListener('focusin', function(e){
-  var el = e.target; if (!el.closest || !el.closest('#orderForm')) return;
-  var unit = el.closest('.unit, .rowbox, fieldset'); if (!unit) return;
-  var fs = el.closest('fieldset'); if (!fs) return;
-  var pair = (typeof SECTION_MAP !== 'undefined') ? SECTION_MAP.filter(function(p){ return p[0] === fs.id; })[0] : null;
-  if (!pair) return;
-  try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
-    var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
-});
+/* koboLeftFocus (the older section-level focus scroll) removed
+   2026-12-26: it fired on the same tap as the field-level alignment
+   below, so the preview first jumped to the section top and then
+   dropped to the field — the momentary shift the user felt. Only
+   the field-level alignment (koboFollowFocus) stays. */
 </script>
 <script>
 /* koboFollowFocus (2026-12-26 trial): focusing a form field scrolls
