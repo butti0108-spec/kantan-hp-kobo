@@ -2910,9 +2910,10 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
     var target = cands[Math.min(ex.occ, cands.length - 1)];
     if (!target) return null;
-    var el = target.node.parentElement;
-    if (el && el.tagName === 'FIGCAPTION' && el.parentElement) el = el.parentElement;
-    return el;
+    /* the caption element itself is the target: promoting to the whole
+       figure put the preview one photo-height above the field being
+       edited, which reads as a misalignment (user report 2026-12-26) */
+    return target.node.parentElement;
   };
 
   var buildTries = 0;
