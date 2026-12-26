@@ -3291,6 +3291,20 @@ document.addEventListener('focusin', function(e){
       var d0 = doc();
       if (d0) target = q(d0, CFG[ID_SEL[el.id]]);
     }
+    if (!target && (el.id === 'f-newsT' || el.id === 'f-newsB')){
+      /* line-level follow for the news unit: the heading field goes to
+         the section's heading, the body field to its paragraph, not to
+         the whole section top (user instruction 2026-12-26: check line
+         by line, not section by section — on a phone the body line sat
+         84px below the section top and could hide under the keyboard) */
+      var d2 = doc();
+      var nsec = d2 && CFG.newsSel ? q(d2, CFG.newsSel) : null;
+      if (nsec){
+        target = el.id === 'f-newsT'
+          ? nsec.querySelector('h1,h2,h3,h4')
+          : nsec.querySelector('p');
+      }
+    }
     if (!target){
       var unit = el.closest('.unit');
       if (unit && typeof koboUnitTarget === 'function'){
