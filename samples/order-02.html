@@ -1647,12 +1647,20 @@ function koboPhotoEl(inputId){
   }
   return im;
 }
-function koboScrollPreviewTo(el){
+function koboScrollPreviewTo(el, srcEl){
   if (!el || !pv.contentWindow) return;
   focusGuardUntil = Date.now() + 1200;
   var w = pv.contentWindow;
   var y = el.getBoundingClientRect().top + w.scrollY;
-  w.scrollTo({top: Math.max(0, y - 8), behavior: 'smooth'});
+  var off = 8;
+  if (srcEl && srcEl.getBoundingClientRect){
+    /* align the preview element with the height of the field being
+       edited, so the field and its preview sit side by side at the
+       same height instead of the preview jumping to the very top
+       (2026-12-26) */
+    off = Math.max(0, Math.round(srcEl.getBoundingClientRect().top - pv.getBoundingClientRect().top));
+  }
+  w.scrollTo({top: Math.max(0, y - off), behavior: 'smooth'});
 }
 function koboWidgetTarget(wrap){
   var d = doc(); if (!d || !wrap) return null;
@@ -1684,13 +1692,13 @@ document.addEventListener('click', function(ev){
     return;
   }
   var wrap2 = ev.target.closest ? ev.target.closest('.photowidget') : null;
-  if (wrap2){ koboScrollPreviewTo(koboWidgetTarget(wrap2)); return; }
+  if (wrap2){ koboScrollPreviewTo(koboWidgetTarget(wrap2), wrap2); return; }
   var row = ev.target.closest ? ev.target.closest('#frameRows .rowbox') : null;
   if (row){
     var rows = Array.prototype.slice.call(document.querySelectorAll('#frameRows .rowbox'));
     var d = doc();
     var sec = d ? d.querySelector('.kobo-frames[data-fr-idx="' + rows.indexOf(row) + '"]') : null;
-    koboScrollPreviewTo(sec);
+    koboScrollPreviewTo(sec, row);
   }
 });
 function koboUnitTarget(unit){
@@ -3260,7 +3268,7 @@ document.addEventListener('focusin', function(e){
       }
     }
     if (!target) return;
-    if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target);
+    if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target, el);
     var d = doc();
     if (d) highlight(d, target);
   });
