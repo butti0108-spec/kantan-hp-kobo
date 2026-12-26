@@ -2680,6 +2680,27 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     });
   }
 
+  /* focus follow (2026-12-26 trial): resolve the preview element an
+     auto-collected text field writes to, re-finding its text node
+     with the same prev/init + occurrence matching applyExtras uses.
+     The caption of a photo resolves to the whole figure, so the
+     preview can show the photo itself, not only its caption line. */
+  window.__koboExtraTarget = function(input){
+    var ex = null;
+    for (var i = 0; i < extraTexts.length; i++){
+      if (extraTexts[i].input === input){ ex = extraTexts[i]; break; }
+    }
+    if (!ex) return null;
+    var d = previewDoc(); if (!d || !d.body) return null;
+    var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
+    var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
+    var target = cands[Math.min(ex.occ, cands.length - 1)];
+    if (!target) return null;
+    var el = target.node.parentElement;
+    if (el && el.tagName === 'FIGCAPTION' && el.parentElement) el = el.parentElement;
+    return el;
+  };
+
   var buildTries = 0;
   function build(){
     var d = previewDoc();
@@ -2763,6 +2784,18 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       occCount[t] = (occCount[t] || 0) + 1;
       var occ = occCount[t] - 1;
       if (/^[→↓←↑✓・…—\-–]+$/.test(t)) return;
+      /* the info table's row labels (th) are fixed labels, not
+         editable text: no rename field is created for them, so
+         店の案内 offers only its heading and its values (2026-12-26) */
+      if (CFG.infoSecSel){
+        var thHit = null;
+        try { thHit = item.el.closest('th'); } catch(e){}
+        if (thHit){
+          var thInInfo = false;
+          try { thInInfo = !!thHit.closest(CFG.infoSecSel); } catch(e){}
+          if (thInInfo) return;
+        }
+      }
       var idx = -1;
       for (var i = 0; i < vals.length; i++){ if (vals[i].trim() === t){ idx = i; break; } }
       var owned = ownedEls.some(function(e){ return e === item.el || e.contains(item.el); });
@@ -2785,7 +2818,15 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       div.innerHTML = '<label>' + escHtml(label) + '</label>' + (long
         ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(t) + '</textarea>'
         : '<input type="text" data-kobo-extra-text value="' + escHtml(t) + '">');
-      fs.appendChild(div);
+      if (fs.id === 'fs-info' && kind === '見出し'){
+        /* the info section's heading leads its fieldset, matching
+           the preview's order: heading first, then the values */
+        var firstUnit = fs.querySelector('.unit');
+        if (firstUnit) fs.insertBefore(div, firstUnit);
+        else fs.appendChild(div);
+      } else {
+        fs.appendChild(div);
+      }
       var input = div.querySelector('[data-kobo-extra-text]');
       var ex = {init: t, prev: t, occ: occ, label: label, input: input};
       extraTexts.push(ex);
@@ -2931,6 +2972,88 @@ document.addEventListener('focusin', function(e){
   try{ var d = doc(); var t = d && d.querySelector(pair[1]); if (!t) return;
     var w = pv.contentWindow; w.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + w.scrollY - 8), behavior:'smooth'}); }catch(err){}
 });
+</script>
+<script>
+/* koboFollowFocus (2026-12-26 trial): focusing a form field scrolls
+   the preview to the very element that field writes and flashes it
+   for a moment, so the left field and the right preview stay in
+   step. Resolution order: auto-collected text fields (same matching
+   as applyExtras), repeatable list/faq rows (same index as the
+   rendered row), well-known single fields (CFG selectors), then the
+   unit mapping koboUnitTarget. Fields with no identifiable target
+   are left to the section follow above; only the preview iframe
+   scrolls, never the page or the form panel. */
+(function(){
+  var hlEl = null, hlTimer = null;
+  function highlight(d, el){
+    if (!d.getElementById('koboFollowStyle')){
+      var st = d.createElement('style');
+      st.id = 'koboFollowStyle';
+      st.textContent = '.kobo-follow-hl{outline:3px solid #ff8c1a !important;outline-offset:2px !important;}';
+      (d.head || d.documentElement).appendChild(st);
+    }
+    if (hlEl && hlEl !== el) hlEl.classList.remove('kobo-follow-hl');
+    if (hlTimer) clearTimeout(hlTimer);
+    el.classList.add('kobo-follow-hl');
+    hlEl = el;
+    hlTimer = setTimeout(function(){
+      if (hlEl) hlEl.classList.remove('kobo-follow-hl');
+      hlEl = null; hlTimer = null;
+    }, 1400);
+  }
+  function q(d, sel){
+    if (!sel) return null;
+    try { return (typeof qHost === 'function' ? qHost(d, sel) : null) || d.querySelector(sel); } catch(e){ return null; }
+  }
+  function listTarget(input){
+    var d = doc(); if (!d || !d.body) return null;
+    var box = input.closest ? input.closest('#itemRows, #faqRows') : null;
+    if (!box) return null;
+    var i = +(input.getAttribute('data-i') || 0);
+    if (box.id === 'itemRows'){
+      var conts = [];
+      try { conts = d.querySelectorAll(CFG.containerSel); } catch(e){}
+      var cont = conts[CFG.containerIdx || 0]; if (!cont) return null;
+      var rows = Array.prototype.slice.call(cont.querySelectorAll(CFG.rowSel)).filter(function(r){
+        return !r.closest('thead') && !r.closest('#extraNews,#extraFaq,#extraLink,#extraSec');
+      });
+      var row = rows[i]; if (!row) return null;
+      var fd = null;
+      (CFG.fields || []).forEach(function(f){ if (f.k === input.getAttribute('data-k')) fd = f; });
+      if (fd && fd.sel){ var fe = row.querySelector(fd.sel); if (fe) return fe; }
+      return row;
+    }
+    var holder = d.getElementById('extraFaqRows');
+    if (!holder) return null;
+    return holder.children[i] || null;
+  }
+  var ID_SEL = { 'f-name': 'nameSel', 'f-catch': 'catchSel', 'f-lead': 'leadSel',
+                 'f-facts': 'factsSel', 'f-listnote': 'listNoteSel', 'f-infotext': 'infoTextSel' };
+  document.addEventListener('focusin', function(e){
+    var el = e.target;
+    if (!el || !el.closest || !el.closest('#orderForm')) return;
+    if (el.tagName !== 'TEXTAREA' &&
+        !(el.tagName === 'INPUT' && /^(text|email|tel|url|number|search|)$/.test(el.type || ''))) return;
+    var target = null;
+    if (typeof window.__koboExtraTarget === 'function') target = window.__koboExtraTarget(el);
+    if (!target) target = listTarget(el);
+    if (!target && el.id && ID_SEL[el.id]){
+      var d0 = doc();
+      if (d0) target = q(d0, CFG[ID_SEL[el.id]]);
+    }
+    if (!target){
+      var unit = el.closest('.unit');
+      if (unit && typeof koboUnitTarget === 'function'){
+        var t = koboUnitTarget(unit);
+        if (t && t.el) target = t.el;
+      }
+    }
+    if (!target) return;
+    if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target);
+    var d = doc();
+    if (d) highlight(d, target);
+  });
+})();
 </script>
 <!-- omakase-route (2026-12-19): ?mode=omakase の時だけ、冒頭の案内と進め方・ボタンをお任せ用に切り替える。通常表示は変更しない -->
 <style>
