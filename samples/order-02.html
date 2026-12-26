@@ -46,6 +46,7 @@ input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radiu
 textarea{resize:vertical}
 input[type=file]{font-size:13.5px}
 .hint{font-size:12px;color:var(--ink-dim)}
+ul.hint{margin:6px 0 10px;padding-left:1.3em;line-height:1.8}
 .rowbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin-top:10px}
 .rowbox label{display:block;font-size:13px;font-weight:700;margin:8px 0 4px}
 .rowbox .del{margin-top:8px;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#b3261e}
@@ -241,8 +242,12 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
   <fieldset id="fs-frames">
     <legend>写真枠</legend>
-    <p class="hint">写真は、最初からある写真も含めて、全部が写真枠です（1つの枠に写真は1〜4枚、追加できる写真枠は7個まで）。下の追加ボタンで枠を足し、写真を選んで、上下のボタンで好きな位置へ動かせます。枠を足しても、今ある文章の順番はそのまま変わりません。</p>
-    <p class="hint">写真を選ばない枠は、見本の写真のままです。写真の切り取りや位置の調整は、工房では行いません。プレビューで見えている通りの形で、そのまま公開されます。枠からはみ出したり切れたりしていないかプレビューで確かめて、枠にきれいに収まるよう整えた写真をお選びください。</p>
+    <ul class="hint">
+      <li>写真の枠は7個まで足せます（1つの枠に写真は1〜4枚）</li>
+      <li>上下のボタンで位置を動かせます</li>
+      <li>写真を選ばない枠は、見本の写真のままです</li>
+      <li>切り取りや位置の調整はしません。枠にきれいに収まる写真を選んでください</li>
+    </ul>
     <div id="frameRows"></div>
     <button type="button" class="addbtn" id="addFrame">＋ 写真の枠を追加する</button>
     <p class="err" id="frameLimit" style="display:none">写真枠は7個までなので、これ以上は追加できません。</p>
@@ -295,8 +300,8 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-news">
     <legend>お知らせ</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">お知らせ</span><label class="switch"><input type="checkbox" id="t-news"><span class="track"></span></label></div>
-      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">詳しくはお電話でお問い合わせください。</textarea></div></div>
+      <div class="unit-head" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="t-news" checked><span class="track"></span></label></div>
+      <div class="unit-body" id="w-news"><div class="rowbox" style="margin-top:4px"><label>お知らせの見出し</label><input type="text" id="f-newsT" value="お知らせ"><label>お知らせの本文</label><textarea id="f-newsB" rows="2">季節に合わせたヘアケアのご提案もしています。気になることがあれば、施術の前にお気軽にお声がけください。</textarea></div></div>
       <div class="shutter" id="s-news">この項目は使いません</div>
     </div>
   </fieldset>
@@ -304,7 +309,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-faq">
     <legend>よくある質問</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">よくある質問</span><label class="switch"><input type="checkbox" id="t-faq"><span class="track"></span></label></div>
+      <div class="unit-head" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="t-faq"><span class="track"></span></label></div>
       <div class="unit-body" id="w-faq">
         <div id="faqRows"></div>
         <button type="button" class="addbtn" id="addFaq">＋ 質問を追加する</button>
@@ -316,7 +321,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
   <fieldset id="fs-link">
     <legend>リンク</legend>
     <div class="unit">
-      <div class="unit-head"><span class="nm">リンク</span><label class="switch"><input type="checkbox" id="t-link"><span class="track"></span></label></div>
+      <div class="unit-head" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="t-link"><span class="track"></span></label></div>
       <div class="unit-body" id="w-link"><div class="rowbox" style="margin-top:4px"><label>リンクの文字</label><input type="text" id="f-linkT" value="Instagramはこちら"><label>リンク先のアドレス</label><input type="text" id="f-linkU" value="https://www.instagram.com/"></div></div>
       <div class="shutter" id="s-link">この項目は使いません</div>
     </div>
@@ -487,7 +492,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
 <script>
 var pvSnap = {};
-var CFG = {"nameSel": ".hero .name", "catchSel": "h1", "leadSel": null, "factsSel": ".facts", "initName": "LUEUR", "initCatch": "一人ずつ、静かな席で\n切る美容室です。", "initLead": "", "containerSel": "section.menu", "containerIdx": 0, "rowSel": ".menu-row", "groupSel": null, "fields": [{"k": "n", "sel": "h3", "kind": "t"}, {"k": "d", "sel": "p", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "infoTextSel": null, "listNoteSel": ".menu .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--sage-deep"], "deep": ["--sage"], "bg2": ["--paper-2"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "shiro": "ホワイト", "amber": "アンバー"}, "fixes": [], "accentVar": "--sage-deep", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-list", "section.menu"], ["fs-news", "#extraNews"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "メニュー", "heroSel": "header.hero", "footerLines": [{"i": 1, "tpl": "{A0}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "営業", "席"], "sample": "02-salon-lueur.html", "subLabel": ""};
+var CFG = {"nameSel": ".hero .name", "catchSel": "h1", "leadSel": null, "factsSel": ".facts", "initName": "LUEUR", "initCatch": "一人ずつ、静かな席で\n切る美容室です。", "initLead": "", "containerSel": "section.menu", "containerIdx": 0, "rowSel": ".menu-row", "groupSel": null, "fields": [{"k": "n", "sel": "h3", "kind": "t"}, {"k": "d", "sel": "p", "kind": "t"}, {"k": "p", "sel": ".price", "kind": "t"}], "infoSecSel": "section.info", "newsSel": "section.notice", "infoTextSel": null, "listNoteSel": ".menu .note", "subSel": null, "subIdx": 0, "roles": {"bg": ["--paper"], "ink": ["--ink"], "dim": ["--ink-dim"], "line": ["--line"], "accent": ["--sage-deep"], "deep": ["--sage"], "bg2": ["--paper-2"]}, "patterns": {"orig": null, "ai": {"bg": "#1c2b4d", "ink": "#e9ecf2", "dim": "#a3aec4", "line": "#35466a", "accent": "#bfc9d8", "deep": "#93a1b5", "bg2": "#26365c", "band": "#131f38", "accentbg": "#51648c"}, "midori": {"bg": "#1d4030", "ink": "#ecf0e2", "dim": "#a7b8a2", "line": "#33523f", "accent": "#c8a45c", "deep": "#bb9753", "bg2": "#26503c", "band": "#132a1f", "accentbg": "#7d5f27"}, "enji": {"bg": "#472228", "ink": "#f2e7dd", "dim": "#c2a49b", "line": "#5f343b", "accent": "#d9a45c", "deep": "#ba8a48", "bg2": "#55292f", "band": "#33161b", "accentbg": "#9c6a30"}, "shiro": {"bg": "#f8f6f1", "ink": "#26241f", "dim": "#75705f", "line": "#ddd6c4", "accent": "#0052B5", "deep": "#003d87", "bg2": "#efeade", "band": "#003d87", "accentbg": "#0052B5"}, "amber": {"bg": "#3a2a12", "ink": "#f5ead2", "dim": "#c9b18a", "line": "#57431f", "accent": "#e0a83c", "deep": "#c98f2b", "bg2": "#4a3718", "band": "#2a1e0c", "accentbg": "#8a6414"}}, "patNames": {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "shiro": "ホワイト", "amber": "アンバー"}, "fixes": [], "accentVar": "--sage-deep", "follow": [["fs-frames", ".kobo-frames"], ["fs-hero", "header.hero"], ["fs-list", "section.menu"], ["fs-news", "section.notice"], ["fs-faq", "#extraFaq"], ["fs-link", "#extraLink"], ["fs-info", "section.info"]], "listLegend": "メニュー", "heroSel": "header.hero", "footerLines": [{"i": 1, "tpl": "{A0}"}], "extras": [], "extrasInit": [], "extrasLabels": [], "badgeSel": null, "absorbSel": null, "leadJoin": false, "infoLabels": ["場所", "営業", "席"], "sample": "02-salon-lueur.html", "subLabel": ""};
 var listData = [{"n": "カット", "d": "シャンプーと、家での乾かし方の相談まで。", "p": "6,600円"}, {"n": "カラー", "d": "白髪を隠すのではなく、生かす色も提案します。", "p": "9,900円"}, {"n": "ヘッドスパ", "d": "40分、頭皮からほぐします。カットと一緒でも、単独でも。", "p": "5,500円"}];
 /* photo-frame state must exist before the first apply() call below */
 var framesData = [];
@@ -1399,7 +1404,22 @@ function apply(){
     if (xInfoSec && xInfoSec.parentNode) xInfoSec.parentNode.insertBefore(s, xInfoSec);
     return s;
   }
-  if (on('t-news')){
+  /* news: when the sample carries its own news section (CFG.newsSel),
+     the unit edits that section in place - its heading, its body and
+     the show/hide toggle all act on the sample's own section, which
+     keeps its place right after the hero, and no #extraNews is
+     injected. Only a sample without a native section falls back to
+     the injected one (2026-12-26, user instruction). */
+  var nativeNews = CFG.newsSel ? qHost(d, CFG.newsSel) : null;
+  if (nativeNews){
+    nativeNews.style.display = on('t-news') ? '' : 'none';
+    if (on('t-news')){
+      var nHead = nativeNews.querySelector('h1, h2, h3, h4');
+      if (nHead) nHead.textContent = val('f-newsT');
+      var nBody = nativeNews.querySelector('p');
+      if (nBody) nBody.textContent = val('f-newsB');
+    }
+  } else if (on('t-news')){
     addExtraSec('extraNews', proseCls,
       extraHead(xInfoSec, xListSec, val('f-newsT')) + '<p>' + esc(val('f-newsB')) + '</p>');
   }
@@ -1511,29 +1531,39 @@ document.getElementById('tabPc').addEventListener('click', function(){
 });
 window.addEventListener('resize', layoutPreview);
 
-/* spacer at the end of the preview document, so any section can be
-   scrolled to the very top of the preview frame (preview copy only).
-   It carries a back-to-top button so the space reads as intentional;
-   the button returns BOTH the preview and the form to the top
-   (scroll positions only - entered content is never touched). */
+/* spacer at the end of the preview document (preview copy only).
+   It carries no button of its own: the sample's own back-to-top
+   button is the only one shown. Its height is only what the
+   section follow needs — just enough for the last follow section
+   to reach the top of the preview frame — so the page ends with
+   the footer instead of a long blank (2026-12-26). */
 function sizeSpacer(d){
   d = d || doc(); if (!d || !d.body) return;
   var sp = d.getElementById('pvSpacer');
   if (!sp){
     sp = d.createElement('div'); sp.id = 'pvSpacer';
-    sp.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;padding-top:34px;box-sizing:border-box';
-    var btn = d.createElement('button');
-    btn.id = 'pvTopBtn'; btn.type = 'button'; btn.textContent = '↑ 一番上に戻る';
-    btn.style.cssText = 'font-family:inherit;font-size:14px;letter-spacing:.18em;color:var(' + CFG.accentVar + ');background:transparent;border:1px solid var(' + CFG.accentVar + ');border-radius:999px;padding:11px 26px;cursor:pointer';
-    btn.addEventListener('click', function(){
-      pv.contentWindow.scrollTo({top: 0, behavior: 'smooth'});
-      window.scrollTo({top: 0, behavior: 'smooth'});
-      followCurrent = null;
-    });
-    sp.appendChild(btn);
+    sp.style.cssText = 'box-sizing:border-box';
     d.body.appendChild(sp);
   }
-  sp.style.height = Math.round(pv.clientHeight * 0.62) + 'px';
+  var oldBtn = sp.querySelector('#pvTopBtn');
+  if (oldBtn) oldBtn.remove();
+  var h = 0;
+  if (typeof SECTION_MAP !== 'undefined' && pv.contentWindow){
+    var lastTop = null;
+    SECTION_MAP.forEach(function(pair){
+      var el = null;
+      try { el = pair[1].indexOf('#extra') === 0 ? d.querySelector(pair[1]) : (qHost(d, pair[1]) || d.querySelector(pair[1])); } catch(e){}
+      if (el){
+        var t = el.getBoundingClientRect().top + pv.contentWindow.scrollY;
+        if (lastTop === null || t > lastTop) lastTop = t;
+      }
+    });
+    if (lastTop !== null){
+      var contentBottom = sp.getBoundingClientRect().top + pv.contentWindow.scrollY;
+      h = Math.max(0, Math.round(pv.clientHeight - (contentBottom - lastTop) - 2));
+    }
+  }
+  sp.style.height = h + 'px';
 }
 
 /* ---------- section follow: left scroll -> preview aligns its section to the top ---------- */
@@ -1542,22 +1572,50 @@ var followCurrent = null, followTimer = null;
 function previewScrollTo(sel){
   var d = pv.contentDocument; if (!d) return;
   var el = sel.indexOf('#extra') === 0 ? d.querySelector(sel) : qHost(d, sel); if (!el) return;
+  /* a switched-off native section (e.g. the sample's own news
+     section while its toggle is off) has no box to align to:
+     stay put instead of jumping to the top of the preview */
+  if (!el.getClientRects().length) return;
+  previewScrollToEl(el);
+}
+function previewScrollToEl(el){
+  if (!el || !pv.contentWindow) return;
   var w = pv.contentWindow;
   var y = el.getBoundingClientRect().top + w.scrollY;
   w.scrollTo({top: Math.max(0, y - 2), behavior: 'smooth'});
 }
 function followCheck(){
   if (Date.now() < focusGuardUntil) return;
-  var cur = SECTION_MAP[0][0];
+  var bestTop = -Infinity, bestSel = null, bestEl = null, bestKey = null;
   SECTION_MAP.forEach(function(pair){
     var fs = document.getElementById(pair[0]);
-    if (fs && fs.getBoundingClientRect().top <= 90) cur = pair[0];
+    if (!fs || fs.offsetParent === null) return; /* hidden tab panel: no position */
+    var t = fs.getBoundingClientRect().top;
+    if (t <= 90 && t > bestTop){ bestTop = t; bestSel = pair[1]; bestEl = null; bestKey = pair[0]; }
   });
-  if (cur !== followCurrent){
-    followCurrent = cur;
-    for (var i = 0; i < SECTION_MAP.length; i++){
-      if (SECTION_MAP[i][0] === cur){ previewScrollTo(SECTION_MAP[i][1]); break; }
+  /* auto-collected text fields sit inside the section fieldsets,
+     but their preview elements can lie between sections (a notice
+     under the hero, a photo caption above the shop info): while
+     the left side scrolls through such a field, the preview must
+     follow to that element instead of stalling on the previous
+     section until the next fieldset arrives (2026-12-26) */
+  if (typeof window.__koboExtraTarget === 'function'){
+    var inps = document.querySelectorAll('[data-panel="text"] [data-kobo-extra-text]');
+    for (var i = 0; i < inps.length; i++){
+      var box = inps[i].closest ? inps[i].closest('.rowbox') : null;
+      if (!box || box.offsetParent === null) continue;
+      var t2 = box.getBoundingClientRect().top;
+      if (t2 <= 90 && t2 > bestTop){
+        var el2 = window.__koboExtraTarget(inps[i]);
+        if (el2){ bestTop = t2; bestSel = null; bestEl = el2; bestKey = inps[i]; }
+      }
     }
+  }
+  if (!bestKey){ bestKey = SECTION_MAP[0][0]; bestSel = SECTION_MAP[0][1]; bestEl = null; }
+  if (bestKey !== followCurrent){
+    followCurrent = bestKey;
+    if (bestEl) previewScrollToEl(bestEl);
+    else if (bestSel) previewScrollTo(bestSel);
   }
 }
 window.addEventListener('scroll', function(){
@@ -1705,6 +1763,12 @@ function koboUnitTarget(unit){
     return {el: els[ex.idx || 0] || null};
   }
   if (key === 'news' || key === 'faq' || key === 'link'){
+    /* news with a native section: the unit's target is the sample's
+       own section, never the injected one */
+    if (key === 'news' && cfg && cfg.newsSel){
+      var nsec2 = q(cfg.newsSel);
+      if (nsec2) return {el: nsec2};
+    }
     var id = key === 'news' ? 'extraNews' : (key === 'faq' ? 'extraFaq' : 'extraLink');
     var sec2 = d.getElementById(id);
     if (sec2) return {el: sec2};
@@ -2043,6 +2107,10 @@ function revealExtraSection(u){
   var d = doc(); if (!d) return;
   var id = u === 'news' ? 'extraNews' : (u === 'faq' ? 'extraFaq' : (u === 'link' ? 'extraLink' : null));
   var sec = id ? d.getElementById(id) : null;
+  /* news with a native section is revealed in its own place */
+  if (!sec && u === 'news' && typeof CFG !== 'undefined' && CFG.newsSel){
+    try { sec = qHost(d, CFG.newsSel) || d.querySelector(CFG.newsSel); } catch(e){}
+  }
   if (!sec) sec = d.getElementById('extraNews') || d.getElementById('extraFaq') || d.getElementById('extraLink');
   if (!sec) return;
   var w = pv.contentWindow;
@@ -2599,11 +2667,19 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
 
   function textNodes(d){
     var out = [], walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), node;
+    /* workshop-injected UI is not shop text and is never collected:
+       the injected bars/spacer themselves, and the colour bar's
+       guidance line, which sits as the element right before
+       #koboColorBar (outside the bar) but is part of the same
+       injected UI block (2026-12-26) */
+    var bar = d.getElementById('koboColorBar');
+    var barGuide = bar ? bar.previousElementSibling : null;
     while (node = walker.nextNode()){
       var t = node.textContent.trim();
       if (!t) continue;
       var el = node.parentElement;
-      if (!el || el.closest('#koboColorBar,#koboDecide,script,style')) continue;
+      if (!el || el.closest('#koboColorBar,#koboDecide,#pvSpacer,script,style')) continue;
+      if (barGuide && (el === barGuide || barGuide.contains(el))) continue;
       out.push({node: node, t: t, el: el});
     }
     return out;
@@ -2638,6 +2714,85 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     return fs;
   }
 
+  /* a text that belongs to no mapped section is placed in the
+     fieldset of the section that comes right before it in the
+     preview, so the left panel keeps the preview's order instead
+     of piling every stray text into one bucket at the very end.
+     A text above the first section goes to the top of the first
+     section's fieldset. Returns null when no section anchor
+     exists at all (the caller then falls back to the bucket). */
+  var anchorCache = null;
+  function sectionAnchors(d){
+    if (anchorCache) return anchorCache;
+    var follow = (typeof CFG !== 'undefined' && CFG.follow) || [];
+    var list = [];
+    follow.forEach(function(pair){
+      var fsId = pair[0], sel = pair[1];
+      if (fsId === 'fs-frames' || fsId === 'fs-photo' || fsId === 'fs-news' || fsId === 'fs-faq' || fsId === 'fs-link') return;
+      var fs = document.getElementById(fsId);
+      if (!fs) return;
+      var el = null;
+      try { el = sel.indexOf('#extra') === 0 ? d.querySelector(sel) : (typeof qHost === 'function' ? (qHost(d, sel) || d.querySelector(sel)) : d.querySelector(sel)); } catch(e){}
+      if (el) list.push({fs: fs, el: el});
+    });
+    list.sort(function(a, b){
+      var pos = a.el.compareDocumentPosition(b.el);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+    anchorCache = list;
+    return list;
+  }
+  function precedingFieldset(d, el){
+    var anchors = sectionAnchors(d);
+    if (!anchors.length) return null;
+    var chosen = null;
+    anchors.forEach(function(a){
+      if (a.el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) chosen = a;
+    });
+    if (chosen) return {fs: chosen.fs, atTop: false};
+    return {fs: anchors[0].fs, atTop: true};
+  }
+
+  /* after every field exists, order the fields inside each text
+     fieldset by where their preview elements actually appear, so
+     the left panel reads in the preview's order from top to
+     bottom (a section heading collected late, for example, goes
+     back above the rows it heads). Non-field children (legends,
+     hints, containers) keep their slots. */
+  function sortTextPanelByPreview(){
+    if (typeof koboUnitTarget !== 'function' || typeof koboPosKey !== 'function' ||
+        typeof koboSortByPreview !== 'function') return;
+    var panel = document.querySelector('[data-panel="text"]');
+    if (!panel) return;
+    panel.querySelectorAll(':scope > fieldset').forEach(function(fs){
+      var kids = Array.prototype.slice.call(fs.children).filter(function(c){
+        return c.classList && (c.classList.contains('unit') || c.classList.contains('rowbox'));
+      });
+      if (kids.length < 2) return;
+      var sorted = koboSortByPreview(kids, function(k){
+        if (k.classList.contains('rowbox')){
+          var inp = k.querySelector('[data-kobo-extra-text]');
+          if (!inp || typeof window.__koboExtraTarget !== 'function') return null;
+          var el = window.__koboExtraTarget(inp);
+          if (!el) return null;
+          var r = el.getBoundingClientRect();
+          if (!r.width && !r.height) return null;
+          var w = pv.contentWindow; if (!w) return null;
+          return {top: r.top + w.scrollY, left: r.left};
+        }
+        return koboPosKey(koboUnitTarget(k));
+      });
+      var phs = kids.map(function(k){
+        var ph = document.createComment('kobo-slot');
+        fs.replaceChild(ph, k);
+        return ph;
+      });
+      sorted.forEach(function(k, i){ fs.replaceChild(k, phs[i]); });
+    });
+  }
+
   /* form-side thumbnail of an extra photo, rendered from its state:
      the chosen photo, the sample photo, or 写真なし when deleted.
      Same rule as the photo-frame cells (2026-12-26). */
@@ -2659,6 +2814,22 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     /* texts: re-find by current/previous value + occurrence */
     var nodes = textNodes(d).filter(function(x){ return !x.el.closest('#extraNews,#extraFaq,#extraLink'); });
     extraTexts.forEach(function(ex){
+      /* tel: button: the field holds only the words; the number is
+         composed from the 電話番号 field every time (2026-12-26) */
+      if (ex.telBtn){
+        var telInp = document.getElementById('f-tel');
+        var numNow = (telInp && telInp.value.trim()) ? telInp.value.trim() : ex.telNum;
+        var wv = ex.input.value.replace(/\s+/g, ' ').trim();
+        var composed = wv ? wv + ' ' + numNow : numNow;
+        var aEl = (ex.telEl && ex.telEl.isConnected) ? ex.telEl : null;
+        if (!aEl && ex.telOcc >= 0){
+          var tas = d.querySelectorAll('a[href^="tel:"]');
+          aEl = tas[Math.min(ex.telOcc, tas.length - 1)] || null;
+          if (aEl) ex.telEl = aEl;
+        }
+        if (aEl){ aEl.textContent = composed; ex.prev = composed; }
+        return;
+      }
       /* restore-to-init is written back as well (audit fix) */
       var cands = nodes.filter(function(n){ return n.t === ex.prev || n.t === ex.init; });
       var target = cands[Math.min(ex.occ, cands.length - 1)];
@@ -2743,6 +2914,12 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       if (CFG.subSel){
         try { var subEls = d.querySelectorAll(CFG.subSel); var subEl0 = subEls[CFG.subIdx || 0]; if (subEl0) ownedEls.push(subEl0); } catch(e){}
       }
+      /* the sample's own news section is owned by the fs-news
+         fields: its heading and body are edited there, so they
+         are not collected as free-floating texts (2026-12-26) */
+      if (CFG.newsSel){
+        try { var newsEl0 = d.querySelector(CFG.newsSel); if (newsEl0) ownedEls.push(newsEl0); } catch(e){}
+      }
     })();
     /* rows outside the rendered container are static text: only the
        container's own rows are owned by the list renderer (audit fix) */
@@ -2807,18 +2984,49 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         return vals.some(function(v){ return v.trim() === p || v.indexOf(p) >= 0; });
       })) return;
 
+      /* a tel: button carries the shop's number, which the 電話番号
+         field owns: its field edits only the words, and the number
+         shown always follows 電話番号 (unified field, 2026-12-26) */
+      var fieldText = t, telBtnNum = null, telEl = null, telOcc = -1;
+      if (item.el.tagName === 'A' && (item.el.getAttribute('href') || '').indexOf('tel:') === 0){
+        var mNum = t.match(/[0-9][0-9\-]{5,}/);
+        if (mNum){
+          var wp = (t.slice(0, mNum.index) + t.slice(mNum.index + mNum[0].length)).replace(/\s+/g, ' ').trim();
+          if (!wp) return; /* number-only button: follows 電話番号 alone */
+          fieldText = wp; telBtnNum = mNum[0]; telEl = item.el;
+          var telAnchors = d.querySelectorAll('a[href^="tel:"]');
+          for (var tai = 0; tai < telAnchors.length; tai++){ if (telAnchors[tai] === item.el){ telOcc = tai; break; } }
+        }
+      }
       var tag = item.el.tagName;
       var kind = /^H[1-4]$/.test(tag) ? '見出し' : (tag === 'TH' ? '項目名' : (tag === 'A' ? 'ボタンの文字' : '文字'));
-      var label = kind + '「' + (t.length > 14 ? t.slice(0, 14) + '…' : t) + '」';
-      var fs = fieldsetFor(item.el) || otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
+      var label = kind + '「' + (fieldText.length > 14 ? fieldText.slice(0, 14) + '…' : fieldText) + '」';
+      var fs = fieldsetFor(item.el), placeTop = false;
+      if (!fs){
+        var place = precedingFieldset(d, item.el);
+        if (place){ fs = place.fs; placeTop = place.atTop; }
+      }
+      if (!fs) fs = otherFieldset('[data-panel="text"]', 'fs-other-text', 'その他の文字');
       if (!fs) return;
       var div = document.createElement('div');
       div.className = 'rowbox';
-      var long = t.length > 28;
+      var long = fieldText.length > 28;
       div.innerHTML = '<label>' + escHtml(label) + '</label>' + (long
-        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(t) + '</textarea>'
-        : '<input type="text" data-kobo-extra-text value="' + escHtml(t) + '">');
-      if (fs.id === 'fs-info' && kind === '見出し'){
+        ? '<textarea rows="3" data-kobo-extra-text>' + escHtml(fieldText) + '</textarea>'
+        : '<input type="text" data-kobo-extra-text value="' + escHtml(fieldText) + '">');
+      if (telBtnNum){
+        var tnote = document.createElement('p');
+        tnote.style.cssText = 'margin:6px 0 0;font-size:12px;color:#666;line-height:1.5';
+        tnote.textContent = 'タップすると電話がかけられます。番号は「電話番号」の欄と共通で、ここでは言葉だけ変えます';
+        div.appendChild(tnote);
+      }
+      if (placeTop){
+        /* the text sits above the first section in the preview:
+           its field leads that section's fieldset */
+        var firstAny = fs.querySelector('.unit, .rowbox');
+        if (firstAny) fs.insertBefore(div, firstAny);
+        else fs.appendChild(div);
+      } else if (fs.id === 'fs-info' && kind === '見出し'){
         /* the info section's heading leads its fieldset, matching
            the preview's order: heading first, then the values */
         var firstUnit = fs.querySelector('.unit');
@@ -2829,6 +3037,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
       }
       var input = div.querySelector('[data-kobo-extra-text]');
       var ex = {init: t, prev: t, occ: occ, label: label, input: input};
+      if (telBtnNum){ ex.telBtn = true; ex.telNum = telBtnNum; ex.telEl = telEl; ex.telOcc = telOcc; }
       extraTexts.push(ex);
       input.addEventListener('input', applyExtras);
     });
@@ -2953,6 +3162,7 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
         return recs;
       };
     }
+    sortTextPanelByPreview();
     applyExtras();
   }
 
