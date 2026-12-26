@@ -272,7 +272,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
 </script>
 <style>
 /* 2026-12-13 レスポンシブ修正：ヒーローのグリッド列が内容の最小幅で広がって画面をはみ出すため、列を縮小可能にする。480px以下では店名の文字も小さくする */
-.hero{grid-template-columns:minmax(0,1fr)}
+@media (min-width:761px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:480px){.hero-copy .name{font-size:48px}}
 </style>
 </body>
