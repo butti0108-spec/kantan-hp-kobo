@@ -1570,6 +1570,7 @@ function sizeSpacer(d){
 /* ---------- section follow: left scroll -> preview aligns its section to the top ---------- */
 var SECTION_MAP = CFG.follow;
 var followCurrent = null, followTimer = null;
+var followFieldEl = null, followFieldTop = 0;
 function previewScrollTo(sel){
   var d = pv.contentDocument; if (!d) return;
   var el = sel.indexOf('#extra') === 0 ? d.querySelector(sel) : qHost(d, sel); if (!el) return;
@@ -1587,7 +1588,26 @@ function previewScrollToEl(el){
 }
 function followCheck(){
   if (Date.now() < focusGuardUntil) return;
-  var bestTop = -Infinity, bestSel = null, bestEl = null, bestKey = null;
+  /* while a field is being edited, the preview stays on that field's
+     own element at the field's height: the section follow below must
+     not pull it back to the section top, which is what made the
+     lower fields of a deep section drift out of line (2026-12-26) */
+  var ae = document.activeElement;
+  if (ae && ae.closest && ae.closest('#orderForm') &&
+      (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && /^(text|email|tel|url|number|search|)$/.test(ae.type || ''))) &&
+      typeof window.__koboFocusTarget === 'function'){
+    var ft = window.__koboFocusTarget(ae);
+    if (ft){
+      var fTop = Math.round(ae.getBoundingClientRect().top);
+      if (followFieldEl !== ae || Math.abs(fTop - followFieldTop) > 40){
+        followFieldEl = ae; followFieldTop = fTop; followCurrent = ae;
+        koboScrollPreviewTo(ft, ae);
+      }
+      return;
+    }
+  }
+  followFieldEl = null;
+  var bestTop = -Infinity, bestSel = null, bestEl = null, bestKey = null, bestInput = null;
   SECTION_MAP.forEach(function(pair){
     var fs = document.getElementById(pair[0]);
     if (!fs || fs.offsetParent === null) return; /* hidden tab panel: no position */
@@ -1608,14 +1628,14 @@ function followCheck(){
       var t2 = box.getBoundingClientRect().top;
       if (t2 <= 90 && t2 > bestTop){
         var el2 = window.__koboExtraTarget(inps[i]);
-        if (el2){ bestTop = t2; bestSel = null; bestEl = el2; bestKey = inps[i]; }
+        if (el2){ bestTop = t2; bestSel = null; bestEl = el2; bestKey = inps[i]; bestInput = inps[i]; }
       }
     }
   }
   if (!bestKey){ bestKey = SECTION_MAP[0][0]; bestSel = SECTION_MAP[0][1]; bestEl = null; }
   if (bestKey !== followCurrent){
     followCurrent = bestKey;
-    if (bestEl) previewScrollToEl(bestEl);
+    if (bestEl) koboScrollPreviewTo(bestEl, bestInput);
     else if (bestSel) previewScrollTo(bestSel);
   }
 }
@@ -3248,11 +3268,7 @@ document.addEventListener('focusin', function(e){
   }
   var ID_SEL = { 'f-name': 'nameSel', 'f-catch': 'catchSel', 'f-lead': 'leadSel',
                  'f-facts': 'factsSel', 'f-listnote': 'listNoteSel', 'f-infotext': 'infoTextSel' };
-  document.addEventListener('focusin', function(e){
-    var el = e.target;
-    if (!el || !el.closest || !el.closest('#orderForm')) return;
-    if (el.tagName !== 'TEXTAREA' &&
-        !(el.tagName === 'INPUT' && /^(text|email|tel|url|number|search|)$/.test(el.type || ''))) return;
+  function resolveTarget(el){
     var target = null;
     if (typeof window.__koboExtraTarget === 'function') target = window.__koboExtraTarget(el);
     if (!target) target = listTarget(el);
@@ -3267,6 +3283,18 @@ document.addEventListener('focusin', function(e){
         if (t && t.el) target = t.el;
       }
     }
+    return target;
+  }
+  /* the section follow uses the same resolver, so while a field is
+     being edited the preview can stay on that field's own element
+     instead of being pulled back to the section top (2026-12-26) */
+  window.__koboFocusTarget = resolveTarget;
+  document.addEventListener('focusin', function(e){
+    var el = e.target;
+    if (!el || !el.closest || !el.closest('#orderForm')) return;
+    if (el.tagName !== 'TEXTAREA' &&
+        !(el.tagName === 'INPUT' && /^(text|email|tel|url|number|search|)$/.test(el.type || ''))) return;
+    var target = resolveTarget(el);
     if (!target) return;
     if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target, el);
     var d = doc();
