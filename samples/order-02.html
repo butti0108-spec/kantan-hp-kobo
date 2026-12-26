@@ -1681,7 +1681,7 @@ function koboPhotoEl(inputId){
   }
   return im;
 }
-function koboScrollPreviewTo(el, srcEl){
+function koboScrollPreviewTo(el, srcEl, instant){
   if (!el || !pv.contentWindow) return;
   focusGuardUntil = Date.now() + 1200;
   var w = pv.contentWindow;
@@ -1694,7 +1694,7 @@ function koboScrollPreviewTo(el, srcEl){
        (2026-12-26) */
     off = Math.max(0, Math.round(srcEl.getBoundingClientRect().top - pv.getBoundingClientRect().top));
   }
-  w.scrollTo({top: Math.max(0, y - off), behavior: 'smooth'});
+  w.scrollTo({top: Math.max(0, y - off), behavior: instant ? 'auto' : 'smooth'});
 }
 function koboWidgetTarget(wrap){
   var d = doc(); if (!d || !wrap) return null;
@@ -3315,6 +3315,29 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
      being edited the preview can stay on that field's own element
      instead of being pulled back to the section top (2026-12-26) */
   window.__koboFocusTarget = resolveTarget;
+  /* settle correction (2026-12-26): on a phone, tapping a field
+     opens the keyboard a moment later and the browser scrolls the
+     page to keep the field visible. The preview column is sticky,
+     so it stays pinned while the field moves up — the preview then
+     looks as if it dropped for a moment, and it stays off by that
+     amount. Once the view has settled (timer, or the visual
+     viewport resize the keyboard causes), re-align once, instantly,
+     if the pair has drifted. No drift, no movement. If the user
+     scrolls the preview by hand in the meantime, leave it alone. */
+  var settleTimer = null, settleVvTimer = null, settleEl = null, pvTouched = false;
+  try {
+    pv.addEventListener('touchstart', function(){ pvTouched = true; }, {passive: true});
+    pv.addEventListener('wheel', function(){ pvTouched = true; }, {passive: true});
+  } catch (e) {}
+  function settleCheck(){
+    settleTimer = null;
+    var el = settleEl;
+    if (!el || pvTouched || document.activeElement !== el) return;
+    var t = resolveTarget(el);
+    if (!t || typeof koboScrollPreviewTo !== 'function') return;
+    var drift = Math.round(pv.getBoundingClientRect().top + t.getBoundingClientRect().top - el.getBoundingClientRect().top);
+    if (Math.abs(drift) > 6) koboScrollPreviewTo(t, el, true);
+  }
   document.addEventListener('focusin', function(e){
     var el = e.target;
     if (!el || !el.closest || !el.closest('#orderForm')) return;
@@ -3325,6 +3348,22 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
     if (typeof koboScrollPreviewTo === 'function') koboScrollPreviewTo(target, el);
     var d = doc();
     if (d) highlight(d, target);
+    settleEl = el; pvTouched = false;
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleCheck, 700);
+    if (window.visualViewport){
+      if (settleVvTimer) clearTimeout(settleVvTimer);
+      var onVv = function(){
+        if (settleEl !== el) { window.visualViewport.removeEventListener('resize', onVv); return; }
+        if (settleVvTimer) clearTimeout(settleVvTimer);
+        settleVvTimer = setTimeout(function(){
+          window.visualViewport.removeEventListener('resize', onVv);
+          settleCheck();
+        }, 250);
+      };
+      window.visualViewport.addEventListener('resize', onVv);
+      setTimeout(function(){ window.visualViewport.removeEventListener('resize', onVv); }, 3000);
+    }
   });
 })();
 </script>
