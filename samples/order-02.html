@@ -274,7 +274,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
       <div class="shutter" id="s-facts">この項目は使いません</div>
     </div>
     <div class="unit">
-      <div class="unit-head"><span class="nm">電話番号 <span class="req">必須</span></span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
+      <div class="unit-head"><span class="nm">電話番号</span><label class="switch"><input type="checkbox" id="t-tel" checked><span class="track"></span></label></div>
       <div class="unit-body" id="w-tel"><input type="text" id="f-tel" value="03-0000-0000"></div>
       <div class="shutter" id="s-tel">この項目は使いません</div>
     </div>
@@ -350,7 +350,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 
   <div class="send">
     <button type="submit">入力内容を確定する</button>
-    <p class="err" id="err">『入れる』設定の名前と電話番号を入れてください。</p>
+    <p class="err" id="err">『入れる』設定のお店の名前を入れてください。</p>
     <p class="hint" style="margin-top:8px">確定すると確認画面が出ます。内容と規約を確認してから、入力内容を工房へ送ってご相談ください。お支払いは、ご相談の後に工房からお送りするリンクからになります。</p>
   </div>
 
@@ -1231,7 +1231,7 @@ function apply(){
       var t0 = a.getAttribute('data-tel0'), n0 = a.getAttribute('data-tel0num');
       if (n0) a.textContent = t0.split(n0).join(tel);
     }
-    a.style.display = on('t-tel') ? '' : 'none';
+    a.style.display = (on('t-tel') && digits) ? '' : 'none';
   });
   /* text-style info samples: the phone number also sits as plain text
      inside the info section -- keep it in sync with f-tel (audit fix) */
@@ -1286,7 +1286,7 @@ function apply(){
         if (!th || !td) return;
         var label = th.textContent.trim();
         if (label === '電話'){
-          tr.style.display = on('t-tel') ? '' : 'none';
+          tr.style.display = (on('t-tel') && digits) ? '' : 'none';
           td.textContent = tel;
           return;
         }
@@ -2300,7 +2300,7 @@ function buildSummary(){
   if (on('t-catch')) items.push(['キャッチコピー', val('f-catch')]);
   if (CFG.leadSel && on('t-lead')) items.push(['紹介文', val('f-lead')]);
   if (CFG.factsSel && on('t-facts')) items.push(['特徴の一行', val('f-facts')]);
-  if (on('t-tel')) items.push(['電話番号', val('f-tel')]);
+  if (on('t-tel') && val('f-tel')) items.push(['電話番号', val('f-tel')]);
   if (CFG.listNoteSel && on('t-listnote')) items.push([CFG.listLegend + 'の説明', val('f-listnote')]);
   if (on('t-items')) listData.forEach(function(r, i){
     items.push([CFG.listLegend + ' ' + (i + 1), FIELD_KEYS.map(function(k){ return r[k]; }).filter(function(x){ return x; }).join('／')]);
@@ -2461,10 +2461,10 @@ function termsCheck(){
 termsBox.addEventListener('scroll', termsCheck);
 function payReady(){
   var mailOk = /.+@.+\..+/.test(val('f-custMail'));
-  var ok = agreeCheck.checked && !!val('f-custName') && mailOk && domainFirstOk();
+  var ok = agreeCheck.checked && mailOk && domainFirstOk();
   consultBtn.disabled = !ok;
   var ce = document.getElementById('custErr');
-  if (ce) ce.style.display = (agreeCheck.checked && (!val('f-custName') || !mailOk)) ? 'block' : 'none';
+  if (ce) ce.style.display = (agreeCheck.checked && !mailOk) ? 'block' : 'none';
 }
 agreeCheck.addEventListener('change', payReady);
 document.getElementById('f-custName').addEventListener('input', payReady);
@@ -2670,7 +2670,7 @@ document.getElementById('retrySendBtn').addEventListener('click', function(){
 document.getElementById('orderForm').addEventListener('submit', function(e){
   e.preventDefault();
   var err = document.getElementById('err');
-  if ((on('t-name') && !val('f-name')) || (on('t-tel') && !val('f-tel'))){ err.style.display = 'block'; return; }
+  if (on('t-name') && !val('f-name')){ err.style.display = 'block'; return; }
   err.style.display = 'none';
   summaryPairs = buildSummary();
   summaryPairs.push(['独自ドメイン', wishDomain ? '希望する（別途5,000円）' : '希望しない']);
@@ -2859,9 +2859,11 @@ document.getElementById('orderForm').addEventListener('submit', function(e){
          composed from the 電話番号 field every time (2026-12-26) */
       if (ex.telBtn){
         var telInp = document.getElementById('f-tel');
-        var numNow = (telInp && telInp.value.trim()) ? telInp.value.trim() : ex.telNum;
+        /* the number is optional now: an emptied field stays empty
+           instead of falling back to the sample's number (2026-12-26) */
+        var numNow = telInp ? telInp.value.trim() : ex.telNum;
         var wv = ex.input.value.replace(/\s+/g, ' ').trim();
-        var composed = wv ? wv + ' ' + numNow : numNow;
+        var composed = (wv && numNow) ? wv + ' ' + numNow : (numNow || wv);
         var aEl = (ex.telEl && ex.telEl.isConnected) ? ex.telEl : null;
         if (!aEl && ex.telOcc >= 0){
           var tas = d.querySelectorAll('a[href^="tel:"]');
