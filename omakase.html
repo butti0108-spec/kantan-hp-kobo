@@ -22,9 +22,8 @@ section p{margin:0 0 12px}
 section p:last-child{margin-bottom:0}
 ul{margin:0;padding-left:1.3em}
 li{margin-bottom:6px}
-.ref-field{margin-top:16px}
-.ref-field label{display:block;font-weight:700;margin-bottom:6px}
-.ref-field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+.options{margin-top:16px;font-size:14px;color:var(--muted)}
+.options p{margin:0 0 4px;font-weight:700;color:var(--ink)}
 .memo-example{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
 .memo-example p{margin:0 0 8px}
 .memo-example p:last-child{margin-bottom:0}
@@ -47,8 +46,8 @@ li{margin-bottom:6px}
 .gallery-body{padding:0 24px 24px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.gcard a.thumb{display:block}
-.gcard img{width:100%;height:150px;object-fit:cover;display:block;background:#eee}
+.gcard a.thumb{display:block;overflow:hidden}
+.gcard img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;display:block;background:#eee}
 .gcard .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .gcard h3{margin:0;font-size:16px}
 .gcard p{margin:0;font-size:14px;color:var(--muted);flex:1}
@@ -77,16 +76,20 @@ footer a{margin:0 8px}
 <li>出来上がりを確認してから公開します</li>
 </ul>
 <p>それ以外は、別途お見積もりいたします。</p>
+<div class="options">
+<p>その他のオプション</p>
+<ul>
+<li>ページの追加：1ページ 10,000円</li>
+<li>レイアウトの変更：10,000円から</li>
+<li>サポート：+5,000円</li>
+</ul>
+</div>
 </section>
 
 <section>
 <h2>参考の伝え方</h2>
 <p>気になるホームページがあれば、そのURLをお伝えください。</p>
 <p>どんなページがいいか分からない場合は、下のギャラリーから「このようなイメージ」とおっしゃっていただければ、それに合わせて作成することもできます。見本の番号をお伝えください。</p>
-<div class="ref-field">
-<label for="reference">参考のURLまたは、見本サイトの番号</label>
-<input id="reference" type="text" placeholder="例：https://example.com ／ 見本 12番">
-</div>
 </section>
 
 <section>
@@ -107,6 +110,7 @@ footer a{margin:0 8px}
 <a class="btn line" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">LINEで相談する</a>
 <a class="btn timerex" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談をする</a>
 </div>
+<p class="note">ご相談の時に、参考にしたいページのURLや、見本の番号をお伝えください。</p>
 </section>
 
 <section>
