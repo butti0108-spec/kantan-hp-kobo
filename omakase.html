@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お任せ制作｜かんたんホームページ工房</title>
+<meta name="description" content="お任せ制作のページです。仕上がりイメージのギャラリーから気になる見本を選び、公式LINEまたは相談予約でご相談ください。">
+<style>
+:root{--accent:#b85c38;--ink:#3b2f2a;--muted:#6b5a52;--bg:#f6efe8;--card:#fff;--line:#e5d9cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+.topbar{font-size:14px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;margin:16px 0}
+.hero h1{font-size:30px;margin:0 0 8px}
+.hero .lead{font-size:18px;font-weight:700;margin:0 0 12px}
+.price{font-size:18px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:14px}
+.consult{background:#fff4ec;border:2px solid var(--accent);border-radius:16px;padding:20px;margin:24px 0}
+.consult h2{margin:0 0 8px;font-size:20px}
+#selected-sample{font-weight:700}
+.consult .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center}
+.btn.line{background:#06c755;color:#fff}
+.btn.timerex{background:var(--accent);color:#fff}
+#copy-sample{padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
+.note{font-size:14px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filters input,.filters select{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+.filters input{flex:1;min-width:200px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eee}
+.gbody{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gno{font-size:13px;color:var(--muted);margin:0}
+.gbody h3{margin:0;font-size:17px}
+.gkind{font-size:13px;color:var(--muted);margin:0}
+.gcatch{font-size:14px;margin:0}
+.gfeat{font-size:13px;color:var(--muted);margin:0}
+.consult-btn{margin-top:auto;padding:10px 12px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.status{color:var(--muted)}
+footer{margin-top:32px;font-size:14px;color:var(--muted)}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="topbar"><a href="index.html">← トップへ戻る</a>　｜　<a href="samples/">見本一覧を見る</a></p>
+<section class="hero">
+<h1>お任せ制作</h1>
+<p class="lead">決めなくていい。まず、相談してください。</p>
+<p>お店のホームページを、工房にお任せいただけます。仕上がりのイメージに近い見本をひとつ選んで、公式LINEまたは相談予約からご相談ください。やりたいことが決まっていなくても大丈夫です。工房が、進め方と費用を一緒に考えます。</p>
+<p class="price">料金：20,000円から（税込） — お見積もりは相談のあとにお出しします。</p>
+<div class="steps">
+<div class="step"><h3>1. 気になる見本を選ぶ</h3><p>下のギャラリーから、仕上がりのイメージに近い見本をひとつ選んでください。見本の番号と名前は、相談のときにそのまま伝えてください。</p></div>
+<div class="step"><h3>2. LINEか予約で、相談する</h3><p>見本の番号と名前を添えて、ご相談ください。やりたいことが決まっていなくても大丈夫です。工房が、進め方と費用を一緒に考えます。</p></div>
+<div class="step"><h3>3. 工房が、お店に合わせて作る</h3><p>選んだ見本をもとに、メニューや文章、写真の入れ替えをお店に合わせて整えます。</p></div>
+</div>
+<p class="note">ヒアリングシートは、ご希望の方にあとからお送りします。</p>
+</section>
+<section class="consult" id="soudan">
+<h2>この見本で相談する</h2>
+<p id="selected-sample">まだ見本を選んでいません。下のギャラリーから、気になる見本の「この見本で相談する」を押してください。</p>
+<div class="actions">
+<a class="btn line" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
+<a class="btn timerex" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">相談予約をする（TimeRex）</a>
+</div>
+<p><button type="button" id="copy-sample">見本の番号と名前をコピーする</button> <span id="copy-result" class="note"></span></p>
+<p class="note">LINEまたは予約のときに、見本の番号と名前（例：見本 No.25「寿司処 うみかぜ」）を添えてください。</p>
+</section>
+<section>
+<h2>仕上がりイメージのギャラリー</h2>
+<p>下の見本は、見本一覧と同じ見本です。気になる見本をタップすると、仕上がりのイメージを確認できます。「この見本で相談する」を押すと、上の相談パネルにその見本の番号と名前が入ります。</p>
+<div class="filters">
+<input type="search" id="q" placeholder="キーワードで探す（例：寿司、美容室）" aria-label="キーワードで探す">
+<select id="cat" aria-label="業種で絞り込む">
+<option value="">すべての業種</option>
+<option>グルメ</option><option>美容・健康</option><option>ファッション・雑貨</option><option>暮らし・住まい</option><option>学び・習い事</option><option>ペット・動物</option><option>レジャー・体験</option><option>ビジネス・士業</option><option>医療・福祉</option><option>ショップ・販売</option><option>その他</option><option>音楽・芸能</option>
+</select>
+</div>
+<p class="status" id="status">見本を読み込んでいます…</p>
+<div class="gallery" id="gallery"></div>
+<noscript><p>このギャラリーの表示にはJavaScriptが必要です。<a href="samples/">見本一覧ページ</a>から見本をお選びください。</p></noscript>
+</section>
+<footer>
+<p><a href="index.html">かんたんホームページ工房 トップへ戻る</a></p>
+<p>© かんたんホームページ工房</p>
+</footer>
+</main>
+<script>
+var selected=null;
+var allCards=[];
+function sampleLabel(s){return '見本 No.'+s.sid+'「'+s.name+'」';}
+function setSelected(s){selected=s;document.getElementById('selected-sample').textContent=sampleLabel(s)+'で相談します。上のボタンから、公式LINEまたは相談予約へお進みください。';document.getElementById('soudan').scrollIntoView({behavior:'smooth',block:'start'});}
+document.getElementById('copy-sample').addEventListener('click',function(){var text=selected?sampleLabel(selected)+'で相談したいです。':'見本 No.と名前を、ギャラリーから選んでください。';var done=function(){document.getElementById('copy-result').textContent='コピーしました。';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){document.getElementById('copy-result').textContent=text;});}else{document.getElementById('copy-result').textContent=text;}});
+function fixSrc(src){if(!src)return '';if(src.indexOf('data:')===0||src.indexOf('http')===0)return src;if(src.indexOf('samples/')===0)return src;return 'samples/'+src;}
+function fixHref(href){if(!href)return 'samples/';if(href.indexOf('http')===0)return href;if(href.indexOf('samples/')===0)return href;return 'samples/'+href;}
+function render(){var q=(document.getElementById('q').value||'').trim();var cat=document.getElementById('cat').value;var g=document.getElementById('gallery');g.innerHTML='';var shown=0;allCards.forEach(function(s){if(cat&&s.cat!==cat)return;if(q&&(s.name+s.kana+s.cat+s.catch+s.feat).indexOf(q)<0)return;shown++;var a=document.createElement('article');a.className='gcard';a.innerHTML='<a href="'+fixHref(s.href)+'" target="_blank" rel="noopener"><img src="'+fixSrc(s.img)+'" alt="'+s.name.replace(/"/g,'')+'の仕上がりイメージ" loading="lazy"></a><div class="gbody"><p class="gno">見本 No.'+s.sid+'</p><h3>'+s.name+'</h3><p class="gkind">'+s.cat+'</p><p class="gcatch">'+s.catch+'</p><p class="gfeat">'+s.feat+'</p><button type="button" class="consult-btn">この見本で相談する</button></div>';a.querySelector('.consult-btn').addEventListener('click',function(){setSelected(s);});g.appendChild(a);});document.getElementById('status').textContent=shown+'件の見本を表示しています。';}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+fetch('samples/index.html').then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('.card').forEach(function(c){var img=c.querySelector('img');var h=c.querySelector('h3');allCards.push({sid:c.getAttribute('data-sid')||'',cat:c.getAttribute('data-cat')||'',kana:c.getAttribute('data-kana')||'',href:c.getAttribute('href')||'',img:img?img.getAttribute('src'):'',name:h?h.textContent.trim():'',catch:(c.querySelector('.catch')||{textContent:''}).textContent.trim(),feat:(c.querySelector('.feat')||{textContent:''}).textContent.trim()});});if(!allCards.length){document.getElementById('status').textContent='見本を読み込めませんでした。見本一覧ページからお選びください。';return;}render();}).catch(function(){document.getElementById('status').textContent='見本を読み込めませんでした。見本一覧ページからお選びください。';});
+</script>
+</body>
+</html>
