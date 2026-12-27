@@ -6,187 +6,201 @@
 <title>お任せ制作｜かんたんホームページ工房</title>
 <meta name="description" content="どんなページでもご相談ください。1ページ20,000円からでお作りします。">
 <style>
-:root{--accent:#b85c38;--ink:#3b2f2a;--muted:#6b5a52;--bg:#f6efe8;--card:#fff;--line:#e5d9cf}
+:root{--green:#14532d;--accent:#1b6b3a;--ink:#223322;--muted:#4a5d4c;--bg:#e8f2e7;--card:#ffffff;--line:#cfe3cf;--tile:#eaf5ea;--tile-line:#cfe3cf}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
 a{color:var(--accent)}
 .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
-.topbar{font-size:14px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;margin:16px 0 24px}
-.hero h1{font-size:30px;margin:0 0 12px}
+.topbar{font-size:14px;margin-bottom:16px}
+.topbar a{color:var(--green);text-decoration:underline}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 24px 32px;margin:16px 0 24px;text-align:center}
+.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:44px;line-height:1.3;margin:0 0 12px;color:var(--green)}
 .hero .lead{font-size:19px;font-weight:700;margin:0}
-.hero .sub{margin:12px 0 0;color:var(--muted)}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 24px}
-section h2{margin:0 0 12px;font-size:20px}
+.hero .price-line{font-size:20px;font-weight:700;margin:12px 0 0}
+.hero .price-big{font-size:56px;font-weight:900;color:var(--green);line-height:1.1}
+.hero .sub{margin:12px 0 0;color:var(--muted);font-size:15px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;margin:0 0 24px;text-align:center}
+section h2{margin:0 0 16px;font-size:22px;color:var(--green);display:flex;align-items:center;justify-content:center;gap:14px}
+section h2::before,section h2::after{content:"";flex:1;height:1px;background:#9dbfa0;max-width:90px}
 section p{margin:0 0 12px}
 section p:last-child{margin-bottom:0}
-ul{margin:0;padding-left:1.3em}
-li{margin-bottom:6px}
-.options{margin-top:16px;font-size:14px;color:var(--muted)}
-.options p{margin:0 0 4px;font-weight:700;color:var(--ink)}
-.memo-example{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
-.memo-example p{margin:0 0 8px}
-.memo-example p:last-child{margin-bottom:0}
-.consult{background:#fff4ec;border:2px solid var(--accent);border-radius:16px;padding:24px;margin:0 0 24px}
-.consult h2{margin:0 0 8px;font-size:20px}
-.consult .actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center}
-.btn.line{background:#06c755;color:#fff}
-.btn.timerex{background:var(--accent);color:#fff}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 16px;text-align:center}
+.tile{background:var(--tile);border:1px solid var(--tile-line);border-radius:12px;padding:18px 12px;font-weight:700}
+.tile .check{color:var(--accent)}
+.divider{border:none;border-top:1px solid var(--line);margin:16px 0}
+.options-title{font-weight:700;color:var(--green);margin:0 0 12px}
+.options{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.option{padding:0 12px}
+.option + .option{border-left:1px solid var(--line)}
+.option .option-name{font-weight:700;margin:0 0 4px}
+.option .option-price{font-size:20px;font-weight:900;color:var(--green);margin:0}
+.option .option-note{font-size:13px;color:var(--muted);margin:4px 0 0}
+.memo-row{display:flex;align-items:stretch;gap:12px;margin-top:16px;text-align:left}
+.memo-arrow{align-self:center;font-size:28px;color:var(--green);font-weight:700;flex:0 0 auto}
+.memo-box{flex:1;background:var(--tile);border:1px solid var(--tile-line);border-radius:12px;padding:16px}
+.memo-box h3{margin:0 0 8px;font-size:16px;color:var(--green);text-align:center}
+.memo-box p{margin:0 0 8px}
+.memo-box p:last-child{margin-bottom:0}
+.gallery-toggle{display:block;width:60%;min-width:260px;margin:16px auto 0;padding:14px 20px;background:var(--tile);border:1px solid var(--accent);border-radius:12px;color:var(--green);font-size:17px;font-weight:700;cursor:pointer}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px;text-align:left}
+.gallery-grid .sample-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.gallery-grid .sample-card img{max-width:100%;height:auto;display:block;border-radius:8px}
+.gallery-note{font-size:14px;color:var(--muted)}
+.consult-actions{display:flex;gap:12px;justify-content:center;margin:20px 0 16px;flex-wrap:wrap}
+.btn{display:inline-block;flex:1;min-width:220px;max-width:320px;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center}
+.btn.line{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.zoom{background:var(--green);color:#fff;border:2px solid var(--green)}
 .note{font-size:14px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 0}
-.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.step h3{margin:0 0 6px;font-size:16px}
-.step p{margin:0;font-size:14px}
-.gallery-accordion{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin:0 0 24px}
-.gallery-accordion summary{cursor:pointer;padding:20px 24px;font-size:19px;font-weight:700;list-style:none}
-.gallery-accordion summary::-webkit-details-marker{display:none}
-.gallery-accordion summary::after{content:" ＋";color:var(--accent)}
-.gallery-accordion[open ] summary::after{content:" －"}
-.gallery-body{padding:0 24px 24px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.gcard a.thumb{display:block;overflow:hidden}
-.gcard img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;display:block;background:#eee}
-.gcard .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
-.gcard h3{margin:0;font-size:16px}
-.gcard p{margin:0;font-size:14px;color:var(--muted);flex:1}
-.gcard .btn{align-self:flex-start;padding:8px 14px;font-size:14px}
-footer{font-size:14px;text-align:center}
-footer a{margin:0 8px}
-@media(max-width:640px){.hero h1{font-size:26px}.steps{grid-template-columns:1fr}}
+.bottombar{text-align:center;font-size:14px}
+.bottombar a{color:var(--green);text-decoration:underline}
+@media (max-width:640px){
+.hero h1{font-size:34px}
+.hero .price-big{font-size:44px}
+section{padding:24px 16px}
+.options{grid-template-columns:1fr}
+.option + .option{border-left:none;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.memo-row{flex-direction:column}
+.memo-arrow{align-self:center;transform:rotate(90deg)}
+.consult-actions{flex-direction:column;align-items:center}
+.btn{width:100%}
+.gallery-toggle{width:100%;min-width:0}
+}
+@media (max-width:420px){
+.tile-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
-<p class="topbar"><a href="https://butti0108-spec.github.io/portfolio/web.html">← トップへ戻る</a></p>
-
-<section class="hero">
+<p class="topbar"><a href="web.html">← トップへ戻る</a></p>
+<header class="hero">
 <h1>お任せ制作</h1>
-<p class="lead">どんなページでもご相談ください。1ページ20,000円からでお作りします。</p>
-<p class="sub">ページ追加・オプション等の詳細は、別途ご相談によりお見積もりいたします。</p>
-</section>
-
-<section>
-<h2>料金に含まれるもの</h2>
-<ul>
-<li>1ページの制作</li>
-<li>文章づくり込み</li>
-<li>公開まで修正は無制限</li>
-<li>出来上がりを確認してから公開します</li>
-</ul>
+<p class="lead">どんなページでもご相談ください。</p>
+<p class="price-line">1ページ <span class="price-big">20,000</span>円から でお作りします。</p>
+<p class="sub">ご希望に合わせた内容や、ページの数によって、詳細は別途お見積もりいたします。</p>
+</header>
+<section aria-labelledby="price-title">
+<h2 id="price-title">料金に含まれるもの</h2>
+<div class="tile-grid">
+<div class="tile"><span class="check">✓</span> 1ページの制作</div>
+<div class="tile"><span class="check">✓</span> 文章づくり込み</div>
+<div class="tile"><span class="check">✓</span> 公開まで修正は無制限</div>
+<div class="tile"><span class="check">✓</span> 出来上がりを確認してから公開します</div>
+</div>
 <p>それ以外は、別途お見積もりいたします。</p>
+<hr class="divider">
+<p class="options-title">その他のオプション</p>
 <div class="options">
-<p>その他のオプション</p>
-<ul>
-<li>ページの追加：1ページ 10,000円</li>
-<li>レイアウトの変更：10,000円から</li>
-<li>サポート：+5,000円（20,000円以下のプランにお付けできます）</li>
-</ul>
+<div class="option"><p class="option-name">ページの追加：</p><p class="option-price">1ページ 10,000円</p></div>
+<div class="option"><p class="option-name">レイアウトの変更：</p><p class="option-price">10,000円から</p></div>
+<div class="option"><p class="option-name">サポート：</p><p class="option-price">+5,000円</p><p class="option-note">（20,000円以下のプランにお付けできます）</p></div>
 </div>
 </section>
-
-<section>
-<h2>参考の伝え方</h2>
-<p>気になるホームページがあれば、そのURLをお伝えください。</p>
-<p>どんなページがいいか分からない場合は、下のギャラリーから「このようなイメージ」とおっしゃっていただければ、それに合わせて作成することもできます。見本の番号をお伝えください。</p>
-</section>
-
-<section>
-<h2>メモで伝えたらこうなります</h2>
-<p>メモのような短い伝え方でも大丈夫です。いただいたメモをもとに、こちらでページの文章に整えます。</p>
-<div class="memo-example">
-<p><strong>メモの例</strong></p>
-<p>「営業時間 10時〜18時、水曜休み。こだわりは地元の野菜。」</p>
-<p><strong>ページの文章の例</strong></p>
-<p>「営業時間は10時〜18時、水曜日はお休みです。地元の野菜にこだわった料理をお楽しみください。」</p>
+<section aria-labelledby="memo-title">
+<h2 id="memo-title">メモで伝えたらこうなります</h2>
+<p>メモで伝えたいことをざっくり送るだけでOKです。</p>
+<div class="memo-row">
+<div class="memo-box">
+<h3>メモの例</h3>
+<p>・教室名：かんたん英会話教室<br>・場所：○○駅から徒歩5分<br>・レッスン：月4回、1回60分、月謝8,000円<br>・対象：小学生から大人まで<br>・雰囲気：やさしく、楽しく学べる教室にしたい</p>
+</div>
+<div class="memo-arrow" aria-hidden="true">→</div>
+<div class="memo-box">
+<h3>ページの文章の例</h3>
+<p>「駅から歩いて5分。はじめての英会話も、やさしく楽しく学べる教室です。小学生から大人の方まで、月4回・1回60分のレッスンで、無理なく続けられます。月謝は8,000円です。」</p>
+</div>
 </div>
 </section>
-
-<section class="consult">
-<h2>ご相談はこちらから</h2>
-<p>詳細はLINEに記載していただくか、Zoomで直接お話ししながらヒアリングいたします。LINEの場合は、必要事項を追加で確認させていただくことがあります。</p>
-<div class="actions">
-<a class="btn line" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">LINEで相談する</a>
-<a class="btn timerex" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談をする</a>
-</div>
-<p class="note">ご相談の時に、参考にしたいページのURLや、見本の番号をお伝えください。</p>
-</section>
-
-<section>
-<h2>画像について</h2>
-<p>画像はお客様にご用意いただきます。</p>
-<p>ご用意できない場合は、工房のお任せで雰囲気に合わせて作成することもできますが、クオリティ等はお約束できません。</p>
-<p>画像作成を個別にご依頼いただく場合は、別途お見積もりいたします。</p>
-</section>
-
-<section>
-<h2>進め方</h2>
-<div class="steps">
-<div class="step"><h3>1. 内容を決める</h3><p>作りたいページの内容を決めます。</p></div>
-<div class="step"><h3>2. 決めた内容を送る</h3><p>決めた内容をお送りください。</p></div>
-<div class="step"><h3>3. こちらが決済リンクを送る</h3><p>内容を確認後、決済リンクをお送りします。</p></div>
-<div class="step"><h3>4. お支払い</h3><p>決済リンクからお支払いください。</p></div>
+<section aria-labelledby="reference-title">
+<h2 id="reference-title">参考の伝え方</h2>
+<p>「こんな感じのページにしたい」と思う見本があれば、番号を教えてください。下のボタンから、見本の一覧を見ることができます。</p>
+<button id="galleryToggle" class="gallery-toggle" type="button" aria-expanded="false" aria-controls="galleryWrap">ギャラリーから選ぶ ＋</button>
+<div id="galleryWrap" hidden>
+<p id="galleryNote" class="gallery-note">気になる見本を押すと、そのページが開きます。</p>
+<div id="galleryGrid" class="gallery-grid"></div>
 </div>
 </section>
-
-<details id="gallery-accordion" class="gallery-accordion">
-<summary>ギャラリーから選ぶ</summary>
-<div class="gallery-body">
-<p>イメージを伝えたい方向けの補助です。気になる見本があれば、その番号をLINEまたはZoomでお伝えください。</p>
-<p id="gallery-status" class="note">読み込み中…</p>
-<div id="gallery" class="gallery"></div>
-<noscript><p><a href="samples/index.html">見本一覧を見る</a></p></noscript>
+<section aria-labelledby="image-title">
+<h2 id="image-title">画像について</h2>
+<p>写真は、ご自身でご用意いただく形になります。</p>
+<p>写真がない場合は、文章だけでもページを作ることができます。</p>
+<p>写真のご用意が難しい場合は、ご相談ください。</p>
+</section>
+<section aria-labelledby="flow-title">
+<h2 id="flow-title">進め方</h2>
+<div class="tile-grid">
+<div class="tile"><p>1. 内容を決める</p><p>メモや見本をもとに、ページの内容を決めます。</p></div>
+<div class="tile"><p>2. 決めた内容を送る</p><p>LINEで、決めた内容をお送りください。</p></div>
+<div class="tile"><p>3. こちらが決済リンクを送る</p><p>内容を確認したあと、決済リンクをお送りします。</p></div>
+<div class="tile"><p>4. お支払い</p><p>決済リンクからお支払いください。</p></div>
 </div>
-</details>
-
-<footer>
-<p><a href="https://butti0108-spec.github.io/portfolio/web.html">かんたんホームページ工房 トップへ戻る</a></p>
-</footer>
+</section>
+<section class="consult" aria-labelledby="consult-title">
+<h2 id="consult-title">ご相談はこちらから</h2>
+<p>LINEまたはZoomでご相談いただけます。Zoomは、画面を見ながらご相談いただけます。相談は無料です。</p>
+<div class="consult-actions">
+<a class="btn line" href="https://lin.ee/j4O4N8P">LINEで相談する</a>
+<a class="btn zoom" href="https://us06web.zoom.us/j/89999235204?pwd=WDNaK2JzbTZsNGt6a0V5bG1kNkY4QT09">Zoomで相談をする</a>
+</div>
+<p>ご相談の時に、参考にしたいページのURLや、見本の番号をお伝えください。</p>
+</section>
+<p class="bottombar"><a href="web.html">← トップへ戻る</a></p>
 </main>
 <script>
-(function(){
-  var statusEl=document.getElementById('gallery-status');
-  var gallery=document.getElementById('gallery');
-  var acc=document.getElementById('gallery-accordion');
-  try{
-    if(sessionStorage.getItem('omakase-gallery-open')==='1'){acc.open=true;}
-    acc.addEventListener('toggle',function(){try{sessionStorage.setItem('omakase-gallery-open',acc.open?'1':'0');}catch(e){}});
-  }catch(e){}
-  function textOf(el,sel){var n=el.querySelector(sel);return n?n.textContent.trim():'';}
-  function fixSrc(u){if(!u)return'';if(/^https?:\/\//i.test(u)||u.indexOf('data:')===0)return u;return 'samples/'+u.replace(/^\.?\//,'');}
-  function fixHref(u){if(!u)return'#';if(/^https?:\/\//i.test(u))return u;return 'samples/'+u.replace(/^\.?\//,'');}
-  fetch('samples/index.html',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(html){
-    var doc=new DOMParser().parseFromString(html,'text/html');
-    var cards=doc.querySelectorAll('.card');
-    if(!cards.length){statusEl.textContent='見本が見つかりませんでした。';return;}
-    statusEl.textContent='見本は'+cards.length+'件です。';
-    cards.forEach(function(c){
-      var name=textOf(c,'.cname')||'見本';
-      var sid=c.getAttribute('data-sid')||'';
-      var title=sid?('見本 '+sid+'番　'+name):name;
-      var desc=textOf(c,'.ccatch')||textOf(c,'.cdesc')||'';
-      var pv=c.querySelector('a.pv')||c.querySelector('.pv');
-      var img=pv?pv.querySelector('img'):c.querySelector('img');
-      var href=fixHref(pv?pv.getAttribute('href'):'');
-      var src=img?fixSrc(img.getAttribute('src')):'';
-      var alt=img?img.getAttribute('alt')||title:title;
-      var d=document.createElement('div');
-      d.className='gcard';
-      var th=document.createElement('a');
-      th.className='thumb';th.href=href;th.setAttribute('aria-label',title+'を見る');
-      var im=document.createElement('img');
-      im.src=src;im.alt=alt;im.loading='lazy';
-      th.appendChild(im);d.appendChild(th);
-      var b=document.createElement('div');b.className='body';
-      var h=document.createElement('h3');h.textContent=title;b.appendChild(h);
-      if(desc){var p=document.createElement('p');p.textContent=desc;b.appendChild(p);}
-      var btn=document.createElement('a');btn.className='btn';btn.href=href;btn.textContent='このページを見る';
-      b.appendChild(btn);d.appendChild(b);
-      gallery.appendChild(d);
-    });
-  }).catch(function(){statusEl.innerHTML='見本を読み込めませんでした。<a href="samples/index.html">見本一覧を見る</a>';});
-})();
+document.addEventListener("DOMContentLoaded", function () {
+  var toggle = document.getElementById("galleryToggle");
+  var wrap = document.getElementById("galleryWrap");
+  var grid = document.getElementById("galleryGrid");
+  var note = document.getElementById("galleryNote");
+  var KEY = "galleryOpen";
+  var loaded = false;
+  function renderGallery() {
+    if (loaded) return;
+    loaded = true;
+    fetch("samples/index.html")
+      .then(function (response) {
+        if (!response.ok) throw new Error("samples/index.html を読み込めませんでした");
+        return response.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var cards = doc.querySelectorAll(".sample-card");
+        if (!cards.length) throw new Error("見本カードが見つかりませんでした");
+        cards.forEach(function (card) {
+          var clone = card.cloneNode(true);
+          clone.querySelectorAll("a").forEach(function (a) {
+            var href = a.getAttribute("href");
+            if (href && !href.startsWith("http")) a.setAttribute("href", "samples/" + href.replace(/^\.\//, ""));
+          });
+          clone.querySelectorAll("img").forEach(function (img) {
+            var src = img.getAttribute("src");
+            if (src && !src.startsWith("http")) img.setAttribute("src", "samples/" + src.replace(/^\.\//, ""));
+          });
+          grid.appendChild(clone);
+        });
+      })
+      .catch(function (err) {
+        note.textContent = "ギャラリーを読み込めませんでした。見本一覧はこちらです。";
+        var link = document.createElement("a");
+        link.href = "samples/index.html";
+        link.textContent = "見本一覧を見る";
+        note.appendChild(document.createElement("br"));
+        note.appendChild(link);
+        console.error(err);
+      });
+  }
+  function setOpen(open) {
+    wrap.hidden = !open;
+    toggle.textContent = open ? "ギャラリーを閉じる －" : "ギャラリーから選ぶ ＋";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    try { sessionStorage.setItem(KEY, open ? "1" : "0"); } catch (e) {}
+    if (open) renderGallery();
+  }
+  toggle.addEventListener("click", function () { setOpen(wrap.hidden); });
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved === "1") setOpen(true);
+});
 </script>
 </body>
 </html>
