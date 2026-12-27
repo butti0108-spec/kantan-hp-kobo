@@ -154,21 +154,23 @@ footer a{margin:0 8px}
     statusEl.textContent='見本は'+cards.length+'件です。';
     cards.forEach(function(c){
       var name=textOf(c,'.cname')||'見本';
-      var desc=textOf(c,'.cdesc')||'';
-      var img=c.querySelector('.pv img');
-      var a=c.querySelector('.pv a');
-      var href=fixHref(a?a.getAttribute('href'):'');
+      var sid=c.getAttribute('data-sid')||'';
+      var title=sid?('見本 '+sid+'番　'+name):name;
+      var desc=textOf(c,'.ccatch')||textOf(c,'.cdesc')||'';
+      var pv=c.querySelector('a.pv')||c.querySelector('.pv');
+      var img=pv?pv.querySelector('img'):c.querySelector('img');
+      var href=fixHref(pv?pv.getAttribute('href'):'');
       var src=img?fixSrc(img.getAttribute('src')):'';
-      var alt=img?img.getAttribute('alt')||name:name;
+      var alt=img?img.getAttribute('alt')||title:title;
       var d=document.createElement('div');
       d.className='gcard';
       var th=document.createElement('a');
-      th.className='thumb';th.href=href;th.setAttribute('aria-label',name+'を見る');
+      th.className='thumb';th.href=href;th.setAttribute('aria-label',title+'を見る');
       var im=document.createElement('img');
       im.src=src;im.alt=alt;im.loading='lazy';
       th.appendChild(im);d.appendChild(th);
       var b=document.createElement('div');b.className='body';
-      var h=document.createElement('h3');h.textContent=name;b.appendChild(h);
+      var h=document.createElement('h3');h.textContent=title;b.appendChild(h);
       if(desc){var p=document.createElement('p');p.textContent=desc;b.appendChild(p);}
       var btn=document.createElement('a');btn.className='btn';btn.href=href;btn.textContent='このページを見る';
       b.appendChild(btn);d.appendChild(b);
