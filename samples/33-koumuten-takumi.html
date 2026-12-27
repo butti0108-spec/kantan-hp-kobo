@@ -246,12 +246,12 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   a.textContent = viaOmakase ? 'これにする' : 'お任せ制作（2万円）でこれにする';
   a.style.cssText = 'display:inline-block;background:#ffffff;color:#b3541e;border:2px solid #b3541e;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px';
   a.addEventListener('click', function(){
-    var link = kd.querySelector('a');
-    var href = link ? (link.getAttribute('href') || '') : '';
-    var m = /order-(\d+)\.html(?:\?pat=(\w+))?/.exec(href);
+    var pat = document.documentElement.getAttribute('data-kobo-pat') || 'orig';
+    var bar = document.getElementById('koboColorBar'); var sel = null; if (bar) { var bs = bar.querySelectorAll('button[data-pat]'); for (var i = 0; i < bs.length; i++) { if (bs[i].style.outline && bs[i].style.outline.indexOf('3px') === 0) { sel = bs[i]; break; } } }
+    if (sel) pat = sel.getAttribute('data-pat'); var m = /\/(\d+)-/.exec(location.pathname);
     var base = 'https://webkobo.ai-shin-ka.com/omakase.html';
     if (m){
-      a.href = base + '?sample=' + String(parseInt(m[1], 10)) + '&color=' + encodeURIComponent(NAMES[m[2] || 'orig'] || NAMES.orig);
+      a.href = base + '?sample=' + String(parseInt(m[1], 10)) + '&color=' + encodeURIComponent(NAMES[pat] || NAMES.orig);
     } else {
       a.href = base;
     }
