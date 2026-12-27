@@ -20,7 +20,13 @@ img{display:block;max-width:100%}
 header{padding:30px 0 6px;text-align:center}
 header .brand{font-size:12px;letter-spacing:.3em;color:var(--ink-dim);font-weight:700}
 h1{font-family:"Noto Serif JP",serif;font-size:clamp(26px,5.4vw,38px);letter-spacing:.06em;margin-top:6px}
-.lead{max-width:34em;margin:14px auto 0;color:var(--ink-dim);font-size:14.5px}
+.lead{max-width:34em;margin:14px auto 0;color:var(--ink);font-size:16px;line-height:1.9}
+.omakase{max-width:34em;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;text-align:left}
+.omakase-h{font-weight:900;font-size:17px;text-align:center}
+.omakase-sub{color:var(--ink-dim);font-size:14.5px;text-align:center;margin-top:4px}
+.ostep{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line);margin-top:12px}
+.ostep .ono{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:15px;text-align:center;line-height:26px;margin-top:3px}
+.ostep p{font-size:15px;line-height:1.85}
 .lead b{color:var(--blue-deep)}
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,4vw,30px);margin-top:26px}
 .quiz .step{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:.2em}
@@ -73,7 +79,16 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
   <p class="brand">ホームページ制作は5,000円から</p>
   <p><a href="https://webkobo.ai-shin-ka.com/">アーチデザイン工房のホームページ制作</a></p>
   <h1>見本を選ぶ</h1>
-  <p class="lead">このページの見本は、全部、5,000円（税込）のプランで作れます。ご用意したテンプレートの中から見本と色のパターンを選んで、画像と文字を変更して公開します。</p><p class="lead">まずは、こちらの<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINE</a>からお問い合わせください。</p><p class="lead">こちらで制作する「お任せ制作（2万円・税込）」もあります。進め方は、次の3つです。<br>①参考にしたいホームページのURLや、こちらのサンプルから、ご希望の見本をご指定ください。<br>②Zoomの面談で、どのようなサイトにされたいか、お客様のお言葉でお聞かせください。公開に必要な画像やデータもお送りください。<br>③公開までは、修正回数無制限・無料でお直しいたします。</p>
+  <p class="lead">このページの見本は、全部、5,000円（税込）のプランで作れます。</p>
+  <p class="lead">見本と色のパターンを選んで、画像と文字を変更して公開します。</p>
+  <p class="lead">まずは、こちらの<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINE</a>からお問い合わせください。</p>
+  <div class="omakase">
+    <p class="omakase-h">お任せ制作（2万円から・税込）もあります</p>
+    <p class="omakase-sub">進め方は、次の3つです。</p>
+    <div class="ostep"><span class="ono">1</span><p>参考にしたいホームページのURLや、こちらのサンプルから、ご希望の見本をご指定ください。</p></div>
+    <div class="ostep"><span class="ono">2</span><p>Zoomの面談で、どのようなサイトにされたいか、お客様のお言葉でお聞かせください。公開に必要な画像やデータもお送りください。</p></div>
+    <div class="ostep"><span class="ono">3</span><p>公開までは、修正回数無制限・無料でお直しいたします。</p></div>
+  </div>
 </header>
 
 <section class="quiz" id="quiz" aria-live="polite"><p class="step">質問 1</p><h2>お店の雰囲気は、どれが近いですか</h2><div class="opts"><button type="button" class="opt" data-k="落ち着いた・上品"><span>落ち着いた・上品</span><span class="cnt">23件</span></button><button type="button" class="opt" data-k="親しみやすい・温かい"><span>親しみやすい・温かい</span><span class="cnt">26件</span></button><button type="button" class="opt" data-k="きちんと・すっきり"><span>きちんと・すっきり</span><span class="cnt">15件</span></button><button type="button" class="opt" data-k="力強い・はっきり"><span>力強い・はっきり</span><span class="cnt">8件</span></button></div></section>
