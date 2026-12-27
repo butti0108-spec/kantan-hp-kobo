@@ -126,7 +126,7 @@ footer a{margin:0 8px}
 </div>
 </section>
 
-<details class="gallery-accordion">
+<details id="gallery-accordion" class="gallery-accordion">
 <summary>ギャラリーから選ぶ</summary>
 <div class="gallery-body">
 <p>イメージを伝えたい方向けの補助です。気になる見本があれば、その番号をLINEまたはZoomでお伝えください。</p>
@@ -144,6 +144,11 @@ footer a{margin:0 8px}
 (function(){
   var statusEl=document.getElementById('gallery-status');
   var gallery=document.getElementById('gallery');
+  var acc=document.getElementById('gallery-accordion');
+  try{
+    if(sessionStorage.getItem('omakase-gallery-open')==='1'){acc.open=true;}
+    acc.addEventListener('toggle',function(){try{sessionStorage.setItem('omakase-gallery-open',acc.open?'1':'0');}catch(e){}});
+  }catch(e){}
   function textOf(el,sel){var n=el.querySelector(sel);return n?n.textContent.trim():'';}
   function fixSrc(u){if(!u)return'';if(/^https?:\/\//i.test(u)||u.indexOf('data:')===0)return u;return 'samples/'+u.replace(/^\.?\//,'');}
   function fixHref(u){if(!u)return'#';if(/^https?:\/\//i.test(u))return u;return 'samples/'+u.replace(/^\.?\//,'');}
