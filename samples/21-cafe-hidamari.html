@@ -137,7 +137,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
 </footer>
 
 
-<div id="koboDecide" style="margin:0;padding:38px 16px 46px;background:#eef3fa;border-top:3px solid #0052b5;text-align:center;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"><p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em">この見本の型でホームページを作る場合は、こちらから</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="index.html" style="display:inline-block;background:#ffffff;color:#0052b5;border:2px solid #0052b5;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px">見本一覧へ戻る</a></div><p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#33506e;letter-spacing:.14em">アーチデザイン工房</p></div>
+<div id="koboDecide" style="margin:0;padding:38px 16px 46px;background:#eef3fa;border-top:3px solid #0052b5;text-align:center;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"><p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em">この見本の型でホームページを作る場合は、こちらから</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="order-21.html" style="display:inline-block;background:#0052b5;color:#ffffff;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:.14em;text-decoration:none;padding:16px 56px;border-radius:999px">自分で入力する（5,000円）</a><a href="index.html" style="display:inline-block;background:#ffffff;color:#0052b5;border:2px solid #0052b5;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px">見本一覧へ戻る</a></div><p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#33506e;letter-spacing:.14em">アーチデザイン工房</p></div>
 
 <script>
 (function(){
@@ -159,7 +159,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       });
       fx.textContent = pat ? (D.fixes || []).map(function(f){ return f.replace(/\{(\w+)\}/g, function(m, k){ return pat[k] || m; }); }).join('\n') : '';
     }
-    document.documentElement.setAttribute('data-kobo-pat', cur);
+    var link = document.querySelector('#koboDecide a'); if (link) link.setAttribute('href', 'order-' + D.sid + '.html' + (cur === D.origPid? '': '?pat=' + cur)); document.documentElement.setAttribute('data-kobo-pat', cur);
     
     bar.querySelectorAll('button').forEach(function(b){
       b.style.outline = b.getAttribute('data-pat') === cur ? '3px solid #0052B5' : 'none';
@@ -227,17 +227,17 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   var cap = document.createElement('p');
   cap.style.cssText = 'margin:0 0 12px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em';
   cap.textContent = viaOmakase
-    ? 'お任せ制作（2万円・税込）をご希望の方は、この見本でよければ「これにする」を押してください。上の色バーで選んだ色が、そのまま引き継がれます。'
-    : 'こちらで作る「お任せ制作（2万円・税込）」をご希望の方は、選んだ色のまま引き継げます';
+    ? 'この見本を参考に作ってほしいときは、「これを参考にする」を押してください。相談文が表示されるので、コピーしてLINEなどでお送りください。'
+    : 'この見本を参考に作ってほしいときは、「これを参考にする」を押すと、LINEなどで送れる相談文が表示されます';
   wrap.appendChild(cap);
   var btns = document.createElement('div');
   btns.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:12px';
   var a = document.createElement('a');
   a.id = 'koboOmakaseBtn';
   a.href = 'https://webkobo.ai-shin-ka.com/omakase.html';
-  a.textContent = viaOmakase ? 'これにする' : 'お任せ制作（2万円）でこれにする';
+  a.textContent = 'これを参考にする';
   a.style.cssText = 'display:inline-block;background:#ffffff;color:#b3541e;border:2px solid #b3541e;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px';
-  a.addEventListener('click', function(){
+  a.addEventListener('click', function(e){ e.preventDefault(); var m0=(location.pathname.match(/\/(\d+)-/)||[])[1]||''; var n=parseInt(m0,10)||m0; var L=['記載が必要のないものは空で結構です','','見本'+n+'番を参考に作成をお願いいたします。','【お名前】（　）','【メールアドレス】（　）','【色パターン】（　）','【色の濃さ】（　）','【ページの最初に載せる文】（　）','【お知らせ】（　）','【よくある質問】（　）','【リンク】（　）','【場所・営業時間などの案内】（　）','【写真について】','写真を送るときは、どの場所に入れる画像かが分かるようにしてお送りください。（例：ファイル名に場所の名前を入れる、または下の欄に書き添える）','・ページの最初（トップ）に入れる画像：（　）','・一覧（メニューなど）に入れる画像：（　）','・店の案内に入れる画像：（　）','・追加した項目に入れる画像：（　）','※使わない場所は空で結構です。写真を選ばない場所は、見本の写真のままになります。','【その他ご要望】（　）']; var txt=L.join(String.fromCharCode(10)); var p=document.getElementById('koboRefPanel'); if(!p){ p=document.createElement('div'); p.id='koboRefPanel'; p.style.cssText='margin:18px auto 0;max-width:640px;text-align:left;background:#ffffff;border:2px solid #b3541e;border-radius:16px;padding:18px'; var h=document.createElement('p'); h.textContent='下の文章をコピーして（　）を埋め、LINEなどでお送りください。写真は、どの場所に入れる画像かが分かるようにしてお送りください。'; h.style.cssText='margin:0 0 10px;font-size:14px;font-weight:700;color:#5b3a1e;line-height:1.7'; var ta=document.createElement('textarea'); ta.id='koboRefText'; ta.readOnly=true; ta.style.cssText='width:100%;height:420px;box-sizing:border-box;font-size:14px;line-height:1.9;padding:12px;border:1.5px solid #e4dac8;border-radius:10px;font-family:inherit'; var b=document.createElement('button'); b.type='button'; b.textContent='文章をコピーする'; b.style.cssText='margin-top:12px;background:#b3541e;color:#ffffff;border:none;font-size:15px;font-weight:700;padding:12px 28px;border-radius:999px;cursor:pointer;font-family:inherit'; b.addEventListener('click',function(){ var t=document.getElementById('koboRefText'); var done=function(){ b.textContent='コピーしました'; }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(function(){ done(); },function(){ t.select(); document.execCommand('copy'); done(); }); } else { t.select(); document.execCommand('copy'); done(); } }); p.appendChild(h); p.appendChild(ta); p.appendChild(b); kd.appendChild(p); } document.getElementById('koboRefText').value=txt; p.scrollIntoView({behavior:'smooth',block:'center'}); return;
     var pat = document.documentElement.getAttribute('data-kobo-pat') || 'orig';
     var bar = document.getElementById('koboColorBar'); var sel = null; if (bar) { var bs = bar.querySelectorAll('button[data-pat]'); for (var i = 0; i < bs.length; i++) { if (bs[i].style.outline && bs[i].style.outline.indexOf('3px') === 0) { sel = bs[i]; break; } } }
     if (sel) pat = sel.getAttribute('data-pat'); var m = /\/(\d+)-/.exec(location.pathname);
