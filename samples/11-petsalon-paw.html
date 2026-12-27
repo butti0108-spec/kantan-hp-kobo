@@ -143,7 +143,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
 </footer>
 
 
-<div id="koboDecide" style="margin:0;padding:38px 16px 46px;background:#eef3fa;border-top:3px solid #0052b5;text-align:center;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"><p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em">この見本の型でホームページを作る場合は、こちらから</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="order-11.html" style="display:inline-block;background:#0052b5;color:#ffffff;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:.14em;text-decoration:none;padding:16px 56px;border-radius:999px">これで決める</a><a href="index.html" style="display:inline-block;background:#ffffff;color:#0052b5;border:2px solid #0052b5;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px">見本一覧へ戻る</a></div><p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#33506e;letter-spacing:.14em">アーチデザイン工房</p></div>
+<div id="koboDecide" style="margin:0;padding:38px 16px 46px;background:#eef3fa;border-top:3px solid #0052b5;text-align:center;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"><p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#33506e;letter-spacing:.06em">この見本の型でホームページを作る場合は、こちらから</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="index.html" style="display:inline-block;background:#ffffff;color:#0052b5;border:2px solid #0052b5;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px">見本一覧へ戻る</a></div><p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#33506e;letter-spacing:.14em">アーチデザイン工房</p></div>
 
 <script>
 (function(){
@@ -165,8 +165,8 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       });
       fx.textContent = pat ? (D.fixes || []).map(function(f){ return f.replace(/\{(\w+)\}/g, function(m, k){ return pat[k] || m; }); }).join('\n') : '';
     }
-    var link = document.querySelector('#koboDecide a');
-    if (link) link.setAttribute('href', 'order-' + D.sid + '.html' + (cur === D.origPid ? '' : '?pat=' + cur));
+    document.documentElement.setAttribute('data-kobo-pat', cur);
+    
     bar.querySelectorAll('button').forEach(function(b){
       b.style.outline = b.getAttribute('data-pat') === cur ? '3px solid #0052B5' : 'none';
       b.style.outlineOffset = '2px';
@@ -244,12 +244,12 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   a.textContent = viaOmakase ? 'これにする' : 'お任せ制作（2万円）でこれにする';
   a.style.cssText = 'display:inline-block;background:#ffffff;color:#b3541e;border:2px solid #b3541e;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px';
   a.addEventListener('click', function(){
-    var link = kd.querySelector('a');
-    var href = link ? (link.getAttribute('href') || '') : '';
-    var m = /order-(\d+)\.html(?:\?pat=(\w+))?/.exec(href);
+    var pat = document.documentElement.getAttribute('data-kobo-pat') || 'orig';
+    var bar = document.getElementById('koboColorBar'); var sel = null; if (bar) { var bs = bar.querySelectorAll('button[data-pat]'); for (var i = 0; i < bs.length; i++) { if (bs[i].style.outline && bs[i].style.outline.indexOf('3px') === 0) { sel = bs[i]; break; } } }
+    if (sel) pat = sel.getAttribute('data-pat'); var m = /\/(\d+)-/.exec(location.pathname);
     var base = 'https://webkobo.ai-shin-ka.com/omakase.html';
     if (m){
-      a.href = base + '?sample=' + String(parseInt(m[1], 10)) + '&color=' + encodeURIComponent(NAMES[m[2] || 'orig'] || NAMES.orig);
+      a.href = base + '?sample=' + String(parseInt(m[1], 10)) + '&color=' + encodeURIComponent(NAMES[pat] || NAMES.orig);
     } else {
       a.href = base;
     }
