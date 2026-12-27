@@ -43,8 +43,14 @@ section p:last-child{margin-bottom:0}
 .memo-box p:last-child{margin-bottom:0}
 .gallery-toggle{display:block;width:60%;min-width:260px;margin:16px auto 0;padding:14px 20px;background:var(--tile);border:1px solid var(--accent);border-radius:12px;color:var(--green);font-size:17px;font-weight:700;cursor:pointer}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px;text-align:left}
-.gallery-grid .sample-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
-.gallery-grid .sample-card img{max-width:100%;height:auto;display:block;border-radius:8px}
+.gallery-grid .sample-card,.gallery-grid .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.gallery-grid .sample-card img,.gallery-grid .card img{max-width:100%;height:auto;display:block;border-radius:8px}
+.gallery-grid .card .pv{display:block}
+.gallery-grid .card .cname{display:block;font-weight:700;font-size:16px;margin-top:10px}
+.gallery-grid .card .ckind{display:block;font-size:12px;color:var(--muted)}
+.gallery-grid .card .ccatch{display:block;font-size:15px;margin-top:2px}
+.gallery-grid .card .cfeat{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.gallery-grid .card .cmake{display:block;margin-top:12px;padding:11px 10px;text-align:center;background:var(--green);color:#fff;font-weight:700;font-size:15px;border-radius:9px;text-decoration:none}
 .gallery-note{font-size:14px;color:var(--muted)}
 .consult-actions{display:flex;gap:12px;justify-content:center;margin:20px 0 16px;flex-wrap:wrap}
 .btn{display:inline-block;flex:1;min-width:220px;max-width:320px;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center}
@@ -165,6 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
         var cards = doc.querySelectorAll(".sample-card");
+        if (!cards.length) cards = doc.querySelectorAll(".card");
         if (!cards.length) throw new Error("見本カードが見つかりませんでした");
         cards.forEach(function (card) {
           var clone = card.cloneNode(true);
@@ -174,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
           });
           clone.querySelectorAll("img").forEach(function (img) {
             var src = img.getAttribute("src");
-            if (src && !src.startsWith("http")) img.setAttribute("src", "samples/" + src.replace(/^\.\//, ""));
+            if (src && !src.startsWith("http") && !src.startsWith("data:")) img.setAttribute("src", "samples/" + src.replace(/^\.\//, ""));
           });
           grid.appendChild(clone);
         });
