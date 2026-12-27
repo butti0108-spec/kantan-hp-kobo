@@ -1677,8 +1677,15 @@ function sizeSpacer(d){
   if (!sp){
     sp = d.createElement('div'); sp.id = 'pvSpacer';
     sp.style.cssText = 'box-sizing:border-box';
-    d.body.appendChild(sp);
   }
+  /* the spacer belongs at the very end of the document. If it was
+     created while the preview document was still parsing, the rest of
+     the page is parsed in after it and it stays stranded in the
+     middle; the last section then measures below the spacer and the
+     height explodes into thousands of px on some loads. Move it to
+     the end before measuring, and never let it grow past the preview
+     frame's own height (2026-12-27). */
+  d.body.appendChild(sp);
   var oldBtn = sp.querySelector('#pvTopBtn');
   if (oldBtn) oldBtn.remove();
   var h = 0;
@@ -1697,6 +1704,7 @@ function sizeSpacer(d){
       h = Math.max(0, Math.round(pv.clientHeight - (contentBottom - lastTop) - 2));
     }
   }
+  if (pv.clientHeight > 0 && h > pv.clientHeight) h = pv.clientHeight;
   sp.style.height = h + 'px';
 }
 
