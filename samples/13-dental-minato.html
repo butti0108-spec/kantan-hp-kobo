@@ -506,13 +506,12 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       b.addEventListener('click', function(){ stepIdx--; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
       left.appendChild(b);
     }
-    var later = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', 'あとで相談する（見本番号だけでも相談できます）');
+    var later = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', '見本番号だけで相談する');
     later.type = 'button';
     later.addEventListener('click', function(){
-      var ob = document.getElementById('koboOmakaseBtn');
-      var bar = document.getElementById('koboColorBar');
-      if (bar) bar.style.display = '';
-      if (ob){ bypassOnce = true; ob.click(); }
+      stepIdx = 5;
+      renderStep();
+      panel.scrollIntoView({behavior:'smooth', block:'start'});
     });
     left.appendChild(later);
     row.appendChild(left);
@@ -898,10 +897,9 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     var cur = document.documentElement.getAttribute('data-kobo-pat');
     if (cur && NAMES[cur]) state.pid = cur;
     var btns = ob.parentNode;
-    /* 入口は1つだけにする（2026-12-28 本人が実物を見て決定）：金額入りの単独ボタンで選択式ヒアリングを開き、見本番号だけの経路はパネル内の「あとで相談する」から従来パネルへ出す */
+    /* 入口は1つだけにする（2026-12-28 本人が実物を見て決定）：金額入りの単独ボタンで選択式ヒアリングを開き、見本番号だけの経路はパネル内のボタンから確認画面へ直接進む形にした（従来パネルはこのページでは使わない。本人が実物を見て決定） */
     ob.textContent = 'この見本で相談する（20,000円から）';
     btns.addEventListener('click', function(e){
-      if (bypassOnce){ bypassOnce = false; return; }
       if (e.target === ob || ob.contains(e.target)){
         e.preventDefault();
         e.stopPropagation();
