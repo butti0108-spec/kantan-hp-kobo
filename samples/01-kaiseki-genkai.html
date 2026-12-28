@@ -265,5 +265,715 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<script>
+/* koboHearing: 選択式ヒアリング（見本01番・2026-12-28 監査官裁定に基づく横展開版） */
+(function(){
+  var SID = '01';
+  var SHOP = "懐石 玄海";
+  var NAMES = {"orig": "見本の色", "ai": "ネイビー", "midori": "グリーン", "enji": "バーガンディ", "sumi": "チャコール", "shiro": "ホワイト", "amber": "アンバー", "gray": "グレー", "teal": "ティール", "purple": "パープル"};
+  var PD = {"sid": "01", "mode": "vars", "origPid": "orig", "vars": ["--ink", "--ink-2", "--paper", "--paper-dim", "--gold", "--gold-deep"], "patterns": {"orig": null, "ai": {"--ink": "#1c2b4d", "--ink-2": "#24365e", "--paper": "#e9ecf2", "--paper-dim": "#a3aec4", "--gold": "#bfc9d8", "--gold-deep": "#93a1b5"}, "midori": {"--ink": "#1d4030", "--ink-2": "#27503c", "--paper": "#ecf0e2", "--paper-dim": "#a7b8a2", "--gold": "#c8a45c", "--gold-deep": "#9a7c3f"}, "enji": {"--ink": "#472228", "--ink-2": "#552a31", "--paper": "#f2e7dd", "--paper-dim": "#c2a49b", "--gold": "#d9a45c", "--gold-deep": "#b07f3f"}, "sumi": {"--ink": "#26241f", "--ink-2": "#322f28", "--paper": "#ece7db", "--paper-dim": "#a49c8a", "--gold": "#c8a45c", "--gold-deep": "#a58748"}, "shiro": {"--ink": "#f8f6f1", "--ink-2": "#ffffff", "--paper": "#26241f", "--paper-dim": "#75705f", "--gold": "#0052B5", "--gold-deep": "#003d87"}, "amber": {"--ink": "#3a2a12", "--ink-2": "#4a3718", "--paper": "#f5ead2", "--paper-dim": "#c9b18a", "--gold": "#e0a83c", "--gold-deep": "#c98f2b"}, "gray": {"--ink": "#2e3236", "--ink-2": "#3a4046", "--paper": "#eceff1", "--paper-dim": "#aeb6bc", "--gold": "#b8c4cc", "--gold-deep": "#93a3ad"}, "teal": {"--ink": "#0f3538", "--ink-2": "#174548", "--paper": "#e2f0ee", "--paper-dim": "#9fc0bb", "--gold": "#7fc8bc", "--gold-deep": "#5da99c"}, "purple": {"--ink": "#2e2140", "--ink-2": "#3a2c50", "--paper": "#ede7f5", "--paper-dim": "#b3a6c9", "--gold": "#c8a45c", "--gold-deep": "#a58748"}}, "fixes": []};
+  var ROOTV = {"--ink": "#131417", "--ink-2": "#1d1f24", "--paper": "#ece7db", "--paper-dim": "#a49c8a", "--gold": "#c8a45c", "--gold-deep": "#9a7c3f", "--serif": "\"Noto Serif JP\",serif", "--sans": "\"Noto Sans JP\",sans-serif"};
+  var ROLES = PD.mode === 'roles' ? PD.roles : null;
+  var FIXES = PD.fixes || [];
+  var SHIFT_KEYS = ['accent','deep','bg2','line','band','accentbg'];
+  var SHIFT_VARS = ['--gold','--gold-deep'];
+  var DEPTH_WORD = {'2':'かなり薄め','1':'少し薄め','0':'標準','-1':'少し濃いめ','-2':'かなり濃いめ'};
+  var DEPTH_CODE = {'2':'L2','1':'L1','0':'S','-1':'D1','-2':'D2'};
+
+  function hexToHsl(hex){
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n>>16 & 255)/255, g = (n>>8 & 255)/255, b = (n & 255)/255;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, h = 0, s = 0;
+    if (mx !== mn){
+      var d = mx - mn;
+      s = l > 0.5 ? d/(2-mx-mn) : d/(mx+mn);
+      if (mx === r) h = (g-b)/d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b-r)/d + 2;
+      else h = (r-g)/d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function hslToHex(h, s, l){
+    function hue2rgb(p, q, t){
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q-p)*6*t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q-p)*(2/3-t)*6;
+      return p;
+    }
+    var r, g, b;
+    if (s === 0){ r = g = b = l; }
+    else {
+      var q = l < 0.5 ? l*(1+s) : l+s-l*s;
+      var p = 2*l - q;
+      r = hue2rgb(p, q, h + 1/3); g = hue2rgb(p, q, h); b = hue2rgb(p, q, h - 1/3);
+    }
+    function to(x){ var v = Math.round(x*255).toString(16); return v.length === 1 ? '0'+v : v; }
+    return '#' + to(r) + to(g) + to(b);
+  }
+  function shift(hex, depth){
+    if (!depth) return hex;
+    var hsl = hexToHsl(hex);
+    var l = hsl[2] + depth * 0.06;
+    if (l < 0.05) l = 0.05; if (l > 0.96) l = 0.96;
+    return hslToHex(hsl[0], hsl[1], l);
+  }
+  function baseValues(pid){
+    if (pid !== 'orig') return Object.assign({}, PD.patterns[pid]);
+    var v = {};
+    if (PD.mode === 'vars'){
+      PD.vars.forEach(function(k){ v[k] = ROOTV[k] || ''; });
+    } else {
+      Object.keys(ROLES).forEach(function(role){ v[role] = (ROLES[role] && ROLES[role][0]) ? (ROOTV[ROLES[role][0]] || '') : ''; });
+      if (!v.band) v.band = v.deep || v.accent;
+      v.accentbg = v.accent;
+    }
+    return v;
+  }
+  function finalValues(pid, depth){
+    var v = baseValues(pid);
+    if (PD.mode === 'vars'){
+      SHIFT_VARS.forEach(function(k){ if (v[k]) v[k] = shift(v[k], depth); });
+    } else {
+      SHIFT_KEYS.forEach(function(k){ if (v[k]) v[k] = shift(v[k], depth); });
+    }
+    return v;
+  }
+
+  var state = {
+    pid: 'orig', depth: 0, adjustCount: 0, chipStage: 'A', colorDecided: false, patTouched: false,
+    refUrl: '', refPoints: [],
+    name: '', shop: '', mail: '', phone: '',
+    firstPoints: [], firstFree: '', firstOmakase: false,
+    services: [], serviceFree: '',
+    newsChoice: '', newsText: '', faqChoice: '', faqText: '',
+    address: '', hoursMode: '', dayStart: '9:00', dayEnd: '18:00', amStart: '12:00', amEnd: '14:00', pmStart: '18:00', pmEnd: '20:30', hoursNote: '', extraFree: '',
+    closedDays: [], closedNote: '',
+    links: [], linkFree: '', linkUrls: {}, faqPairs: [{q: '', a: ''}],
+    photoChoice: '', photoPlaces: [], photoFiles: {}, photoFileObjs: {},
+    layoutFree: '', changeFree: '', otherFree: ''
+  };
+
+  function applyColor(){
+    var rootEl = document.documentElement;
+    var v = finalValues(state.pid, state.depth);
+    var isOrig = state.pid === 'orig' && state.depth === 0;
+    if (PD.mode === 'vars'){
+      PD.vars.forEach(function(k){ rootEl.style.setProperty(k, isOrig ? '' : (v[k] || '')); });
+    } else {
+      Object.keys(ROLES).forEach(function(role){
+        ROLES[role].forEach(function(varName){
+          rootEl.style.setProperty(varName, isOrig ? '' : (v[role] || ''));
+        });
+      });
+    }
+    var fx = document.getElementById('koboColorFix');
+    if (!fx){ fx = document.createElement('style'); fx.id = 'koboColorFix'; document.head.appendChild(fx); }
+    fx.textContent = isOrig ? '' : FIXES.map(function(f){ return f.replace(/\{(\w+)\}/g, function(m, k){ return v[k] || m; }); }).join('\n');
+    rootEl.setAttribute('data-kobo-pat', state.pid);
+    var link = document.querySelector('#koboDecide a');
+    if (link) link.setAttribute('href', 'order-' + SID + '.html' + (state.pid === 'orig' ? '' : '?pat=' + state.pid));
+    var bar = document.getElementById('koboColorBar');
+    if (bar) bar.querySelectorAll('button').forEach(function(b){
+      b.style.outline = b.getAttribute('data-pat') === state.pid ? '3px solid #0052B5' : 'none';
+      b.style.outlineOffset = '2px';
+    });
+  }
+  function colorCode(){
+    return SID + '-' + state.pid + '-' + DEPTH_CODE[String(state.depth)] + '-v1';
+  }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, css, text){
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var INP = 'width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;padding:10px 12px;border:1.5px solid #c9d6e8;border-radius:10px;font-family:inherit;background:#fff';
+  var LBL = 'display:block;margin:18px 0 8px;font-size:15px;font-weight:700;color:#22303a;line-height:1.6';
+  var NOTE = 'margin:6px 0 0;font-size:13px;color:#5b6a75;line-height:1.8';
+  var CHIP = 'display:inline-flex;align-items:center;gap:8px;margin:0 8px 8px 0;padding:9px 14px;border:2px solid #c9d6e8;border-radius:999px;background:#fff;font-size:14px;font-weight:700;color:#22303a;cursor:pointer;font-family:inherit;line-height:1.4';
+  var CHIP_ON = 'display:inline-flex;align-items:center;gap:8px;margin:0 8px 8px 0;padding:9px 14px;border:2px solid #0052b5;border-radius:999px;background:#eef3fa;font-size:14px;font-weight:700;color:#0052b5;cursor:pointer;font-family:inherit;line-height:1.4';
+  var NAV = 'display:inline-block;font-size:15px;font-weight:700;padding:12px 26px;border-radius:999px;cursor:pointer;font-family:inherit;line-height:1.4';
+  function chip(parent, label, selected, onClick, swatch){
+    var b = el('button', selected ? CHIP_ON : CHIP);
+    b.type = 'button';
+    if (swatch){
+      var s = el('span'); s.style.cssText = 'display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:' + swatch;
+      b.appendChild(s);
+    }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener('click', function(){ onClick(); });
+    parent.appendChild(b);
+    return b;
+  }
+  function textInput(parent, label, key, opts){
+    opts = opts || {};
+    var l = el('label', LBL, label); parent.appendChild(l);
+    var i = el('input', INP); i.type = opts.type || 'text'; i.value = state[key] || '';
+    if (opts.placeholder) i.placeholder = opts.placeholder;
+    i.addEventListener('input', function(){ state[key] = i.value; });
+    parent.appendChild(i);
+    if (opts.note){ parent.appendChild(el('p', NOTE, opts.note)); }
+    return i;
+  }
+  function textArea(parent, label, key, opts){
+    opts = opts || {};
+    var l = el('label', LBL, label); parent.appendChild(l);
+    var t = el('textarea', INP + ';min-height:84px'); t.value = state[key] || '';
+    if (opts.placeholder) t.placeholder = opts.placeholder;
+    t.addEventListener('input', function(){ state[key] = t.value; });
+    parent.appendChild(t);
+    if (opts.note){ parent.appendChild(el('p', NOTE, opts.note)); }
+    return t;
+  }
+  function checkGroup(parent, label, options, key, freeKey, freeLabel){
+    var l = el('label', LBL, label); parent.appendChild(l);
+    var box = el('div'); parent.appendChild(box);
+    function render(){
+      box.innerHTML = '';
+      options.forEach(function(opt){
+        var on = state[key].indexOf(opt) >= 0;
+        chip(box, opt, on, function(){
+          var idx = state[key].indexOf(opt);
+          if (idx >= 0) state[key].splice(idx, 1); else state[key].push(opt);
+          render();
+        });
+      });
+    }
+    render();
+    if (freeKey) textArea(parent, freeLabel || '自由記入', freeKey);
+  }
+  function radioGroup(parent, label, options, key, onChange){
+    var l = el('label', LBL, label); parent.appendChild(l);
+    var box = el('div'); parent.appendChild(box);
+    function render(){
+      box.innerHTML = '';
+      options.forEach(function(opt){
+        chip(box, opt, state[key] === opt, function(){ state[key] = opt; render(); if (onChange) onChange(); });
+      });
+    }
+    render();
+    return box;
+  }
+  function timeSelect(parent, value, onChange){
+    var s = el('select', 'font-size:15px;padding:9px 8px;border:1.5px solid #c9d6e8;border-radius:10px;font-family:inherit;background:#fff');
+    var vals = [];
+    for (var h = 0; h <= 23; h++){
+      ['00','30'].forEach(function(mn){ vals.push(h + ':' + mn); });
+    }
+    vals.push('24:00');
+    if (value && vals.indexOf(value) < 0) vals.push(value);
+    vals.forEach(function(v){
+      var o = el('option', null, v); o.value = v; if (v === value) o.selected = true; s.appendChild(o);
+    });
+    s.addEventListener('change', function(){ onChange(s.value); });
+    parent.appendChild(s);
+    return s;
+  }
+
+  /* ---------- Panel & steps ---------- */
+  var panel = null, body = null, stepIdx = 1, bypassOnce = false;
+  var STEP_TITLES = ['参考にするもの', '色や雰囲気', '掲載する内容', 'その他のご希望', 'ご相談内容の確認'];
+
+  function buildPanel(kd){
+    panel = el('div', 'margin:18px auto 0;max-width:640px;text-align:left;background:#ffffff;color:#26333b;border:2px solid #0052b5;border-radius:16px;padding:18px');
+    panel.id = 'koboHearingPanel';
+    var h = el('p', 'margin:0 0 6px;font-size:17px;font-weight:700;color:#22303a;line-height:1.7', '希望を選んで相談する');
+    panel.appendChild(h);
+    var g = el('p', 'margin:0 0 6px;font-size:14px;color:#5b6a75;line-height:1.8', '選ぶだけでも、書いても大丈夫です。全部答えなくても進めます。分からないところは空欄のままで結構です。');
+    panel.appendChild(g);
+    body = el('div'); panel.appendChild(body);
+    kd.appendChild(panel);
+  }
+  function navRow(showBack, nextLabel, onNext){
+    var row = el('div', 'margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center');
+    var left = el('div');
+    if (showBack){
+      var b = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', 'もどる');
+      b.type = 'button';
+      b.addEventListener('click', function(){ stepIdx--; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
+      left.appendChild(b);
+    }
+    row.appendChild(left);
+    if (nextLabel){
+      var n = el('button', NAV + ';background:#0052b5;color:#fff;border:none', nextLabel);
+      n.type = 'button';
+      n.addEventListener('click', function(){ if (onNext) onNext(); stepIdx++; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
+      row.appendChild(n);
+    }
+    return row;
+  }
+  function stepHead(){
+    var t = el('p', 'margin:4px 0 4px;font-size:13px;font-weight:700;color:#0052b5;letter-spacing:.05em', 'ステップ' + stepIdx + '／5　' + STEP_TITLES[stepIdx - 1]);
+    body.appendChild(t);
+  }
+
+  function renderStep(){
+    body.innerHTML = '';
+    stepHead();
+    if (stepIdx === 1) step1();
+    else if (stepIdx === 2) step2();
+    else if (stepIdx === 3) step3();
+    else if (stepIdx === 4) step4();
+    else step5();
+  }
+
+  function step1(){
+    var p = el('p', 'margin:8px 0 0;font-size:15px;line-height:1.9;color:#22303a');
+    p.textContent = '見本' + SID + '番「' + SHOP + '」を参考にします。';
+    body.appendChild(p);
+    body.appendChild(el('p', NOTE, '別の見本にしたい場合は、見本一覧から選び直せます。'));
+    var links = el('div', 'margin-top:12px');
+    var a1 = el('a', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8;text-decoration:none', '別の見本を選ぶ');
+    a1.href = 'index.html';
+    links.appendChild(a1);
+    body.appendChild(links);
+    var tgl = el('button', 'margin-top:14px;background:none;border:none;color:#0052b5;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0', '参考サイトのURLを指定する');
+    tgl.type = 'button';
+    body.appendChild(tgl);
+    var urlBox = el('div'); urlBox.style.display = state.refUrl ? 'block' : 'none';
+    body.appendChild(urlBox);
+    urlBox.appendChild(el('p', 'margin:12px 0 0;font-size:14px;line-height:1.8;color:#22303a', '参考にしたいホームページがあれば、URLをお知らせください。色合いや雰囲気、どんなところが気に入っているかを参考にして制作します。'));
+    textInput(urlBox, '参考にしたいホームページのURL', 'refUrl', {placeholder: 'https://', type: 'url'});
+    checkGroup(urlBox, 'どこを参考にしたいですか？（複数選べます）', ['色合い', '全体の雰囲気', '写真の見せ方', '文字の見せ方', 'ページの構成', 'その他'], 'refPoints');
+    tgl.addEventListener('click', function(){ urlBox.style.display = urlBox.style.display === 'none' ? 'block' : 'none'; });
+    body.appendChild(navRow(false, '次へ（色や雰囲気）'));
+    var qb = el('div', 'margin-top:18px;border-top:1px dashed #c9d6e8;padding-top:14px;text-align:center');
+    qb.appendChild(el('p', 'margin:0 0 8px;font-size:13px;line-height:1.7;color:#616e77', '入力が面倒な方は、見本番号だけでも相談できます。'));
+    var qbtn = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', '見本番号だけで相談する');
+    qbtn.type = 'button';
+    qbtn.addEventListener('click', function(){
+      stepIdx = 5;
+      renderStep();
+      panel.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    qb.appendChild(qbtn);
+    body.appendChild(qb);
+  }
+
+  function step2(){
+    body.appendChild(el('p', 'margin:8px 0 0;font-size:14px;line-height:1.8;color:#22303a', '色と濃さを選ぶと、この見本の色がその場で変わります。'));
+    /* mini preview（スクロールしても上に止まって見え続ける） */
+    var stickyBox = el('div', 'position:sticky;top:8px;z-index:6;background:#ffffff;padding:6px 0 8px');
+    var pv = el('div', 'margin:8px 0 4px;border:1.5px solid #c9d6e8;border-radius:12px;overflow:hidden');
+    var band = el('div', 'background:var(--gold-deep);color:#fff;padding:10px 14px;font-size:14px;font-weight:700', SHOP);
+    var mid = el('div', 'background:var(--ink-2);padding:12px 14px');
+    mid.appendChild(el('div', 'font-size:15px;font-weight:700;color:var(--gold-deep);line-height:1.6', "お品書きのご案内"));
+    mid.appendChild(el('div', 'font-size:13px;color:var(--paper);line-height:1.7', '本文の文字はこの色で表示されます。'));
+    var btn = el('span', 'display:inline-block;margin-top:8px;background:var(--gold);color:#fff;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px', '相談する');
+    mid.appendChild(btn);
+    pv.appendChild(band); pv.appendChild(mid);
+    stickyBox.appendChild(pv);
+    var sumLine = el('p', 'margin:6px 0 0;font-size:14px;line-height:1.8;color:#22303a');
+    stickyBox.appendChild(sumLine);
+    body.appendChild(stickyBox);
+    body.appendChild(el('p', NOTE, '色の見え方の確認用です。実際の見本ページの色も一緒に変わります。'));
+
+    body.appendChild(el('label', LBL, '色'));
+    var patBox = el('div'); body.appendChild(patBox);
+    function renderPats(){
+      patBox.innerHTML = '';
+      Object.keys(NAMES).forEach(function(pid){
+        var v = baseValues(pid);
+        chip(patBox, NAMES[pid], state.pid === pid, function(){
+          state.pid = pid; state.colorDecided = false; state.patTouched = true; applyColor(); renderPats(); renderChips();
+        }, PD.mode === 'vars' ? v['--gold'] : v.accent);
+      });
+    }
+    body.appendChild(el('label', LBL, '色の濃さ'));
+    var chipBox = el('div'); body.appendChild(chipBox);
+
+    function renderChips(){
+      chipBox.innerHTML = '';
+      var base = PD.mode === 'vars' ? baseValues(state.pid)['--gold'] : baseValues(state.pid).accent;
+      var row = el('div', 'display:flex;gap:8px');
+      chipBox.appendChild(row);
+      function dchip(label, target, swatch, on){
+        var b = chip(row, label, on, function(){
+          state.depth = Math.max(-2, Math.min(2, target));
+          applyColor(); renderChips();
+        }, swatch);
+        b.style.flex = '1';
+        b.style.margin = '0';
+        b.style.justifyContent = 'center';
+        if ((label === '少し薄く' && state.depth >= 2) || (label === '少し濃く' && state.depth <= -2)) b.style.opacity = '.45';
+        return b;
+      }
+      dchip('少し薄く', state.depth + 1, shift(base, Math.min(2, state.depth + 1)), state.depth > 0);
+      dchip('標準', 0, base, state.depth === 0);
+      dchip('少し濃く', state.depth - 1, shift(base, Math.max(-2, state.depth - 1)), state.depth < 0);
+      sumLine.textContent = '今の色：' + NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)] + '（配色番号：' + colorCode() + '）';
+    }
+    renderPats();
+    renderChips();
+    body.appendChild(el('p', NOTE, '色や濃さは、公開まで何度でも変更できます。ここでは、パッと見た感覚で選んでいただければ大丈夫です。ボタンや文字など、部分的な色のご希望があれば、後の「その他のご希望・ご相談」にお書きください。'));
+    body.appendChild(navRow(true, '次へ（掲載する内容）'));
+  }
+
+  function subhead(txt){
+    body.appendChild(el('p', 'margin:26px 0 4px;font-size:16px;font-weight:700;color:#0052b5;border-bottom:2px solid #c9d6e8;padding-bottom:6px', txt));
+  }
+
+  function step3(){
+    body.appendChild(el('p', NOTE, 'このステップの入力は、すべて任意です。分かる範囲で大丈夫です。'));
+    subhead('基本情報');
+    textInput(body, 'お名前', 'name');
+    textInput(body, 'お店の名前', 'shop', {placeholder: '例：' + SHOP});
+    textInput(body, 'ご連絡先のメールアドレス（任意）', 'mail', {type: 'email'});
+    textInput(body, '電話番号', 'phone', {type: 'tel'});
+    subhead('載せる内容');
+    checkGroup(body, 'ページの最初に伝えたいこと（複数選べます）', ["お店の雰囲気", "お品書き", "お店の特徴やこだわり", "通いやすさ・アクセス", "予約のしやすさ", "その他"], 'firstPoints', 'firstFree', '伝えたいことの自由記入');
+    var om = el('div', 'margin-top:8px');
+    chip(om, '文章は工房にお任せする', state.firstOmakase, function(){ state.firstOmakase = !state.firstOmakase; renderStep(); });
+    body.appendChild(om);
+    checkGroup(body, "お品書き（複数選べます）", ["昼のおまかせ", "夜のおまかせ", "特別のおまかせ", "その他"], 'services', 'serviceFree', "お品書きの自由記入");
+    radioGroup(body, 'お知らせしたいこと', ['載せたいことがある', '今はない', 'あとで伝える'], 'newsChoice', function(){ renderStep(); });
+    if (state.newsChoice === '載せたいことがある') textArea(body, 'お知らせの内容', 'newsText');
+    radioGroup(body, 'よくある質問とその回答', ['載せたい', '今はない', 'あとで伝える'], 'faqChoice', function(){ renderStep(); });
+    if (state.faqChoice === '載せたい'){
+      var faqBox = el('div'); body.appendChild(faqBox);
+      function renderFaq(){
+        faqBox.innerHTML = '';
+        state.faqPairs.forEach(function(pair, idx){
+          var card = el('div', 'margin-top:12px;border:1.5px solid #c9d6e8;border-radius:12px;padding:12px');
+          card.appendChild(el('p', 'margin:0 0 8px;font-size:13px;font-weight:700;color:#0052b5', '質問と回答 ' + (idx + 1)));
+          var q = el('input', INP); q.type = 'text'; q.placeholder = '質問'; q.value = pair.q;
+          q.addEventListener('input', function(){ pair.q = q.value; });
+          card.appendChild(q);
+          var a = el('textarea', INP + ';min-height:64px;margin-top:8px'); a.placeholder = '回答'; a.value = pair.a;
+          a.addEventListener('input', function(){ pair.a = a.value; });
+          card.appendChild(a);
+          if (state.faqPairs.length > 1){
+            var del = el('button', 'margin-top:8px;background:none;border:none;color:#aa3333;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0', 'この質問と回答を削除する');
+            del.type = 'button';
+            del.addEventListener('click', function(){ state.faqPairs.splice(idx, 1); renderFaq(); });
+            card.appendChild(del);
+          }
+          faqBox.appendChild(card);
+        });
+        var add = el('button', NAV + ';margin-top:12px;background:#fff;color:#33506e;border:2px solid #c9d6e8', '質問と回答を追加する');
+        add.type = 'button';
+        add.addEventListener('click', function(){ state.faqPairs.push({q: '', a: ''}); renderFaq(); });
+        faqBox.appendChild(add);
+      }
+      renderFaq();
+    }
+    subhead('営業時間・住所');
+    textInput(body, '住所（任意）', 'address');
+    radioGroup(body, '営業時間の形', ['毎日同じ時間', '午前と午後に分かれている', '曜日によって異なる', 'あとで伝える'], 'hoursMode', function(){ renderStep(); });
+    if (state.hoursMode === '毎日同じ時間'){
+      var db = el('div', 'margin-top:10px');
+      var dr = el('div', 'display:flex;align-items:center;gap:8px;flex-wrap:wrap');
+      dr.appendChild(el('span', 'font-size:14px;font-weight:700', '営業時間'));
+      timeSelect(dr, state.dayStart, function(v){ state.dayStart = v; });
+      dr.appendChild(el('span', null, '～'));
+      timeSelect(dr, state.dayEnd, function(v){ state.dayEnd = v; });
+      db.appendChild(dr);
+      body.appendChild(db);
+    }
+    if (state.hoursMode === '午前と午後に分かれている'){
+      var hb = el('div', 'margin-top:10px');
+      var r1 = el('div', 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px');
+      if ('昼') r1.appendChild(el('span', 'font-size:14px;font-weight:700', '昼'));
+      timeSelect(r1, state.amStart, function(v){ state.amStart = v; });
+      r1.appendChild(el('span', null, '～'));
+      timeSelect(r1, state.amEnd, function(v){ state.amEnd = v; });
+      hb.appendChild(r1);
+      var r2 = el('div', 'display:flex;align-items:center;gap:8px;flex-wrap:wrap');
+      if ('夜') r2.appendChild(el('span', 'font-size:14px;font-weight:700', '夜'));
+      timeSelect(r2, state.pmStart, function(v){ state.pmStart = v; });
+      r2.appendChild(el('span', null, '～'));
+      timeSelect(r2, state.pmEnd, function(v){ state.pmEnd = v; });
+      hb.appendChild(r2);
+      body.appendChild(hb);
+    }
+    if (state.hoursMode && state.hoursMode !== 'あとで伝える'){
+      textArea(body, '曜日によって違う場合や、例外・補足があれば', 'hoursNote', {placeholder: '例：木曜日の午後はお休み、など'});
+    }
+    checkGroup(body, '定休日（複数選べます）', ['月', '火', '水', '木', '金', '土', '日', '祝日', '不定休'], 'closedDays', 'closedNote', '定休日の例外（例：木曜午後など）');
+    (function(){
+      body.appendChild(el('label', LBL, '掲載したいリンク（複数選べます）'));
+      var linkBox = el('div'); body.appendChild(linkBox);
+      function renderLinks(){
+        linkBox.innerHTML = '';
+        var row = el('div'); linkBox.appendChild(row);
+        ['LINE', 'Instagram', 'Facebook', 'X', 'YouTube', 'その他'].forEach(function(opt){
+          var on = state.links.indexOf(opt) >= 0;
+          chip(row, opt, on, function(){
+            var i = state.links.indexOf(opt);
+            if (i >= 0) state.links.splice(i, 1); else state.links.push(opt);
+            renderLinks();
+          });
+        });
+        state.links.forEach(function(opt){
+          var l = el('label', 'display:block;margin:12px 0 6px;font-size:14px;font-weight:700;color:#22303a', opt + 'のURL');
+          linkBox.appendChild(l);
+          var inp = el('input', INP); inp.type = 'url'; inp.placeholder = 'https://';
+          inp.value = state.linkUrls[opt] || '';
+          inp.addEventListener('input', function(){ state.linkUrls[opt] = inp.value; });
+          linkBox.appendChild(inp);
+        });
+        if (state.links.length) linkBox.appendChild(el('p', NOTE, 'URLが分からないものは空欄のままでも大丈夫です。あとからお聞きします。'));
+      }
+      renderLinks();
+    })();
+    textArea(body, 'その他のリンクについて（自由記入・任意）', 'linkFree');
+    subhead('写真');
+    radioGroup(body, '写真について', ['写真を用意できます', '一部だけ用意できます', '見本の写真をそのまま使いたいです', '写真を使わずに作りたいです', '写真について相談したいです'], 'photoChoice', function(){ renderStep(); });
+    if (state.photoChoice === '写真を用意できます' || state.photoChoice === '一部だけ用意できます'){
+      (function(){
+        body.appendChild(el('label', LBL, '写真を使う場所（複数選べます）'));
+        var phBox = el('div'); body.appendChild(phBox);
+        function renderPhotos(){
+          phBox.innerHTML = '';
+          var row = el('div'); phBox.appendChild(row);
+          ["ページの最初", "お品書き", "店の案内", "その他"].forEach(function(pl){
+            var on = state.photoPlaces.indexOf(pl) >= 0;
+            chip(row, pl, on, function(){
+              var i = state.photoPlaces.indexOf(pl);
+              if (i >= 0) state.photoPlaces.splice(i, 1); else state.photoPlaces.push(pl);
+              renderPhotos();
+            });
+          });
+          state.photoPlaces.forEach(function(pl){
+            var card = el('div', 'margin-top:12px;border:1.5px solid #c9d6e8;border-radius:12px;padding:12px');
+            card.appendChild(el('p', 'margin:0 0 8px;font-size:14px;font-weight:700;color:#22303a', '「' + pl + '」に使う写真'));
+            var f = el('input', 'position:absolute;opacity:0;width:1px;height:1px;overflow:hidden');
+            f.type = 'file'; f.accept = 'image/*';
+            f.addEventListener('change', function(){
+              if (f.files && f.files[0]){
+                state.photoFiles[pl] = f.files[0].name;
+                state.photoFileObjs[pl] = f.files[0];
+              }
+              renderPhotos();
+            });
+            var pick = el('label', 'display:inline-block;background:#0052b5;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 20px;cursor:pointer', state.photoFiles[pl] ? '写真を選び直す' : '写真を選ぶ');
+            pick.appendChild(f);
+            card.appendChild(pick);
+            if (state.photoFiles[pl]){
+              var info = el('div', 'margin-top:10px;display:flex;gap:10px;align-items:center');
+              if (state.photoFileObjs[pl]){
+                var img = el('img', 'width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #c9d6e8');
+                img.src = URL.createObjectURL(state.photoFileObjs[pl]);
+                info.appendChild(img);
+              }
+              info.appendChild(el('span', 'font-size:13px;line-height:1.6;color:#22303a;word-break:break-all', '選択済み：' + state.photoFiles[pl]));
+              card.appendChild(info);
+            }
+            phBox.appendChild(card);
+          });
+          if (state.photoPlaces.length) phBox.appendChild(el('p', NOTE, '写真はこの画面では送信されません。相談文を送ったあと、選んだ写真を同じファイル名のまま、LINEまたはメールでお送りください。使う場所と写真が、ファイル名で結びついて届きます。'));
+        }
+        renderPhotos();
+      })();
+    }
+    body.appendChild(navRow(true, '次へ（その他のご希望）'));
+  }
+
+  function step4(){
+    body.appendChild(el('p', NOTE, 'ご希望は、思いついたことを自由にお書きください。オリジナルサイトの作成費用は、最低金額が20,000円です。ページの追加やレイアウトの変更、特別な機能などが必要な場合は、事前にご相談のうえ、別途お見積もりいたします。'));
+    textArea(body, '見本から変更したいところ（任意）', 'changeFree', {placeholder: '色やレイアウトも含めて、見本から変えたいところがあれば、自由にお書きください。'});
+    textArea(body, 'その他のご希望・ご相談（任意）', 'otherFree');
+    body.appendChild(navRow(true, '相談内容を確認する'));
+  }
+
+  function buildText(){
+    var L = [];
+    L.push('見本' + SID + '番を参考に、ホームページの制作について相談したいです。');
+    L.push('');
+    L.push('【参考にする見本】');
+    L.push(SHOP + '（見本' + SID + '番）');
+    if (state.refUrl){
+      L.push('');
+      L.push('【参考にしたいサイト】');
+      L.push(state.refUrl);
+      if (state.refPoints.length) L.push('参考にしたいところ：' + state.refPoints.join('、'));
+    }
+    var basic = [];
+    if (state.name) basic.push('【お名前】' + state.name);
+    if (state.shop) basic.push('【お店の名前】' + state.shop);
+    if (state.mail) basic.push('【ご連絡先のメールアドレス】' + state.mail);
+    if (state.phone) basic.push('【電話番号】' + state.phone);
+    if (basic.length){ L.push(''); L = L.concat(basic); }
+    L.push('');
+    L.push('【ご希望の色】');
+    L.push(NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)]);
+    L.push('配色番号：' + colorCode());
+    if (state.firstPoints.length || state.firstFree || state.firstOmakase){
+      L.push('');
+      L.push('【ページの最初に伝えたいこと】');
+      state.firstPoints.forEach(function(x){ L.push('・' + x); });
+      if (state.firstFree) L.push(state.firstFree);
+      if (state.firstOmakase) L.push('文章の作成は工房にお任せします。');
+    }
+    if (state.services.length || state.serviceFree){
+      L.push('');
+      L.push('【お品書き】');
+      state.services.forEach(function(x){ L.push('・' + x); });
+      if (state.serviceFree) L.push(state.serviceFree);
+    }
+    if (state.newsChoice){
+      L.push('');
+      L.push('【お知らせしたいこと】');
+      L.push(state.newsChoice === '載せたいことがある' ? (state.newsText || '内容はあとで伝えます') : state.newsChoice);
+    }
+    if (state.faqChoice){
+      L.push('');
+      L.push('【よくある質問とその回答】');
+      if (state.faqChoice === '載せたい'){
+        var pairs = state.faqPairs.filter(function(p){ return p.q || p.a; });
+        if (pairs.length){
+          pairs.forEach(function(p, i){
+            L.push('質問' + (i + 1) + '：' + p.q);
+            L.push('回答' + (i + 1) + '：' + p.a);
+          });
+        } else {
+          L.push('内容はあとで伝えます');
+        }
+      } else {
+        L.push(state.faqChoice);
+      }
+    }
+    if (state.address){ L.push(''); L.push('【住所】'); L.push(state.address); }
+    if (state.hoursMode){
+      L.push('');
+      L.push('【営業時間】');
+      if (state.hoursMode === '午前と午後に分かれている'){
+        L.push(('昼' ? '昼 ' : '') + state.amStart + '～' + state.amEnd);
+        L.push(('夜' ? '夜 ' : '') + state.pmStart + '～' + state.pmEnd);
+      } else if (state.hoursMode === '毎日同じ時間'){
+        L.push(state.dayStart + '～' + state.dayEnd);
+      } else {
+        L.push(state.hoursMode);
+      }
+      if (state.hoursNote) L.push(state.hoursNote);
+    }
+    if (state.closedDays.length || state.closedNote){
+      L.push('');
+      L.push('【定休日】');
+      var cd = state.closedDays.map(function(d){ return (d === '祝日' || d === '不定休') ? d : d + '曜'; }).join('・');
+      L.push([cd, state.closedNote].filter(Boolean).join('　'));
+    }
+    if (state.links.length || state.linkFree){
+      L.push('');
+      L.push('【掲載したいリンク先（URL）】');
+      state.links.forEach(function(opt){
+        var u = state.linkUrls[opt];
+        L.push('・' + opt + (u ? '：' + u : '（URLはあとで伝えます）'));
+      });
+      if (state.linkFree) L.push(state.linkFree);
+    }
+    if (state.photoChoice){
+      L.push('');
+      L.push('【使用したい写真について】');
+      if (state.photoChoice === '写真を用意できます' || state.photoChoice === '一部だけ用意できます'){
+        L.push('写真は別途お送りします。');
+        if (state.photoPlaces.length){
+          L.push('写真を使う場所と、使う写真のファイル名：');
+          state.photoPlaces.forEach(function(pl){
+            L.push('・' + pl + '：' + (state.photoFiles[pl] || '写真はあとで送ります'));
+          });
+        }
+      } else if (state.photoChoice === '見本の写真をそのまま使いたいです'){
+        L.push('見本の写真をそのまま使いたいです。');
+      } else if (state.photoChoice === '写真を使わずに作りたいです'){
+        L.push('写真は使わずに作りたいです。');
+      } else {
+        L.push('写真について相談したいです。');
+      }
+    }
+    if (state.changeFree){ L.push(''); L.push('【見本から変更したいところ】'); L.push(state.changeFree); }
+    if (state.otherFree){ L.push(''); L.push('【その他のご希望・ご相談】'); L.push(state.otherFree); }
+    L.push('');
+    L.push('よろしくお願いいたします。');
+    return L.join('\n');
+  }
+
+  function step5(){
+    body.appendChild(el('p', 'margin:8px 0 0;font-size:14px;line-height:1.8;color:#22303a', 'ご相談の内容を確認してから、制作内容と金額をご案内します。この時点ではお申し込みやお支払いは発生しません。'));
+    var txt = buildText();
+    var ta = el('textarea', INP + ';height:520px;line-height:1.9;margin-top:14px');
+    ta.id = 'koboHearingText'; ta.readOnly = true; ta.value = txt;
+    body.appendChild(ta);
+    var bl = el('a', 'display:block;text-align:center;margin-top:14px;background:#06c755;color:#fff;font-size:15px;font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;font-family:inherit', 'LINEで相談する');
+    bl.href = 'https://line.me/R/oaMessage/' + encodeURIComponent('@799qinao') + '/?' + encodeURIComponent(txt);
+    body.appendChild(bl);
+    var bm = el('a', 'display:block;text-align:center;margin-top:10px;background:#fff;color:#0052b5;border:2px solid #0052b5;font-size:15px;font-weight:700;padding:11px 28px;border-radius:999px;text-decoration:none;font-family:inherit', 'メールで相談する');
+    bm.href = 'mailto:atsushi.masubuchi.work@gmail.com?subject=' + encodeURIComponent('ホームページ制作のご相談（見本' + SID + '番）') + '&body=' + encodeURIComponent(txt.split('\n').join('\r\n'));
+    body.appendChild(bm);
+    body.appendChild(el('p', NOTE, '相談文が入力された画面が開きます。内容をご確認・ご記入のうえ、送信してください。'));
+    var b = el('button', NAV + ';margin-top:12px;background:#0052b5;color:#fff;border:none', '相談文をコピーする');
+    b.type = 'button';
+    b.addEventListener('click', function(){
+      var done = function(){ b.textContent = 'コピーしました'; };
+      var fail = function(){ b.textContent = 'コピーできませんでした'; };
+      var fb = function(){ ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } if (ok) done(); else fail(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fb); else fb();
+    });
+    body.appendChild(b);
+    body.appendChild(el('p', NOTE, '文章が表示されない場合は、コピーして貼り付けてください。'));
+    body.appendChild(el('p', NOTE, '写真は、相談文とは別にLINEまたはメールに添付してお送りください。どこに使いたい写真か分かるように、ファイル名を相談文にご記入いただくか、写真を送る際にお知らせください。写真がまだ決まっていない場合は、そのままで結構です。'));
+    var phKeys = Object.keys(state.photoFileObjs || {});
+    if (phKeys.length){
+      var phWrap = el('div', 'margin-top:14px;border:1.5px solid #c9d6e8;border-radius:12px;padding:12px');
+      phWrap.appendChild(el('p', 'margin:0 0 4px;font-size:13px;font-weight:700;color:#0052b5', '選んだ写真（相談文とは別に、LINEまたはメールで送ってください）'));
+      phKeys.forEach(function(pl){
+        var r = el('div', 'display:flex;align-items:center;gap:10px;margin-top:8px');
+        var im = el('img', 'width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #c9d6e8');
+        im.src = URL.createObjectURL(state.photoFileObjs[pl]);
+        r.appendChild(im);
+        r.appendChild(el('span', 'font-size:13px;line-height:1.6;color:#22303a;word-break:break-all', pl + '：' + (state.photoFiles[pl] || '')));
+        phWrap.appendChild(r);
+      });
+      body.appendChild(phWrap);
+    }
+    var row = el('div', 'margin-top:18px');
+    var back = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', '内容を修正する');
+    back.type = 'button';
+    back.addEventListener('click', function(){ stepIdx = 4; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
+    row.appendChild(back);
+    body.appendChild(row);
+  }
+
+  function init(){
+    var kd = document.getElementById('koboDecide');
+    var ob = document.getElementById('koboOmakaseBtn');
+    if (!kd || !ob || ob.getAttribute('data-hearing-single')) return false;
+    ob.setAttribute('data-hearing-single', '1');
+    /* sync with color chosen on the page's own color bar */
+    var cur = document.documentElement.getAttribute('data-kobo-pat');
+    if (cur && NAMES[cur]) state.pid = cur;
+    var btns = ob.parentNode;
+    /* 入口は1つだけにする（2026-12-28 本人が実物を見て決定）：金額入りの単独ボタンで選択式ヒアリングを開き、見本番号だけの経路はパネル内のボタンから確認画面へ直接進む形にした（従来パネルはこのページでは使わない。本人が実物を見て決定） */
+    ob.textContent = 'この見本で相談する（20,000円から）';
+    btns.addEventListener('click', function(e){
+      if (e.target === ob || ob.contains(e.target)){
+        e.preventDefault();
+        e.stopPropagation();
+        var curOpen = document.documentElement.getAttribute('data-kobo-pat');
+        if (!state.patTouched && curOpen && NAMES[curOpen]) state.pid = curOpen;
+        if (!panel) buildPanel(kd);
+        panel.style.display = 'block';
+        var bar = document.getElementById('koboColorBar');
+        if (bar) bar.style.display = 'none';
+        renderStep();
+        panel.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }, true);
+    var note = el('p', 'margin:12px 0 0;font-size:13px;line-height:1.8;color:#33506e', '色や載せる内容は、次の画面で選べます。まだ決まっていないところは、空欄のままで大丈夫です。');
+    btns.parentNode.appendChild(note);
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function(){
+    tries++;
+    if (init() || tries > 50) clearInterval(timer);
+  }, 100);
+})();
+</script>
+
 </body>
 </html>
