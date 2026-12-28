@@ -484,7 +484,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   }
 
   /* ---------- Panel & steps ---------- */
-  var panel = null, body = null, stepIdx = 1;
+  var panel = null, body = null, stepIdx = 1, bypassOnce = false;
   var STEP_TITLES = ['参考にするもの', '色や雰囲気', '掲載する内容', 'その他のご希望', 'ご相談内容の確認'];
 
   function buildPanel(kd){
@@ -510,7 +510,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     later.type = 'button';
     later.addEventListener('click', function(){
       var ob = document.getElementById('koboOmakaseBtn');
-      if (ob) ob.click();
+      if (ob){ bypassOnce = true; ob.click(); }
     });
     left.appendChild(later);
     row.appendChild(left);
@@ -818,23 +818,26 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   function init(){
     var kd = document.getElementById('koboDecide');
     var ob = document.getElementById('koboOmakaseBtn');
-    if (!kd || !ob || document.getElementById('koboHearingBtn')) return false;
+    if (!kd || !ob || ob.getAttribute('data-hearing-single')) return false;
+    ob.setAttribute('data-hearing-single', '1');
     /* sync with color chosen on the page's own color bar */
     var cur = document.documentElement.getAttribute('data-kobo-pat');
     if (cur && NAMES[cur]) state.pid = cur;
     var btns = ob.parentNode;
-    var hb = el('a', 'display:inline-block;background:#0052b5;color:#ffffff;border:2px solid #0052b5;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.08em;text-decoration:none;padding:15px 28px;border-radius:999px;cursor:pointer', '希望を選んで相談する');
-    hb.id = 'koboHearingBtn';
-    hb.href = '#';
-    hb.addEventListener('click', function(e){
-      e.preventDefault();
-      if (!panel) buildPanel(kd);
-      panel.style.display = 'block';
-      renderStep();
-      panel.scrollIntoView({behavior:'smooth', block:'center'});
-    });
-    btns.insertBefore(hb, ob);
-    var note = el('p', 'margin:12px 0 0;font-size:13px;line-height:1.8;color:#33506e', 'この見本を参考に、ホームページの制作を相談できます。まだ内容が決まっていない方は、見本番号だけでも大丈夫です。');
+    /* 入口は1つだけにする（2026-12-28 本人が実物を見て決定）：金額入りの単独ボタンで選択式ヒアリングを開き、見本番号だけの経路はパネル内の「あとで相談する」から従来パネルへ出す */
+    ob.textContent = 'この見本で相談する（20,000円から）';
+    btns.addEventListener('click', function(e){
+      if (bypassOnce){ bypassOnce = false; return; }
+      if (e.target === ob || ob.contains(e.target)){
+        e.preventDefault();
+        e.stopPropagation();
+        if (!panel) buildPanel(kd);
+        panel.style.display = 'block';
+        renderStep();
+        panel.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }, true);
+    var note = el('p', 'margin:12px 0 0;font-size:13px;line-height:1.8;color:#33506e', '色や載せる内容は、次の画面で選べます。まだ決まっていないところは、空欄のままで大丈夫です。');
     btns.parentNode.appendChild(note);
     return true;
   }
