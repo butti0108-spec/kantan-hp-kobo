@@ -421,8 +421,8 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
     <p style="margin-top:14px"><b>プラン（金額の目安）</b></p>
     <button type="button" class="planbtn on" data-plan="5000" aria-pressed="true">ホームページ作成のみ　5,000円<span class="plannote">通常、修正は1回につき3,000円（税込）がかかります</span></button>
     <button type="button" class="planbtn" data-plan="10000" aria-pressed="false">＋サポート　10,000円<span class="plannote">ビデオ通話1時間と、公開するまで何度でも修正できることが付きます</span></button>
-    <button type="button" class="planbtn" data-plan="50000" aria-pressed="false">＋編集し放題　50,000円<span class="plannote">自分で何回でも直せます。Zoom面談サポート1回付きです</span></button>
-    <p class="hint">後から編集し放題（50,000円）へアップグレードもできます。その場合は、差額だけです。</p>
+    <button type="button" class="planbtn" data-plan="50000" aria-pressed="false">＋編集し放題　総額50,000円<span class="plannote">自分で何回でも直せます。Zoom面談サポート1回付きです</span></button>
+    <p class="hint">後から編集し放題（総額50,000円）へアップグレードもできます。その場合は、差額だけです。</p>
   </div>
   <div class="wishbox">
     <p style="margin-top:14px"><b>独自ドメイン（任意）</b></p>
@@ -441,7 +441,7 @@ input[type=file].photofile-hidden{position:absolute;width:1px;height:1px;opacity
 2. 料金は、プランで選んだ金額（5,000円／10,000円／50,000円、いずれも税込）が目安です。独自ドメインをご希望の場合は、別途5,000円が加わります。ご相談の後に金額を確定し、お支払い用リンクをお送りします。お支払いの確認が取れてから、制作を開始します。
 3. 写真について：写真の切り取りや位置の調整は、工房では行いません。プレビューに表示された通りの形で公開いたします。表示の枠に合うよう整えた写真をご登録ください。
 4. 納品は、完成したページのURLをお知らせする形で行います。
-5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、公開するまでは、修正を回数の制限なく無料で承ります。編集し放題のプラン（50,000円）では、ご自身で何回でも直せます。
+5. 修正は、1回につき3,000円で承ります。お送りいただいた内容と違う形で出た場合（反映ミス）の修正は、無料です。サポート付きのプラン（10,000円）では、公開するまでは、修正を回数の制限なく無料で承ります。編集し放題のプラン（総額50,000円）では、ご自身で何回でも直せます。
 6. 制作開始後のお客様都合による解約は、返金できません。
 7. サーバーや外部サービス（Googleなど）の障害や仕様変更によって生じた影響は、当工房の責任の範囲外です。
 8. ご入力いただいた文章・写真の権利は、お客様に帰属します。第三者の権利を侵害する内容や、法令に触れる内容はお受けできません。
@@ -2374,7 +2374,7 @@ wishRender();
 var planAmt = 5000;
 function planText(){
   if (planAmt === 10000) return '10,000円（サポート付き）';
-  if (planAmt === 50000) return '50,000円（編集し放題付き）';
+  if (planAmt === 50000) return '総額50,000円（編集し放題付き）';
   return '5,000円（ホームページ作成のみ）';
 }
 document.querySelectorAll('.planbtn').forEach(function(btn){
@@ -3342,7 +3342,7 @@ window.__koboExtraTarget = function(input){
   var box = document.createElement('div');
   box.className = 'box';
   var b = document.createElement('b');
-  b.textContent = 'お任せ制作（20,000円）の見本を選んでいただきました。制作は工房が引き受けます。';
+  b.textContent = 'お任せ制作（20,000円から）の見本を選んでいただきました。制作は工房が引き受けます。';
   box.appendChild(b);
   if (sample) {
     var sm = document.createElement('div');
