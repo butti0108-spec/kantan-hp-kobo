@@ -594,59 +594,31 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     }
     body.appendChild(el('label', LBL, '色の濃さ'));
     var chipBox = el('div'); body.appendChild(chipBox);
-    var btnBox = el('div', 'margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center'); body.appendChild(btnBox);
-    var resetBox = el('div', 'margin-top:8px'); body.appendChild(resetBox);
 
     function renderChips(){
-      chipBox.innerHTML = ''; btnBox.innerHTML = ''; resetBox.innerHTML = '';
-      var v = finalValues(state.pid, state.depth);
-      if (state.chipStage === 'A'){
-        [[1, '薄め'], [0, '標準'], [-1, '濃いめ']].forEach(function(pair){
-          var d = pair[0];
-          chip(chipBox, pair[1], state.depth === d, function(){
-            state.depth = d; state.adjustCount = 0; state.colorDecided = false; applyColor(); renderChips();
-          }, shift(baseValues(state.pid).accent, d));
-        });
-      } else {
-        var d0 = state.depth;
-        var opts = [];
-        if (d0 < 2) opts.push([d0 + 1, d0 > 0 ? 'もっと薄く' : '少し薄く']);
-        opts.push([d0, '今の色']);
-        if (d0 > -2) opts.push([d0 - 1, d0 < 0 ? 'もっと濃く' : '少し濃く']);
-        opts.forEach(function(pair){
-          var d = pair[0];
-          chip(chipBox, pair[1], state.depth === d, function(){
-            state.depth = d; state.colorDecided = false; applyColor(); renderChips();
-          }, shift(baseValues(state.pid).accent, d));
-        });
-        var back = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', '濃さの選び直し');
-        back.type = 'button';
-        back.addEventListener('click', function(){ state.chipStage = 'A'; state.adjustCount = 0; renderChips(); });
-        chipBox.appendChild(back);
+      chipBox.innerHTML = '';
+      var base = baseValues(state.pid).accent;
+      var row = el('div', 'display:flex;gap:8px');
+      chipBox.appendChild(row);
+      function dchip(label, target, swatch, on){
+        var b = chip(row, label, on, function(){
+          state.depth = Math.max(-2, Math.min(2, target));
+          applyColor(); renderChips();
+        }, swatch);
+        b.style.flex = '1';
+        b.style.margin = '0';
+        b.style.justifyContent = 'center';
+        if ((label === '少し薄く' && state.depth >= 2) || (label === '少し濃く' && state.depth <= -2)) b.style.opacity = '.45';
+        return b;
       }
-      var leftBox = el('div', 'display:flex;flex-wrap:wrap;gap:10px;align-items:center');
-      if (state.depth !== 0 && state.adjustCount < 2 && state.chipStage === 'A'){
-        var more = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8;padding:11px 16px', 'もう少し調整する');
-        more.type = 'button';
-        more.addEventListener('click', function(){ state.chipStage = 'B'; state.adjustCount++; renderChips(); });
-        leftBox.appendChild(more);
-      }
-      var reset = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', '元の色に戻す');
-      reset.type = 'button';
-      reset.addEventListener('click', function(){
-        state.pid = 'orig'; state.depth = 0; state.chipStage = 'A'; state.adjustCount = 0; state.colorDecided = false;
-        applyColor(); renderPats(); renderChips();
-      });
-      resetBox.appendChild(reset);
-      btnBox.appendChild(leftBox);
-      var decide = el('button', NAV + ';background:#0052b5;color:#fff;border:none;padding:11px 16px', 'この色に決める');
-      decide.type = 'button';
-      decide.addEventListener('click', function(){ state.colorDecided = true; renderChips(); });
-      btnBox.appendChild(decide);
-      sumLine.textContent = '今の色：' + NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)] + '（配色番号：' + colorCode() + '）' + (state.colorDecided ? '　この色で決定しました。' : '');
+      dchip('少し薄く', state.depth + 1, shift(base, Math.min(2, state.depth + 1)), state.depth > 0);
+      dchip('標準', 0, base, state.depth === 0);
+      dchip('少し濃く', state.depth - 1, shift(base, Math.max(-2, state.depth - 1)), state.depth < 0);
+      sumLine.textContent = '今の色：' + NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)] + '（配色番号：' + colorCode() + '）';
     }
     renderPats();
     renderChips();
+    body.appendChild(el('p', NOTE, '色や濃さは、公開まで何度でも変更できます。ここでは、パッと見た感覚で選んでいただければ大丈夫です。ボタンや文字など、部分的な色のご希望があれば、後の「その他のご希望・ご相談」にお書きください。'));
     body.appendChild(navRow(true, '次へ（掲載する内容）'));
   }
 
