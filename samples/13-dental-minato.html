@@ -366,7 +366,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     newsChoice: '', newsText: '', faqChoice: '', faqText: '',
     address: '', hoursMode: '', amStart: '9:00', amEnd: '13:00', pmStart: '14:30', pmEnd: '19:00', hoursNote: '',
     closedDays: [], closedNote: '',
-    links: [], linkFree: '',
+    links: [], linkFree: '', linkUrls: {}, faqPairs: [{q: '', a: ''}],
     photoChoice: '', photoPlaces: [],
     layoutFree: '', changeFree: '', otherFree: ''
   };
@@ -503,13 +503,15 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     if (showBack){
       var b = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', 'もどる');
       b.type = 'button';
-      b.addEventListener('click', function(){ stepIdx--; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'center'}); });
+      b.addEventListener('click', function(){ stepIdx--; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
       left.appendChild(b);
     }
     var later = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', 'あとで相談する（見本番号だけでも相談できます）');
     later.type = 'button';
     later.addEventListener('click', function(){
       var ob = document.getElementById('koboOmakaseBtn');
+      var bar = document.getElementById('koboColorBar');
+      if (bar) bar.style.display = '';
       if (ob){ bypassOnce = true; ob.click(); }
     });
     left.appendChild(later);
@@ -517,7 +519,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     if (nextLabel){
       var n = el('button', NAV + ';background:#0052b5;color:#fff;border:none', nextLabel);
       n.type = 'button';
-      n.addEventListener('click', function(){ if (onNext) onNext(); stepIdx++; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'center'}); });
+      n.addEventListener('click', function(){ if (onNext) onNext(); stepIdx++; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
       row.appendChild(n);
     }
     return row;
@@ -561,8 +563,9 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
 
   function step2(){
     body.appendChild(el('p', 'margin:8px 0 0;font-size:14px;line-height:1.8;color:#22303a', '色と濃さを選ぶと、この見本の色がその場で変わります。'));
-    /* mini preview */
-    var pv = el('div', 'margin:14px 0 4px;border:1.5px solid #c9d6e8;border-radius:12px;overflow:hidden');
+    /* mini preview（スクロールしても上に止まって見え続ける） */
+    var stickyBox = el('div', 'position:sticky;top:8px;z-index:6;background:#ffffff;padding:6px 0 8px');
+    var pv = el('div', 'margin:8px 0 4px;border:1.5px solid #c9d6e8;border-radius:12px;overflow:hidden');
     var band = el('div', 'background:var(--aqua-deep);color:#fff;padding:10px 14px;font-size:14px;font-weight:700', SHOP);
     var mid = el('div', 'background:var(--aqua-soft);padding:12px 14px');
     mid.appendChild(el('div', 'font-size:15px;font-weight:700;color:var(--aqua-deep);line-height:1.6', '診療のご案内'));
@@ -570,7 +573,10 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     var btn = el('span', 'display:inline-block;margin-top:8px;background:var(--aqua);color:#fff;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px', '予約する');
     mid.appendChild(btn);
     pv.appendChild(band); pv.appendChild(mid);
-    body.appendChild(pv);
+    stickyBox.appendChild(pv);
+    var sumLine = el('p', 'margin:6px 0 0;font-size:14px;line-height:1.8;color:#22303a');
+    stickyBox.appendChild(sumLine);
+    body.appendChild(stickyBox);
     body.appendChild(el('p', NOTE, '色の見え方の確認用です。実際の見本ページの色も一緒に変わります。'));
 
     body.appendChild(el('label', LBL, '色'));
@@ -586,11 +592,11 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     }
     body.appendChild(el('label', LBL, '色の濃さ'));
     var chipBox = el('div'); body.appendChild(chipBox);
-    var btnBox = el('div', 'margin-top:6px'); body.appendChild(btnBox);
-    var sumBox = el('div'); body.appendChild(sumBox);
+    var btnBox = el('div', 'margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center'); body.appendChild(btnBox);
+    var resetBox = el('div', 'margin-top:8px'); body.appendChild(resetBox);
 
     function renderChips(){
-      chipBox.innerHTML = ''; btnBox.innerHTML = ''; sumBox.innerHTML = '';
+      chipBox.innerHTML = ''; btnBox.innerHTML = ''; resetBox.innerHTML = '';
       var v = finalValues(state.pid, state.depth);
       if (state.chipStage === 'A'){
         [[1, '薄め'], [0, '標準'], [-1, '濃いめ']].forEach(function(pair){
@@ -616,26 +622,26 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
         back.addEventListener('click', function(){ state.chipStage = 'A'; state.adjustCount = 0; renderChips(); });
         chipBox.appendChild(back);
       }
-      var decide = el('button', NAV + ';background:#0052b5;color:#fff;border:none', 'この色に決める');
-      decide.type = 'button';
-      decide.addEventListener('click', function(){ state.colorDecided = true; renderChips(); });
-      btnBox.appendChild(decide);
+      var leftBox = el('div', 'display:flex;flex-wrap:wrap;gap:10px;align-items:center');
       if (state.depth !== 0 && state.adjustCount < 2 && state.chipStage === 'A'){
-        var more = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8;margin-left:10px', 'もう少し調整する');
+        var more = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8;padding:11px 16px', 'もう少し調整する');
         more.type = 'button';
         more.addEventListener('click', function(){ state.chipStage = 'B'; state.adjustCount++; renderChips(); });
-        btnBox.appendChild(more);
+        leftBox.appendChild(more);
       }
-      var reset = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;margin-left:10px', '元の色に戻す');
+      var reset = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', '元の色に戻す');
       reset.type = 'button';
       reset.addEventListener('click', function(){
         state.pid = 'orig'; state.depth = 0; state.chipStage = 'A'; state.adjustCount = 0; state.colorDecided = false;
         applyColor(); renderPats(); renderChips();
       });
-      btnBox.appendChild(reset);
-      var now = el('p', 'margin:12px 0 0;font-size:14px;line-height:1.8;color:#22303a');
-      now.textContent = '今の色：' + NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)] + '（配色番号：' + colorCode() + '）' + (state.colorDecided ? '　この色で決定しました。' : '');
-      sumBox.appendChild(now);
+      resetBox.appendChild(reset);
+      btnBox.appendChild(leftBox);
+      var decide = el('button', NAV + ';background:#0052b5;color:#fff;border:none;padding:11px 16px', 'この色に決める');
+      decide.type = 'button';
+      decide.addEventListener('click', function(){ state.colorDecided = true; renderChips(); });
+      btnBox.appendChild(decide);
+      sumLine.textContent = '今の色：' + NAMES[state.pid] + '・' + DEPTH_WORD[String(state.depth)] + '（配色番号：' + colorCode() + '）' + (state.colorDecided ? '　この色で決定しました。' : '');
     }
     renderPats();
     renderChips();
@@ -655,7 +661,34 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     radioGroup(body, 'お知らせしたいこと', ['載せたいことがある', '今はない', 'あとで伝える'], 'newsChoice', function(){ renderStep(); });
     if (state.newsChoice === '載せたいことがある') textArea(body, 'お知らせの内容', 'newsText');
     radioGroup(body, 'よくある質問とその回答', ['載せたい', '今はない', 'あとで伝える'], 'faqChoice', function(){ renderStep(); });
-    if (state.faqChoice === '載せたい') textArea(body, '質問と回答の内容', 'faqText');
+    if (state.faqChoice === '載せたい'){
+      var faqBox = el('div'); body.appendChild(faqBox);
+      function renderFaq(){
+        faqBox.innerHTML = '';
+        state.faqPairs.forEach(function(pair, idx){
+          var card = el('div', 'margin-top:12px;border:1.5px solid #c9d6e8;border-radius:12px;padding:12px');
+          card.appendChild(el('p', 'margin:0 0 8px;font-size:13px;font-weight:700;color:#0052b5', '質問と回答 ' + (idx + 1)));
+          var q = el('input', INP); q.type = 'text'; q.placeholder = '質問'; q.value = pair.q;
+          q.addEventListener('input', function(){ pair.q = q.value; });
+          card.appendChild(q);
+          var a = el('textarea', INP + ';min-height:64px;margin-top:8px'); a.placeholder = '回答'; a.value = pair.a;
+          a.addEventListener('input', function(){ pair.a = a.value; });
+          card.appendChild(a);
+          if (state.faqPairs.length > 1){
+            var del = el('button', 'margin-top:8px;background:none;border:none;color:#aa3333;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0', 'この質問と回答を削除する');
+            del.type = 'button';
+            del.addEventListener('click', function(){ state.faqPairs.splice(idx, 1); renderFaq(); });
+            card.appendChild(del);
+          }
+          faqBox.appendChild(card);
+        });
+        var add = el('button', NAV + ';margin-top:12px;background:#fff;color:#33506e;border:2px solid #c9d6e8', '質問と回答を追加する');
+        add.type = 'button';
+        add.addEventListener('click', function(){ state.faqPairs.push({q: '', a: ''}); renderFaq(); });
+        faqBox.appendChild(add);
+      }
+      renderFaq();
+    }
     textInput(body, '住所（任意）', 'address');
     radioGroup(body, '診療時間の形', ['毎日同じ時間', '午前と午後に分かれている', '曜日によって異なる', 'あとで伝える'], 'hoursMode', function(){ renderStep(); });
     if (state.hoursMode === '午前と午後に分かれている'){
@@ -678,7 +711,33 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       textArea(body, '曜日によって違う場合や、例外があれば', 'hoursNote', {placeholder: '例：木曜日は午後のみ休診、など'});
     }
     checkGroup(body, '休診日（複数選べます）', ['月', '火', '水', '木', '金', '土', '日', '祝日', '不定休'], 'closedDays', 'closedNote', '休診日の例外（例：木曜午後など）');
-    checkGroup(body, '掲載したいリンク（複数選べます）', ['LINE', 'Instagram', 'Facebook', 'X', 'YouTube', 'その他'], 'links', 'linkFree', 'リンク先のURLなど');
+    (function(){
+      body.appendChild(el('label', LBL, '掲載したいリンク（複数選べます）'));
+      var linkBox = el('div'); body.appendChild(linkBox);
+      function renderLinks(){
+        linkBox.innerHTML = '';
+        var row = el('div'); linkBox.appendChild(row);
+        ['LINE', 'Instagram', 'Facebook', 'X', 'YouTube', 'その他'].forEach(function(opt){
+          var on = state.links.indexOf(opt) >= 0;
+          chip(row, opt, on, function(){
+            var i = state.links.indexOf(opt);
+            if (i >= 0) state.links.splice(i, 1); else state.links.push(opt);
+            renderLinks();
+          });
+        });
+        state.links.forEach(function(opt){
+          var l = el('label', 'display:block;margin:12px 0 6px;font-size:14px;font-weight:700;color:#22303a', opt + 'のURL');
+          linkBox.appendChild(l);
+          var inp = el('input', INP); inp.type = 'url'; inp.placeholder = 'https://';
+          inp.value = state.linkUrls[opt] || '';
+          inp.addEventListener('input', function(){ state.linkUrls[opt] = inp.value; });
+          linkBox.appendChild(inp);
+        });
+        if (state.links.length) linkBox.appendChild(el('p', NOTE, 'URLが分からないものは空欄のままでも大丈夫です。あとからお聞きします。'));
+      }
+      renderLinks();
+    })();
+    textArea(body, 'その他のリンクについて（自由記入・任意）', 'linkFree');
     radioGroup(body, '写真について', ['写真を用意できます', '一部だけ用意できます', '写真を使わずに作りたいです', '写真について相談したいです'], 'photoChoice', function(){ renderStep(); });
     if (state.photoChoice === '写真を用意できます' || state.photoChoice === '一部だけ用意できます'){
       checkGroup(body, '写真を使う場所（複数選べます）', ['ページの最初', '診療内容の紹介', '医院の紹介', 'その他'], 'photoPlaces');
@@ -738,7 +797,19 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     if (state.faqChoice){
       L.push('');
       L.push('【よくある質問とその回答】');
-      L.push(state.faqChoice === '載せたい' ? (state.faqText || '内容はあとで伝えます') : state.faqChoice);
+      if (state.faqChoice === '載せたい'){
+        var pairs = state.faqPairs.filter(function(p){ return p.q || p.a; });
+        if (pairs.length){
+          pairs.forEach(function(p, i){
+            L.push('質問' + (i + 1) + '：' + p.q);
+            L.push('回答' + (i + 1) + '：' + p.a);
+          });
+        } else {
+          L.push('内容はあとで伝えます');
+        }
+      } else {
+        L.push(state.faqChoice);
+      }
     }
     if (state.address){ L.push(''); L.push('【住所】'); L.push(state.address); }
     if (state.hoursMode){
@@ -761,7 +832,10 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     if (state.links.length || state.linkFree){
       L.push('');
       L.push('【掲載したいリンク先（URL）】');
-      if (state.links.length) L.push(state.links.join('、'));
+      state.links.forEach(function(opt){
+        var u = state.linkUrls[opt];
+        L.push('・' + opt + (u ? '：' + u : '（URLはあとで伝えます）'));
+      });
       if (state.linkFree) L.push(state.linkFree);
     }
     if (state.photoChoice){
@@ -810,7 +884,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     var row = el('div', 'margin-top:18px');
     var back = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', '内容を修正する');
     back.type = 'button';
-    back.addEventListener('click', function(){ stepIdx = 4; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'center'}); });
+    back.addEventListener('click', function(){ stepIdx = 4; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
     row.appendChild(back);
     body.appendChild(row);
   }
@@ -833,8 +907,10 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
         e.stopPropagation();
         if (!panel) buildPanel(kd);
         panel.style.display = 'block';
+        var bar = document.getElementById('koboColorBar');
+        if (bar) bar.style.display = 'none';
         renderStep();
-        panel.scrollIntoView({behavior:'smooth', block:'center'});
+        panel.scrollIntoView({behavior:'smooth', block:'start'});
       }
     }, true);
     var note = el('p', 'margin:12px 0 0;font-size:13px;line-height:1.8;color:#33506e', '色や載せる内容は、次の画面で選べます。まだ決まっていないところは、空欄のままで大丈夫です。');
