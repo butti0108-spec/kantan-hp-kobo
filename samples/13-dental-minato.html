@@ -367,7 +367,7 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     address: '', hoursMode: '', amStart: '9:00', amEnd: '13:00', pmStart: '14:30', pmEnd: '19:00', hoursNote: '',
     closedDays: [], closedNote: '',
     links: [], linkFree: '', linkUrls: {}, faqPairs: [{q: '', a: ''}],
-    photoChoice: '', photoPlaces: [],
+    photoChoice: '', photoPlaces: [], photoFiles: {}, photoFileObjs: {},
     layoutFree: '', changeFree: '', otherFree: ''
   };
 
@@ -506,14 +506,6 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       b.addEventListener('click', function(){ stepIdx--; renderStep(); panel.scrollIntoView({behavior:'smooth', block:'start'}); });
       left.appendChild(b);
     }
-    var later = el('button', 'background:none;border:none;color:#33506e;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit', '見本番号だけで相談する');
-    later.type = 'button';
-    later.addEventListener('click', function(){
-      stepIdx = 5;
-      renderStep();
-      panel.scrollIntoView({behavior:'smooth', block:'start'});
-    });
-    left.appendChild(later);
     row.appendChild(left);
     if (nextLabel){
       var n = el('button', NAV + ';background:#0052b5;color:#fff;border:none', nextLabel);
@@ -558,6 +550,17 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     checkGroup(urlBox, 'どこを参考にしたいですか？（複数選べます）', ['色合い', '全体の雰囲気', '写真の見せ方', '文字の見せ方', 'ページの構成', 'その他'], 'refPoints');
     tgl.addEventListener('click', function(){ urlBox.style.display = urlBox.style.display === 'none' ? 'block' : 'none'; });
     body.appendChild(navRow(false, '次へ（色や雰囲気）'));
+    var qb = el('div', 'margin-top:18px;border-top:1px dashed #c9d6e8;padding-top:14px;text-align:center');
+    qb.appendChild(el('p', 'margin:0 0 8px;font-size:13px;line-height:1.7;color:#616e77', '入力が面倒な方は、見本番号だけでも相談できます。'));
+    var qbtn = el('button', NAV + ';background:#fff;color:#33506e;border:2px solid #c9d6e8', '見本番号だけで相談する');
+    qbtn.type = 'button';
+    qbtn.addEventListener('click', function(){
+      stepIdx = 5;
+      renderStep();
+      panel.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    qb.appendChild(qbtn);
+    body.appendChild(qb);
   }
 
   function step2(){
@@ -739,15 +742,56 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     textArea(body, 'その他のリンクについて（自由記入・任意）', 'linkFree');
     radioGroup(body, '写真について', ['写真を用意できます', '一部だけ用意できます', '写真を使わずに作りたいです', '写真について相談したいです'], 'photoChoice', function(){ renderStep(); });
     if (state.photoChoice === '写真を用意できます' || state.photoChoice === '一部だけ用意できます'){
-      checkGroup(body, '写真を使う場所（複数選べます）', ['ページの最初', '診療内容の紹介', '医院の紹介', 'その他'], 'photoPlaces');
-      body.appendChild(el('p', NOTE, '写真は、相談文とは別にLINEまたはメールに添付してお送りください。'));
+      (function(){
+        body.appendChild(el('label', LBL, '写真を使う場所（複数選べます）'));
+        var phBox = el('div'); body.appendChild(phBox);
+        function renderPhotos(){
+          phBox.innerHTML = '';
+          var row = el('div'); phBox.appendChild(row);
+          ['ページの最初', '診療内容の紹介', '医院の紹介', 'その他'].forEach(function(pl){
+            var on = state.photoPlaces.indexOf(pl) >= 0;
+            chip(row, pl, on, function(){
+              var i = state.photoPlaces.indexOf(pl);
+              if (i >= 0) state.photoPlaces.splice(i, 1); else state.photoPlaces.push(pl);
+              renderPhotos();
+            });
+          });
+          state.photoPlaces.forEach(function(pl){
+            var card = el('div', 'margin-top:12px;border:1.5px solid #c9d6e8;border-radius:12px;padding:12px');
+            card.appendChild(el('p', 'margin:0 0 8px;font-size:14px;font-weight:700;color:#22303a', '「' + pl + '」に使う写真'));
+            var f = el('input', 'display:block;width:100%;font-size:14px;font-family:inherit');
+            f.type = 'file'; f.accept = 'image/*';
+            f.addEventListener('change', function(){
+              if (f.files && f.files[0]){
+                state.photoFiles[pl] = f.files[0].name;
+                state.photoFileObjs[pl] = f.files[0];
+              }
+              renderPhotos();
+            });
+            card.appendChild(f);
+            if (state.photoFiles[pl]){
+              var info = el('div', 'margin-top:10px;display:flex;gap:10px;align-items:center');
+              if (state.photoFileObjs[pl]){
+                var img = el('img', 'width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #c9d6e8');
+                img.src = URL.createObjectURL(state.photoFileObjs[pl]);
+                info.appendChild(img);
+              }
+              info.appendChild(el('span', 'font-size:13px;line-height:1.6;color:#22303a;word-break:break-all', state.photoFiles[pl]));
+              card.appendChild(info);
+            }
+            phBox.appendChild(card);
+          });
+          if (state.photoPlaces.length) phBox.appendChild(el('p', NOTE, '写真はこの画面では送信されません。相談文を送ったあと、選んだ写真を同じファイル名のまま、LINEまたはメールでお送りください。使う場所と写真が、ファイル名で結びついて届きます。'));
+        }
+        renderPhotos();
+      })();
     }
     body.appendChild(navRow(true, '次へ（その他のご希望）'));
   }
 
   function step4(){
     textArea(body, '色やレイアウトのご希望（任意）', 'layoutFree', {placeholder: '特に気に入っているところや、変えたいところがあれば、自由にお書きください。'});
-    body.appendChild(el('p', NOTE, 'ご希望は、思いついたことを自由にお書きください。お任せ制作は1ページ20,000円からです。ページの追加やレイアウトの変更、特別な機能などが必要な場合は、事前にご相談のうえ、別途お見積もりいたします。'));
+    body.appendChild(el('p', NOTE, 'ご希望は、思いついたことを自由にお書きください。オリジナルサイトの作成費用は、最低金額が20,000円です。ページの追加やレイアウトの変更、特別な機能などが必要な場合は、事前にご相談のうえ、別途お見積もりいたします。'));
     textArea(body, '見本から変更したいところ（任意）', 'changeFree');
     textArea(body, 'その他のご希望・ご相談（任意）', 'otherFree');
     body.appendChild(navRow(true, '相談内容を確認する'));
@@ -841,7 +885,13 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
       L.push('');
       L.push('【使用したい写真について】');
       if (state.photoChoice === '写真を用意できます' || state.photoChoice === '一部だけ用意できます'){
-        L.push('写真は別途お送りします。' + (state.photoPlaces.length ? '（使う場所：' + state.photoPlaces.join('、') + '）' : ''));
+        L.push('写真は別途お送りします。');
+        if (state.photoPlaces.length){
+          L.push('写真を使う場所と、使う写真のファイル名：');
+          state.photoPlaces.forEach(function(pl){
+            L.push('・' + pl + '：' + (state.photoFiles[pl] || '写真はあとで送ります'));
+          });
+        }
       } else if (state.photoChoice === '写真を使わずに作りたいです'){
         L.push('写真は使わずに作りたいです。');
       } else {
