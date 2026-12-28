@@ -764,9 +764,8 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
   }
 
   function step4(){
-    textArea(body, '色やレイアウトのご希望（任意）', 'layoutFree', {placeholder: '特に気に入っているところや、変えたいところがあれば、自由にお書きください。'});
     body.appendChild(el('p', NOTE, 'ご希望は、思いついたことを自由にお書きください。オリジナルサイトの作成費用は、最低金額が20,000円です。ページの追加やレイアウトの変更、特別な機能などが必要な場合は、事前にご相談のうえ、別途お見積もりいたします。'));
-    textArea(body, '見本から変更したいところ（任意）', 'changeFree');
+    textArea(body, '見本から変更したいところ（任意）', 'changeFree', {placeholder: '色やレイアウトも含めて、見本から変えたいところがあれば、自由にお書きください。'});
     textArea(body, 'その他のご希望・ご相談（任意）', 'otherFree');
     body.appendChild(navRow(true, '相談内容を確認する'));
   }
@@ -872,7 +871,6 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
         L.push('写真について相談したいです。');
       }
     }
-    if (state.layoutFree){ L.push(''); L.push('【色やレイアウトのご希望】'); L.push(state.layoutFree); }
     if (state.changeFree){ L.push(''); L.push('【見本から変更したいところ】'); L.push(state.changeFree); }
     if (state.otherFree){ L.push(''); L.push('【その他のご希望・ご相談】'); L.push(state.otherFree); }
     L.push('');
