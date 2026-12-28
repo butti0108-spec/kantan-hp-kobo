@@ -335,8 +335,9 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     if (PD.mode === 'vars'){
       PD.vars.forEach(function(k){ v[k] = ROOTV[k] || ''; });
     } else {
-      Object.keys(ROLES).forEach(function(role){ v[role] = ROOTV[ROLES[role][0]] || ''; });
-      v.band = v.deep; v.accentbg = v.accent;
+      Object.keys(ROLES).forEach(function(role){ v[role] = (ROLES[role] && ROLES[role][0]) ? (ROOTV[ROLES[role][0]] || '') : ''; });
+      if (!v.band) v.band = v.deep || v.accent;
+      v.accentbg = v.accent;
     }
     return v;
   }
@@ -357,8 +358,8 @@ a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
     firstPoints: [], firstFree: '', firstOmakase: false,
     services: [], serviceFree: '',
     newsChoice: '', newsText: '', faqChoice: '', faqText: '',
-    address: '', hoursMode: "毎日同じ時間", dayStart: '10:00', dayEnd: '19:00', amStart: '9:00', amEnd: '13:00', pmStart: '14:30', pmEnd: '19:00', hoursNote: "",
-    closedDays: ["火"], closedNote: "",
+    address: '', hoursMode: '', dayStart: '10:00', dayEnd: '19:00', amStart: '9:00', amEnd: '13:00', pmStart: '14:30', pmEnd: '19:00', hoursNote: '', extraFree: '',
+    closedDays: [], closedNote: '',
     links: [], linkFree: '', linkUrls: {}, faqPairs: [{q: '', a: ''}],
     photoChoice: '', photoPlaces: [], photoFiles: {}, photoFileObjs: {},
     layoutFree: '', changeFree: '', otherFree: ''
